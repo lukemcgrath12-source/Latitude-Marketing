@@ -1487,6 +1487,27 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
 }
   </script>
   <script defer src="/ga-events.js"></script>
+  <style>
+    /* ── numbering: one system across the page ── */
+    .drawer-num, .svc-stage-no, .proc-idx {
+      font-family: 'Nunito Sans', sans-serif; font-size: .62rem; font-weight: 800; letter-spacing: .2em;
+      color: var(--blue); font-variant-numeric: tabular-nums; text-transform: uppercase;
+    }
+    .svc-stage-no { display: flex; align-items: center; gap: .6rem; }
+    .svc-stage-no::after, .proc-idx::after { content: ''; display: inline-block; width: 18px; height: 1.5px; border-radius: 2px; background: var(--blue); }
+    .svc-ghost, .proc-big {
+      font-family: 'Nunito Sans', sans-serif; font-weight: 900; font-size: clamp(4.5rem, 8vw, 6.5rem) !important;
+      line-height: 1; letter-spacing: 0; font-variant-numeric: tabular-nums;
+      color: transparent; -webkit-text-stroke: 1.5px rgba(84,126,188,.2) !important;
+    }
+    .svc-ghost { top: 2.4rem !important; right: 0 !important; bottom: auto !important; transform: none !important; }
+    .proc-step { position: relative; }
+    .proc-big { position: absolute; top: 1.5rem; right: 1.25rem; margin: 0; pointer-events: none; z-index: 0; }
+    .proc-step > *:not(.proc-big) { position: relative; z-index: 1; }
+    .proc-tag { display: flex; align-items: center; gap: .6rem; margin-top: .25rem; font-weight: 800; letter-spacing: .2em; }
+    .proc-idx { display: inline-flex; align-items: center; gap: .6rem; }
+    .proc-step h3 { margin-top: 1.6rem; }
+  </style>
 </head>
 <body>
 
@@ -2035,26 +2056,26 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
       </div>
       <div class="process-grid">
         <div class="proc-step reveal">
-          <div class="proc-big">01</div>
-          <span class="proc-tag">Discovery</span>
+          <div class="proc-big" aria-hidden="true">01</div>
+          <span class="proc-tag"><span class="proc-idx">01</span>Discovery</span>
           <h3>Free Discovery Call</h3>
           <p>20 minutes. We audit your online presence and tell you honestly what's costing you enquiries.</p>
         </div>
         <div class="proc-step reveal d1">
-          <div class="proc-big">02</div>
-          <span class="proc-tag">Planning</span>
+          <div class="proc-big" aria-hidden="true">02</div>
+          <span class="proc-tag"><span class="proc-idx">02</span>Planning</span>
           <h3>Custom Strategy</h3>
           <p>No packages. We map the channels and tactics that move the needle fastest for your situation.</p>
         </div>
         <div class="proc-step reveal d2">
-          <div class="proc-big">03</div>
-          <span class="proc-tag">Execution</span>
+          <div class="proc-big" aria-hidden="true">03</div>
+          <span class="proc-tag"><span class="proc-idx">03</span>Execution</span>
           <h3>We Build &amp; Launch</h3>
           <p>Website, content and ads. We handle everything so you're not stuck doing it yourself.</p>
         </div>
         <div class="proc-step reveal d3">
-          <div class="proc-big">04</div>
-          <span class="proc-tag">Growth</span>
+          <div class="proc-big" aria-hidden="true">04</div>
+          <span class="proc-tag"><span class="proc-idx">04</span>Growth</span>
           <h3>Ongoing Optimisation</h3>
           <p>Monthly reporting and continuous improvements. You always know what's driving results.</p>
         </div>
@@ -2438,5 +2459,9 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
   update();
 })();
 </script>
+<script src="/assets/vendor/gsap.min.js" defer></script>
+<script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/assets/vendor/lenis.min.js" defer></script>
+<script src="/assets/lm-motion.js" defer></script>
 </body>
 </html>
