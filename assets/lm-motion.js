@@ -73,5 +73,24 @@
       scrollTrigger: { trigger: n.parentElement, start: 'top 85%', once: true } });
   });
 
+  /* hero: client builds rise in, follow the pointer and separate on scroll */
+  var show = document.querySelector('.hero-show');
+  if (show) {
+    var layers = show.querySelectorAll('[data-depth]');
+    gsap.from(layers, { y: 120, opacity: 0, rotate: function (i) { return i % 2 ? 6 : -6; }, duration: 1.6, ease: 'expo.out', stagger: 0.12, delay: 0.25 });
+    layers.forEach(function (el) {
+      var d = +el.dataset.depth || 0.5;
+      gsap.to(el, { yPercent: -18 * d, ease: 'none', scrollTrigger: { trigger: show, start: 'top top', end: 'bottom top', scrub: true } });
+    });
+    if (window.matchMedia('(pointer: fine)').matches) {
+      var qx = [], qy = [];
+      layers.forEach(function (el) { qx.push(gsap.quickTo(el, 'x', { duration: 1.2, ease: 'power3.out' })); qy.push(gsap.quickTo(el, 'y', { duration: 1.2, ease: 'power3.out' })); });
+      document.querySelector('.hero').addEventListener('pointermove', function (e) {
+        var r = show.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
+        layers.forEach(function (el, i) { var d = +el.dataset.depth || 0.5; qx[i](nx * 34 * d); qy[i](ny * 24 * d); });
+      });
+    }
+  }
+
   window.addEventListener('load', function () { ScrollTrigger.refresh(); });
 })();
