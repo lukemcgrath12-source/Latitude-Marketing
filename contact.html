@@ -166,10 +166,6 @@
 
 
     /* Funnel options */
-    .bf-strip{display:block;background:var(--navy);color:#dfe8f5;text-decoration:none;font-size:.8rem;line-height:1.5;border-radius:12px;padding:.8rem 1rem;margin-bottom:1.6rem;transition:background .2s}
-    .bf-strip b{color:#fff;text-transform:uppercase;letter-spacing:.08em;margin-right:.35rem}
-    .bf-strip u{color:#fff;text-underline-offset:3px}
-    .bf-strip:hover{background:var(--blue)}
     .contact-form-wrap > p{margin-bottom:1.5rem}
     .opt{display:flex;flex-direction:column;background:var(--white);border:1.5px solid rgba(14,36,63,.08);border-radius:16px;padding:1.25rem 1.25rem 1.1rem;margin-bottom:1rem}
     .opt-main{border-color:var(--navy);box-shadow:0 18px 40px rgba(14,36,63,.08)}
@@ -207,10 +203,6 @@
     .cr-eyebrow::before{content:'';width:22px;height:1.5px;background:var(--blue)}
     .contact-form-wrap h2{font-size:clamp(2.4rem,3.4vw,3.1rem);line-height:.95;color:var(--navy);margin-bottom:.6rem}
     .contact-form-wrap > p{font-size:.95rem}
-    .bf-strip{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;background:linear-gradient(100deg,#0E243F,#1d3a63);border-radius:14px;padding:.85rem 1rem;box-shadow:0 12px 30px rgba(14,36,63,.18)}
-    .bf-tag{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:#0E243F;background:#fff;border-radius:6px;padding:.2rem .55rem}
-    .bf-txt{flex:1;min-width:180px;color:#dfe8f5;font-size:.8rem}
-    .bf-go{color:#fff;font-weight:700;font-size:.8rem;white-space:nowrap}
     .opt{border-radius:18px;border:1px solid rgba(14,36,63,.09);box-shadow:0 1px 2px rgba(14,36,63,.04);transition:border-color .25s,box-shadow .25s,transform .25s}
     .opt-main{position:relative;border:1px solid rgba(14,36,63,.12);box-shadow:0 30px 60px -20px rgba(14,36,63,.25),0 2px 6px rgba(14,36,63,.05);padding:1.6rem 1.6rem 1.3rem;overflow:hidden}
     .opt-main::before{content:'';position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#0E243F,#547EBC)}
@@ -549,8 +541,6 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
     <!-- RIGHT FORM -->
     <div class="contact-right">
       <div class="contact-form-wrap reveal">
-        <a class="bf-strip" id="bfStrip" href="/black-friday"><span class="bf-tag">Black Friday</span><span class="bf-txt">Half price first month on SEO and Google Ads. Closes Monday 30 Nov.</span><span class="bf-go">See the deal &rarr;</span></a>
-
         <div class="cr-eyebrow">Get started</div>
         <h2>Pick what suits you.</h2>
         <p>Three ways to get started. All free, no lock-in.</p>
@@ -629,10 +619,8 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
     document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
 
 
-    /* Funnel tracking + Black Friday expiry */
+    /* Funnel tracking */
     (function(){
-      var bf=document.getElementById('bfStrip');
-      if(bf&&Date.now()>=Date.parse('2026-11-30T17:00:00+11:00'))bf.remove();
       document.querySelectorAll('[data-track]').forEach(function(a){
         a.addEventListener('click',function(){
           var t=a.getAttribute('data-track');

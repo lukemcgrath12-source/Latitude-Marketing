@@ -54,6 +54,11 @@
   ],
   "redirects": [
     {
+      "source": "/black-friday",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
       "source": "/ig",
       "destination": "/?utm_source=instagram&utm_medium=social&utm_campaign=bio",
       "permanent": false
