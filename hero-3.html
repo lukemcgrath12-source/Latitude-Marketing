@@ -1,0 +1,2561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q8HBWYGDDE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Q8HBWYGDDE');
+    gtag('config', 'AW-18508542142');
+  </script>
+  <title>Latitude Marketing | Sydney Digital Marketing Agency</title>
+
+  <link rel="canonical" href="https://www.latitudemarketing.au/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.latitudemarketing.au/" />
+  <meta property="og:site_name" content="Latitude Marketing" />
+  <meta property="og:title" content="Latitude Marketing | Sydney Digital Marketing Agency" />
+  <meta property="og:description" content="Latitude Marketing is a Sydney digital marketing agency helping local businesses grow through websites, content, and paid ads. Book a free discovery call today." />
+  <meta property="og:image" content="https://www.latitudemarketing.au/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Latitude Marketing | Sydney Digital Marketing Agency" />
+  <meta name="twitter:description" content="Latitude Marketing is a Sydney digital marketing agency helping local businesses grow through websites, content, and paid ads. Book a free discovery call today." />
+  <meta name="twitter:image" content="https://www.latitudemarketing.au/og-image.png" />
+  <link rel="icon" type="image/png" href="Latitude_Marketing_Monogram_Navy.png" />
+  <link rel="shortcut icon" type="image/png" href="Latitude_Marketing_Monogram_Navy.png" />
+  <meta name="description" content="Latitude Marketing is a Sydney digital marketing agency helping local businesses grow through websites, content, and paid ads. Book a free discovery call today." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;0,6..12,800;0,6..12,900;1,6..12,600;1,6..12,700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:  #0E243F;
+      --blue:  #547EBC;
+      --blue-l:#7aa4d4;
+      --cream: #F7F5F1;
+      --cream2:#EFEDE8;
+      --white: #ffffff;
+      --muted: #6b7f96;
+      --ease:  cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito Sans', sans-serif; background: var(--cream); color: var(--navy); overflow-x: hidden; letter-spacing: .02em; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.5rem 4rem;
+      /* Always has a background so it's never lost against any section */
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 rgba(14,36,63,0.08);
+      transition: padding .35s var(--ease), box-shadow .35s;
+    }
+    nav.compact {
+      padding: 0.85rem 4rem;
+      box-shadow: 0 2px 16px rgba(14,36,63,0.1);
+    }
+
+    .nav-logo img { height: 34px; width: auto; display: block; }
+    .nav-right { display: flex; align-items: center; gap: 2.5rem; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--navy); text-decoration: none; font-size: .82rem;
+      font-weight: 500; letter-spacing: .05em; opacity: .6; position: relative;
+      transition: opacity .2s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -2px; left: 0;
+      width: 0; height: 1px; background: var(--blue);
+      transition: width .3s var(--ease);
+    }
+    .nav-links a:hover { opacity: 1; }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      display: inline-flex; align-items: center;
+      background: var(--navy); color: var(--white); text-decoration: none;
+      font-size: .78rem; font-weight: 600; letter-spacing: .06em;
+      padding: .6rem 1.35rem; border-radius: 100px;
+      transition: background .25s, transform .2s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--blue); transform: translateY(-1px); }
+
+    .menu-toggle {
+      display: none; flex-direction: column; justify-content: center; align-items: center;
+      gap: 5px; width: 38px; height: 38px; background: none;
+      border: 1.5px solid rgba(14,36,63,.18); border-radius: 50%; cursor: pointer;
+      flex-shrink: 0;
+    }
+    .menu-toggle span { display: block; height: 1.5px; background: var(--navy); border-radius: 2px; transition: all .35s var(--ease); }
+    .menu-toggle span:nth-child(1) { width: 16px; }
+    .menu-toggle span:nth-child(2) { width: 11px; }
+    .menu-toggle.open span:nth-child(1) { transform: rotate(45deg) translate(4px, 4px); width: 16px; }
+    .menu-toggle.open span:nth-child(2) { transform: rotate(-45deg) translate(4px, -4px); width: 16px; }
+
+    #drawer-overlay {
+      position: fixed; inset: 0; background: rgba(14,36,63,.25); z-index: 480;
+      opacity: 0; pointer-events: none; transition: opacity .4s; backdrop-filter: blur(4px);
+    }
+    #drawer-overlay.open { opacity: 1; pointer-events: all; }
+
+    #mobile-drawer {
+      position: fixed; top: 0; right: 0; width: min(300px, 90vw); height: 100vh;
+      background: var(--white); z-index: 490; transform: translateX(100%);
+      transition: transform .55s var(--ease); padding: 5rem 2.5rem 3rem;
+      display: flex; flex-direction: column; gap: 2rem;
+      box-shadow: -4px 0 40px rgba(14,36,63,.1);
+    }
+    #mobile-drawer.open { transform: translateX(0); }
+    #mobile-drawer a {
+      font-family: 'Nunito Sans', sans-serif; font-size: 2rem; font-weight: 700;
+      color: var(--navy); text-decoration: none; opacity: .2; line-height: 1.1;
+      transition: opacity .2s; display: flex; flex-direction: column; gap: .2rem;
+    }
+    #mobile-drawer a:hover { opacity: 1; }
+    .drawer-num { font-size: .58rem; font-weight: 700; letter-spacing: .22em; color: var(--blue); text-transform: uppercase; opacity: 1; }
+    .drawer-cta {
+      margin-top: 1.5rem; background: var(--navy); color: var(--white) !important;
+      opacity: 1 !important; font-family: 'Nunito Sans', sans-serif !important;
+      font-size: .85rem !important; font-weight: 600 !important;
+      padding: .85rem 1.5rem; border-radius: 100px; letter-spacing: .05em;
+      text-align: center; display: block !important;
+    }
+
+    /* ── HERO. split, left text / right video ── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+      padding-top: 65px;
+      position: relative;
+      isolation: isolate;
+    }
+
+    /* film grain over the whole hero */
+    .film-grain {
+      position: absolute; inset: 0; z-index: 6;
+      pointer-events: none; opacity: .045; mix-blend-mode: multiply;
+      background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23n)"/></svg>');
+    }
+
+    /* LEFT. cream text panel */
+    .hero-left {
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem 4rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    /* masked grid backdrop */
+    .hero-left::before {
+      content: '';
+      position: absolute; inset: 0; pointer-events: none;
+      background-size: 58px 58px;
+      background-image:
+        linear-gradient(to right, rgba(14,36,63,.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(14,36,63,.055) 1px, transparent 1px);
+      -webkit-mask-image: radial-gradient(ellipse at 30% 45%, #000 0%, transparent 72%);
+      mask-image: radial-gradient(ellipse at 30% 45%, #000 0%, transparent 72%);
+    }
+    /* subtle dot pattern bottom-left */
+    .hero-left::after {
+      content: '';
+      position: absolute; bottom: 3.5rem; left: 4rem;
+      width: 140px; height: 140px;
+      background-image: radial-gradient(circle, rgba(14,36,63,.14) 1.5px, transparent 1.5px);
+      background-size: 18px 18px;
+      pointer-events: none;
+    }
+    .hero-left > * { position: relative; z-index: 1; }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: .6rem;
+      font-size: .68rem; font-weight: 600; letter-spacing: .22em;
+      text-transform: uppercase; color: var(--blue); margin-bottom: 2rem;
+      opacity: 0; animation: cineIn .9s .15s var(--ease) forwards;
+    }
+    .hero-tag::before { content: ''; display: block; width: 26px; height: 1.5px; background: var(--blue); border-radius: 2px; }
+
+    .hero-h1 {
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: clamp(2.8rem, 4.5vw, 5.5rem);
+      font-weight: 900; line-height: .93; letter-spacing: .01em;
+      color: var(--navy); margin-bottom: 2rem;
+      text-shadow: 0 12px 34px rgba(14,36,63,.14), 0 2px 4px rgba(14,36,63,.08);
+    }
+    .hero-h1 em { color: var(--blue); font-style: normal; }
+
+    .hline { display: block; overflow: hidden; perspective: 800px; }
+    .hline span { display: block; transform: translateY(110%); opacity: 0; }
+    .hline:nth-child(1) span { animation: slideUp 1.1s .25s var(--ease) forwards; }
+    .hline:nth-child(2) span { animation: slideUp 1.1s .37s var(--ease) forwards; }
+    .hline:nth-child(3) span { animation: slideUp 1.1s .49s var(--ease) forwards; }
+    .hline:nth-child(4) span { animation: slideUp 1.1s .61s var(--ease) forwards; }
+
+    @keyframes slideUp { to { transform: translateY(0); opacity: 1; } }
+    @keyframes fadeUp  { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes cineIn {
+      from { opacity: 0; transform: translateY(26px) scale(.94); filter: blur(14px); }
+      to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    .hero-sub {
+      font-size: .975rem; color: var(--muted); line-height: 1.8;
+      max-width: 400px; margin-bottom: 2.5rem;
+      opacity: 0; animation: cineIn 1s .85s var(--ease) forwards;
+    }
+
+    .hero-btns {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0; animation: cineIn 1s 1s var(--ease) forwards;
+    }
+
+    .btn-dark {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: linear-gradient(180deg, #1b3a63 0%, #0E243F 100%);
+      color: var(--white); text-decoration: none;
+      font-size: .8rem; font-weight: 600; letter-spacing: .05em;
+      padding: .875rem 1.85rem; border-radius: 100px;
+      box-shadow: 0 2px 4px rgba(14,36,63,.25), 0 12px 24px -6px rgba(14,36,63,.4), inset 0 1px 1px rgba(255,255,255,.18);
+      transition: background .25s, transform .25s var(--ease), box-shadow .25s;
+    }
+    .btn-dark:hover {
+      background: var(--blue); transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(84,126,188,.3), 0 20px 32px -8px rgba(84,126,188,.45), inset 0 1px 1px rgba(255,255,255,.25);
+    }
+    .btn-dark:active { transform: translateY(1px); }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(255,255,255,.5); color: var(--navy); text-decoration: none;
+      font-size: .8rem; font-weight: 600; letter-spacing: .05em;
+      padding: .875rem 1.85rem; border-radius: 100px;
+      border: 1.5px solid rgba(14,36,63,.16);
+      box-shadow: 0 1px 2px rgba(14,36,63,.05), inset 0 1px 1px rgba(255,255,255,.9);
+      transition: border-color .25s, transform .25s var(--ease), background .25s;
+    }
+    .btn-ghost:hover { border-color: var(--navy); background: rgba(255,255,255,.9); transform: translateY(-3px); }
+    .btn-ghost:active { transform: translateY(1px); }
+    .btn-dark:focus-visible, .btn-ghost:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+    /* scroll hint */
+    .hero-scroll {
+      position: absolute; bottom: 2.25rem; left: 4rem;
+      display: flex; align-items: center; gap: .6rem;
+      font-size: .6rem; letter-spacing: .2em; text-transform: uppercase;
+      color: rgba(14,36,63,.3); z-index: 2;
+      opacity: 0; animation: fadeUp .6s 1.3s var(--ease) forwards;
+    }
+    .scroll-bar { width: 1px; height: 34px; background: linear-gradient(to bottom, transparent, var(--blue)); animation: scrollPulse 2s ease-in-out infinite; }
+    @keyframes scrollPulse { 0%,100%{opacity:.3} 50%{opacity:1} }
+
+    /* RIGHT. floating depth card holding the video */
+    .hero-right {
+      position: relative;
+      background: var(--cream2);
+      min-height: calc(100vh - 65px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 2.5rem 2.5rem 2.5rem 0;
+      perspective: 1400px;
+    }
+    .hero-right::before {
+      content: '';
+      position: absolute; inset: 0; pointer-events: none;
+      background-size: 58px 58px;
+      background-image:
+        linear-gradient(to right, rgba(14,36,63,.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(14,36,63,.05) 1px, transparent 1px);
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 0%, transparent 72%);
+      mask-image: radial-gradient(ellipse at center, #000 0%, transparent 72%);
+    }
+
+    .hero-card {
+      position: relative;
+      width: 100%; height: 100%;
+      border-radius: 28px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #16305c 0%, #0A101D 100%);
+      border: 1px solid rgba(255,255,255,.05);
+      box-shadow:
+        0 40px 100px -20px rgba(10,16,29,.55),
+        0 20px 40px -20px rgba(10,16,29,.45),
+        inset 0 1px 2px rgba(255,255,255,.2),
+        inset 0 -2px 4px rgba(0,0,0,.7);
+      transform-style: preserve-3d;
+      isolation: isolate;
+      -webkit-mask-image: -webkit-radial-gradient(#fff, #000);
+      transition: transform .9s var(--ease);
+      opacity: 0; animation: cardIn 1.4s .35s var(--ease) forwards;
+      will-change: transform;
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(70px) scale(.94); filter: blur(18px); }
+      to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    .hero-video {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: .92;
+      border-radius: inherit;
+    }
+
+    /* gradient + sheen over the card */
+    .hero-card::after {
+      content: '';
+      position: absolute; inset: 0; pointer-events: none; z-index: 2;
+      background: linear-gradient(180deg, rgba(10,16,29,.12) 0%, rgba(10,16,29,0) 42%, rgba(10,16,29,.72) 100%);
+    }
+    .card-sheen {
+      position: absolute; inset: 0; z-index: 3; pointer-events: none;
+      background: radial-gradient(700px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.10) 0%, transparent 42%);
+      mix-blend-mode: screen;
+    }
+    .screen-glare {
+      position: absolute; inset: 0; z-index: 3; pointer-events: none;
+      background: linear-gradient(110deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 46%);
+    }
+
+    /* live pill */
+    .hero-pill {
+      position: absolute; top: 1.75rem; right: 1.75rem; z-index: 4;
+      background: var(--blue); color: var(--white);
+      border-radius: 100px; padding: .55rem 1rem;
+      font-size: .68rem; font-weight: 600; letter-spacing: .07em;
+      display: flex; align-items: center; gap: .45rem;
+      box-shadow: 0 4px 16px rgba(84,126,188,.45), inset 0 1px 1px rgba(255,255,255,.3);
+      opacity: 0; animation: cineIn .9s 1.2s var(--ease) forwards;
+    }
+    .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: blink 2s infinite; flex-shrink: 0; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.25} }
+
+    /* glass badge */
+    .hero-badge {
+      position: absolute; left: 1.75rem; bottom: 1.75rem; z-index: 4;
+      display: flex; align-items: center; gap: .85rem;
+      padding: .85rem 1.15rem; border-radius: 16px;
+      background: linear-gradient(135deg, rgba(255,255,255,.1) 0%, rgba(255,255,255,.02) 100%);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 25px 50px -12px rgba(0,0,0,.6), inset 0 1px 1px rgba(255,255,255,.2);
+      opacity: 0; animation: cineIn 1s 1.45s var(--ease) forwards;
+    }
+    .hero-badge-dot { width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(180deg, rgba(84,126,188,.35) 0%, rgba(14,36,63,.2) 100%);
+      border: 1px solid rgba(122,164,212,.35);
+      display: flex; align-items: center; justify-content: center; color: var(--white);
+    }
+    .hero-badge-t { font-size: .78rem; font-weight: 700; color: var(--white); letter-spacing: .01em; line-height: 1.2; }
+    .hero-badge-s { font-size: .66rem; color: rgba(255,255,255,.55); margin-top: .12rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-card, .hero-tag, .hero-sub, .hero-btns, .hero-pill, .hero-badge, .hline span { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      overflow: hidden;
+      border-top: 1px solid rgba(14,36,63,.08);
+      border-bottom: 1px solid rgba(14,36,63,.08);
+      padding: .85rem 0; background: var(--white);
+    }
+    .marquee-track {
+      display: flex; gap: 2.5rem;
+      animation: marqueeGo 30s linear infinite; white-space: nowrap;
+    }
+    .marquee-track span { font-size: .67rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: rgba(14,36,63,.34); flex-shrink: 0; }
+    .marquee-track .mdot { color: var(--blue); }
+    @keyframes marqueeGo { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* ── SHARED ── */
+    .section-wrap { max-width: 1200px; margin: 0 auto; }
+    .section-eyebrow { display: inline-flex; align-items: center; gap: .6rem; font-size: .67rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--blue); margin-bottom: 1.4rem; }
+    .section-eyebrow::before { content: ''; display: block; width: 22px; height: 1.5px; background: var(--blue); border-radius: 2px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: .6rem;
+      font-size: .67rem; font-weight: 600; letter-spacing: .22em;
+      text-transform: uppercase; color: var(--blue); margin-bottom: 1.4rem;
+    }
+    .eyebrow::before { content: ''; display: block; width: 22px; height: 1.5px; background: var(--blue); border-radius: 2px; }
+    h2.display {
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: clamp(2rem, 3.8vw, 3.5rem);
+      font-weight: 800; line-height: 1.07; letter-spacing: .04em; text-transform: uppercase; color: var(--navy);
+    }
+    h2.display em { color: var(--blue); font-style: normal; }
+
+    /* ── ABOUT ── */
+    .about-section { padding: 8rem 4rem; background: var(--white); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-inner {
+      width: 100%; border-radius: 16px; overflow: hidden;
+      aspect-ratio: 3/4; background: var(--navy);
+      max-height: min(780px, 78vh);
+      margin: 0 auto;
+    }
+    .about-img-inner video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .af-num { font-family: 'Nunito Sans', sans-serif; font-size: 2.25rem; font-weight: 900; line-height: 1; color: var(--white); }
+    .af-num span { color: var(--blue-l); font-size: .6em; }
+    
+
+    .about-text .section-eyebrow { display: inline-flex; align-items: center; gap: .6rem; font-size: .67rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--blue); margin-bottom: 1.4rem; }
+    .section-eyebrow::before { content: ''; display: block; width: 22px; height: 1.5px; background: var(--blue); border-radius: 2px; }
+    .eyebrow { margin-bottom: 1.25rem; }
+    .about-text h2 { margin-bottom: 1.75rem; }
+    .about-text p { font-size: .96rem; color: var(--muted); line-height: 1.85; margin-bottom: 1.1rem; }
+    .about-text p strong { color: var(--navy); font-weight: 600; }
+
+    .cred-list { margin-top: 2rem; border-top: 1px solid rgba(14,36,63,.08); }
+    .cred-item { display: flex; align-items: center; justify-content: space-between; padding: .9rem 0; border-bottom: 1px solid rgba(14,36,63,.08); }
+    .cred-item span:first-child { font-size: .88rem; color: var(--navy); font-weight: 500; }
+    .cred-item span:last-child { font-size: .74rem; color: var(--muted); }
+
+    /* ── SERVICES ── */
+    .services-section { padding: 8rem 4rem; background: var(--cream); }
+    .services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3.5rem; gap: 2rem; }
+    .view-all { color: var(--navy); text-decoration: none; font-size: .78rem; font-weight: 600; opacity: .4; display: flex; align-items: center; gap: .4rem; transition: opacity .2s; flex-shrink: 0; }
+    .view-all:hover { opacity: 1; }
+
+    /* three-stage system: rail, not cards */
+    .svc-stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; }
+    .svc-stage { position: relative; padding-top: 3rem; }
+    .svc-stage::before {
+      content: ''; position: absolute; top: 8px; left: 0; right: 0;
+      height: 1px; background: rgba(14,36,63,.14);
+    }
+    .svc-stage:not(:last-child)::before { right: -3rem; }
+    .svc-stage::after {
+      content: ''; position: absolute; top: 2px; left: 0;
+      width: 13px; height: 13px; border-radius: 50%;
+      background: var(--blue); box-shadow: 0 0 0 5px rgba(84,126,188,.14);
+    }
+
+    .svc-stage-no {
+      font-size: .62rem; font-weight: 700; letter-spacing: .2em;
+      color: var(--blue); margin-bottom: .8rem;
+    }
+    .svc-stage-name {
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: clamp(1.35rem, 2.2vw, 1.9rem); font-weight: 900;
+      line-height: 1.05; letter-spacing: .01em; text-transform: uppercase;
+      color: var(--navy); margin-bottom: .7rem;
+    }
+    .svc-stage-note { font-size: .86rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; max-width: 300px; }
+
+    .svc-list { list-style: none; margin: 0; padding: 0; }
+    .svc-list a {
+      display: flex; align-items: baseline; gap: .65rem;
+      font-size: .89rem; font-weight: 600; color: var(--navy);
+      text-decoration: none; padding: .45rem 0;
+      border-bottom: 1px solid rgba(14,36,63,.07);
+      transition: color .2s var(--ease), padding-left .25s var(--ease);
+    }
+    .svc-list li:last-child a { border-bottom: none; }
+    .svc-list a::before { content: '\2014'; color: var(--blue); font-size: .7rem; line-height: 1; }
+    .svc-list a:hover { color: var(--blue); padding-left: .35rem; }
+
+    @media (max-width: 900px) {
+      .svc-stages { grid-template-columns: 1fr; gap: 2.25rem; }
+      .svc-stage { padding-top: 1.75rem; padding-left: 1.75rem; }
+      .svc-stage::before { top: 0; bottom: -2.25rem; left: 6px; right: auto; width: 1px; height: auto; }
+      .svc-stage:not(:last-child)::before { right: auto; }
+      .svc-stage:last-child::before { bottom: auto; height: 24px; }
+      .svc-stage::after { top: 18px; left: 0; }
+      .svc-stage-no { margin-bottom: .5rem; }
+      .svc-stage-note { margin-bottom: 1rem; max-width: none; }
+    }
+
+
+    /* ── services rail animation ── */
+    .svc-stage::after { display: none; }
+    .svc-fill {
+      position: absolute; top: 8px; left: 0; right: 0; height: 2px; margin-top: -.5px;
+      background: var(--blue);
+      transform-origin: left center; transform: scaleX(var(--p, 0)); will-change: transform;
+    }
+    .svc-stage:not(:last-child) .svc-fill { right: -3rem; }
+    .svc-dot {
+      position: absolute; top: 2px; left: 0; width: 13px; height: 13px; border-radius: 50%;
+      background: var(--cream); box-shadow: inset 0 0 0 1.5px rgba(14,36,63,.22);
+      transform: scale(.75); transition: transform .6s cubic-bezier(.34,1.56,.64,1), background-color .3s, box-shadow .3s; z-index: 1;
+    }
+    .svc-dot::after {
+      content: ''; position: absolute; inset: -6px; border-radius: 50%;
+      background: rgba(84,126,188,.28); opacity: 0; transform: scale(.4);
+    }
+    .svc-stage.on .svc-dot { background: var(--blue); box-shadow: 0 0 0 5px rgba(84,126,188,.14); transform: scale(1); }
+    .svc-stage.on .svc-dot::after { animation: svcPulse 2.4s 0.3s cubic-bezier(.16,1,.3,1) infinite; }
+    @keyframes svcPulse { 0% { opacity: .9; transform: scale(.4); } 70%,100% { opacity: 0; transform: scale(2.1); } }
+
+    .svc-ghost {
+      position: absolute; top: .4rem; right: 0; z-index: 0; pointer-events: none;
+      font-family: 'Nunito Sans', sans-serif; font-weight: 900; font-size: clamp(5.5rem, 11vw, 8.5rem); line-height: 1;
+      color: transparent; -webkit-text-stroke: 1.5px rgba(84,126,188,.16);
+      transform: translate3d(0, var(--g, 40px), 0); opacity: 0;
+      transition: opacity .9s var(--ease);
+    }
+    .svc-stage.on .svc-ghost { opacity: 1; }
+    .svc-stage > *:not(.svc-ghost):not(.svc-fill):not(.svc-dot) { position: relative; z-index: 1; }
+
+    .svc-stage-no, .svc-stage-note { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+    .svc-stage-name { overflow: hidden; }
+    .svc-stage-name span { display: inline-block; transform: translateY(105%); transition: transform .9s var(--ease) .08s; }
+    .svc-stage-note { transition-delay: .18s; }
+    .svc-list li { opacity: 0; transform: translateX(-14px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+    .svc-stage.on .svc-list li:nth-child(1) { transition-delay: .3s; }
+    .svc-stage.on .svc-list li:nth-child(2) { transition-delay: .4s; }
+    .svc-stage.on .svc-list li:nth-child(3) { transition-delay: .5s; }
+    .svc-stage.on .svc-stage-no, .svc-stage.on .svc-stage-note, .svc-stage.on .svc-list li { opacity: 1; transform: none; }
+    .svc-stage.on .svc-stage-name span { transform: none; }
+
+    .svc-list a { position: relative; }
+    .svc-list a::after {
+      content: '\2192'; margin-left: auto; color: var(--blue); font-size: .85rem;
+      opacity: 0; transform: translateX(-8px); transition: opacity .25s var(--ease), transform .35s var(--ease);
+    }
+    .svc-list a:hover::after, .svc-list a:focus-visible::after { opacity: 1; transform: none; }
+    .svc-list a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
+    .svc-list a:active { transform: translateX(2px); }
+
+    @media (max-width: 900px) {
+      .svc-fill { top: 0; bottom: -2.25rem; left: 6px; right: auto !important; width: 2px; height: auto; margin: 0 0 0 -.5px;
+        background: var(--blue); transform-origin: center top; transform: scaleY(var(--p, 0)); }
+      .svc-stage:last-child .svc-fill { bottom: auto; height: 24px; }
+      .svc-dot { top: 18px; }
+      .svc-ghost { top: .6rem; right: .25rem; font-size: 6.5rem; -webkit-text-stroke-color: rgba(84,126,188,.12); }
+    }
+
+    /* lit state: current stage */
+    .svc-ghost::after {
+      content: attr(data-n); position: absolute; inset: 0;
+      color: transparent; -webkit-text-stroke: 0;
+      background: linear-gradient(170deg, rgba(84,126,188,.42), rgba(84,126,188,.1) 80%);
+      -webkit-background-clip: text; background-clip: text;
+      opacity: 0; transform: translateY(12px) scale(.98); transform-origin: left bottom;
+      transition: opacity .7s var(--ease), transform .9s var(--ease);
+    }
+    .svc-stage.now .svc-ghost::after { opacity: 1; transform: none; }
+    .svc-stage-name span { position: relative; }
+    .svc-stage-name span::after {
+      content: attr(data-t); position: absolute; left: 0; top: 0;
+      color: var(--blue); opacity: 0; transition: opacity .5s var(--ease);
+    }
+    .svc-stage-name::after {
+      content: ''; display: block; width: 22px; height: 1.5px; margin-top: .55rem; border-radius: 2px;
+      background: var(--blue); transform: scaleX(0); transform-origin: left; transition: transform .7s var(--ease);
+    }
+    .svc-stage.now .svc-stage-name span::after { opacity: 1; }
+    .svc-stage.now .svc-stage-name::after { transform: scaleX(1); }
+    .svc-stage-no { transition: opacity .7s var(--ease), transform .7s var(--ease); }
+    .svc-stage.now .svc-dot { transform: scale(1.15); }
+    @media (prefers-reduced-motion: reduce) {
+      .svc-ghost, .svc-ghost::after, .svc-stage-no, .svc-stage-note, .svc-list li, .svc-stage-name span { transform: none !important; }
+      .svc-dot::after { animation: none !important; }
+    }
+
+    /* ── TESTIMONIALS ── */
+    .proof-section { background: var(--navy); padding: 6rem 0; overflow: hidden; }
+    .proof-inner { max-width: none; margin: 0; }
+    .proof-gutter { padding-left: max(4rem, calc((100vw - 1200px) / 2)); padding-right: max(4rem, calc((100vw - 1200px) / 2)); }
+    .proof-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; gap: 2rem; }
+    .proof-eyebrow { font-size: .67rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.3); margin-bottom: .75rem; display: flex; align-items: center; gap: .6rem; }
+    .proof-eyebrow::before { content: ''; display: block; width: 20px; height: 1px; background: var(--blue-l); }
+    .proof-header h2 { font-family: 'Nunito Sans', sans-serif; font-size: clamp(1.65rem, 3vw, 2.4rem); font-weight: 800; line-height: 1.08; letter-spacing: .04em; text-transform: uppercase; color: var(--white); }
+    .proof-header h2 em { color: var(--blue-l); font-style: normal; }
+    .review-cta { display: inline-flex; align-items: center; gap: .5rem; border: 1px solid rgba(255,255,255,.18); color: rgba(255,255,255,.8); text-decoration: none; font-size: .78rem; font-weight: 600; letter-spacing: .02em; padding: .7rem 1.15rem; border-radius: 100px; flex-shrink: 0; transition: all .25s var(--ease); }
+    .review-cta svg { color: var(--blue-l); flex-shrink: 0; }
+    .review-cta:hover { border-color: var(--blue-l); color: var(--white); background: rgba(255,255,255,.05); }
+
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .testi-card { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.07); border-radius: 12px; padding: 1.85rem; }
+    .testi-stars { display: flex; gap: .2rem; color: var(--blue-l); margin-bottom: 1rem; }
+    .testi-stars svg { display: block; }
+    .svc-arrow svg { display: block; }
+    .testi-card blockquote { font-size: .88rem; color: rgba(255,255,255,.65); line-height: 1.78; margin-bottom: 1.5rem; font-style: normal; }
+    .testi-author { display: flex; align-items: center; gap: .8rem; }
+    .testi-av { width: 34px; height: 34px; border-radius: 50%; background: var(--blue); display: flex; align-items: center; justify-content: center; font-size: .7rem; font-weight: 700; color: var(--white); flex-shrink: 0; }
+    .testi-name { font-size: .84rem; font-weight: 600; color: var(--white); }
+    .testi-biz { font-size: .72rem; color: rgba(255,255,255,.32); margin-top: .15rem; }
+
+    /* ── STATS ── */
+    .stats-section { padding: 5rem 4rem; background: var(--cream2); }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .stat-block { padding: 2rem; border-right: 1px solid rgba(14,36,63,.08); text-align: center; }
+    .stat-block:last-child { border-right: none; }
+    .stat-num { font-family: 'Nunito Sans', sans-serif; font-size: clamp(2.25rem, 4.5vw, 3.75rem); font-weight: 900; color: var(--navy); line-height: 1; letter-spacing: .01em; margin-bottom: .5rem; }
+    .stat-num sup { color: var(--blue); font-size: .5em; vertical-align: super; }
+    .stat-lbl { font-size: .76rem; color: var(--muted); line-height: 1.5; }
+
+    /* ── PROCESS ── */
+    .process-section { padding: 8rem 4rem; background: var(--white); }
+    .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 4rem; border-top: 1px solid rgba(14,36,63,.08); }
+    .proc-step { padding: 2.5rem 2rem 0 0; border-right: 1px solid rgba(14,36,63,.08); }
+    .proc-step:last-child { border-right: none; padding-right: 0; }
+    .proc-step:not(:first-child) { padding-left: 2rem; }
+    .proc-big { font-family: 'Nunito Sans', sans-serif; font-size: 4.5rem; font-weight: 800; color: rgba(14,36,63,.05); line-height: 1; margin-bottom: 1.2rem; letter-spacing: .02em; }
+    .proc-tag { font-size: .62rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--blue); margin-bottom: .7rem; display: block; }
+    .proc-step h3 { font-size: .94rem; font-weight: 600; color: var(--navy); margin-bottom: .55rem; }
+    .proc-step p { font-size: .84rem; color: var(--muted); line-height: 1.75; }
+
+    /* ── CTA ── */
+    .cta-section { padding: 7rem 4rem; background: var(--navy); position: relative; overflow: hidden; }
+    .cta-section::before {
+      content: 'L';
+      position: absolute; right: 3rem; top: 50%; transform: translateY(-50%);
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 26rem; font-weight: 900; line-height: 1;
+      color: rgba(255,255,255,.03); pointer-events: none; user-select: none;
+    }
+    .cta-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 4rem; position: relative; z-index: 1; }
+    .cta-text h2 { font-family: 'Nunito Sans', sans-serif; font-size: clamp(2rem, 3.8vw, 3.25rem); font-weight: 900; line-height: 1.05; color: var(--white); letter-spacing: .02em; }
+    .cta-text h2 em { color: var(--blue-l); font-style: normal; }
+    .cta-text p { font-size: .93rem; color: rgba(255,255,255,.45); line-height: 1.75; max-width: 360px; margin-top: .9rem; }
+    .cta-right { display: flex; flex-direction: column; align-items: flex-start; gap: .85rem; flex-shrink: 0; }
+    .btn-white { display: inline-flex; align-items: center; gap: .5rem; background: var(--white); color: var(--navy); text-decoration: none; font-size: .8rem; font-weight: 700; letter-spacing: .05em; padding: .9rem 2rem; border-radius: 100px; transition: transform .2s, box-shadow .2s; white-space: nowrap; }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.22); }
+    .cta-note { font-size: .72rem; color: rgba(255,255,255,.28); letter-spacing: .04em; text-align: center; width: 100%; }
+
+    /* ── FOOTER ── */
+    footer { background: #07101c; padding: 5rem 4rem 2.5rem; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 5rem; padding-bottom: 4rem; border-bottom: 1px solid rgba(255,255,255,.06); margin-bottom: 2.5rem; }
+    .footer-brand img { height: 28px; width: auto; display: block; margin-bottom: 1.35rem;  }
+    .footer-brand p { font-size: .865rem; color: rgba(255,255,255,.28); line-height: 1.75; max-width: 240px; margin-bottom: 1.75rem; }
+    .footer-socials { display: flex; gap: .6rem; }
+    .footer-socials a { width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.28); font-size: .68rem; font-weight: 700; text-decoration: none; transition: border-color .2s, color .2s; }
+    .footer-socials a:hover { border-color: var(--blue); color: var(--blue); }
+    .footer-col h4 { font-size: .6rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.18); margin-bottom: 1.35rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .65rem; }
+    .footer-col a { color: rgba(255,255,255,.38); font-size: .865rem; text-decoration: none; transition: color .2s; }
+    .footer-col a:hover { color: var(--white); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .footer-bottom p { font-size: .72rem; color: rgba(255,255,255,.14); }
+
+
+    .mobile-cta-bar {
+      display: none;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 900;
+      background: var(--navy);
+      padding: .8rem 1rem calc(.8rem + env(safe-area-inset-bottom));
+      align-items: center; justify-content: space-between; gap: .8rem;
+      box-shadow: 0 -8px 24px rgba(0,0,0,.18);
+      transform: translateY(100%); transition: transform .35s var(--ease);
+    }
+    .mobile-cta-bar.show { transform: translateY(0); }
+    .mobile-cta-text { color: var(--white); font-size: .78rem; font-weight: 700; line-height: 1.3; }
+    .mobile-cta-text span { display: block; font-size: .68rem; font-weight: 500; color: rgba(255,255,255,.45); margin-top: .1rem; }
+    .mobile-cta-btn { flex-shrink: 0; background: var(--blue); color: var(--white); text-decoration: none; font-size: .76rem; font-weight: 700; letter-spacing: .03em; padding: .7rem 1.2rem; border-radius: 100px; white-space: nowrap; }
+    @media (max-width: 768px) {
+      .mobile-cta-bar { display: flex; }
+    }
+
+    /* ── MID-PAGE CTA STRIP ── */
+    .mid-cta { background: var(--cream2); border-top: 1px solid rgba(14,36,63,.08); border-bottom: 1px solid rgba(14,36,63,.08); padding: 3rem 4rem; }
+    .mid-cta-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+    .mid-cta-text h3 { font-family: 'Nunito Sans', sans-serif; font-size: 1.35rem; font-weight: 800; color: var(--navy); letter-spacing: .01em; margin-bottom: .3rem; }
+    .mid-cta-text p { font-size: .88rem; color: var(--muted); }
+    @media (max-width: 768px) {
+      .mid-cta { padding: 2.25rem 1.5rem; }
+      .mid-cta-inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* ── REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .75s var(--ease), transform .75s var(--ease); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .d1{transition-delay:.1s} .d2{transition-delay:.2s} .d3{transition-delay:.3s} .d4{transition-delay:.4s}
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) {
+      .hero { grid-template-columns: minmax(0, 1fr); padding-top: 62px; }
+      .hero-h1 { font-size: clamp(2rem, 8.4vw, 3rem); margin-bottom: 1.5rem; }
+      .hero-left { padding: 2.5rem 2.5rem 3.5rem; min-height: unset; justify-content: flex-start; order: 2; }
+      .hero-left::after { display: none; }
+      .hero-right { height: auto; aspect-ratio: 1 / 1; width: 100%; min-height: 0; max-height: 68vh; order: 1; padding: 1.25rem; }
+      .hero-card { border-radius: 20px; }
+      .hero-pill { top: 1rem; right: 1rem; }
+      .hero-badge { left: 1rem; bottom: 1rem; padding: .7rem .9rem; }
+      .hero-scroll { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-img-inner { max-height: 48vh; }
+      .testi-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-block { border-right: none; border-bottom: 1px solid rgba(14,36,63,.08); }
+      .stat-block:nth-child(2n) { border-right: 1px solid rgba(14,36,63,.08); }
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .proc-step { border-right: none; border-bottom: 1px solid rgba(14,36,63,.08); padding: 2rem 0; }
+      .proc-step:nth-child(odd) { padding-right: 1.5rem; border-right: 1px solid rgba(14,36,63,.08); }
+      .proc-step:nth-child(even) { padding-left: 1.5rem; }
+      .cta-inner { flex-direction: column; align-items: flex-start; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 3rem; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      nav.compact { padding: .75rem 1.5rem; }
+      .nav-links, .nav-cta { display: none; }
+      .menu-toggle { display: flex; }
+      .hero { padding-top: 58px; }
+      .hero-left { padding: 3rem 1.5rem 3.5rem; }
+      .about-section, .services-section, .process-section { padding: 5rem 1.5rem; }
+      .proof-section { padding: 4rem 0; }
+      .proof-gutter { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .stats-section, .cta-section { padding: 4rem 1.5rem; }
+      footer { padding: 4rem 1.5rem 2rem; }
+      .services-header { flex-direction: column; align-items: flex-start; }
+      .proof-header { flex-direction: column; align-items: flex-start; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .process-grid { grid-template-columns: 1fr; }
+      .proc-step { border-right: none !important; padding: 1.75rem 0 !important; }
+      .cta-section::before { display: none; }
+      .footer-top { grid-template-columns: 1fr; gap: 2.5rem; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+
+    /* ── TESTIMONIAL CAROUSEL ── */
+    .proof-section { background: var(--navy); padding: 6rem 0; overflow: hidden; }
+    .proof-inner { max-width: none; margin: 0; }
+    .proof-gutter { padding-left: max(4rem, calc((100vw - 1200px) / 2)); padding-right: max(4rem, calc((100vw - 1200px) / 2)); }
+    .proof-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; gap: 2rem; }
+    .proof-eyebrow { font-size: .67rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.3); margin-bottom: .75rem; display: flex; align-items: center; gap: .6rem; }
+    .proof-eyebrow::before { content: ''; display: block; width: 20px; height: 1px; background: var(--blue-l); }
+    .proof-header h2 { font-family: 'Nunito Sans', sans-serif; font-size: clamp(1.65rem, 3vw, 2.4rem); font-weight: 800; line-height: 1.08; letter-spacing: .04em; text-transform: uppercase; color: var(--white); }
+    .proof-header h2 em { color: var(--blue-l); font-style: normal; }
+
+    .proof-header-actions { display: flex; align-items: center; gap: 1.75rem; flex-shrink: 0; }
+    .testi-nav { display: flex; gap: .5rem; }
+    .testi-btn {
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.22); background: transparent; color: var(--white);
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), opacity .25s;
+    }
+    .testi-btn:hover:not(:disabled) { background: var(--white); color: var(--navy); border-color: var(--white); }
+    .testi-btn:disabled { opacity: .25; cursor: default; }
+
+    .testi-carousel-wrap { position: relative; overflow: hidden; }
+    .testi-carousel {
+      display: flex; gap: 3rem; width: max-content;
+      will-change: transform; cursor: grab; user-select: none;
+    }
+    .testi-carousel.dragging { cursor: grabbing; }
+
+    .testi-card {
+      background: transparent;
+      border: none;
+      border-left: 1px solid rgba(255,255,255,.14);
+      border-radius: 0;
+      padding: .25rem 0 .25rem 1.75rem;
+      flex: 0 0 330px;
+      min-width: 330px;
+      max-width: 330px;
+      transition: border-color .3s;
+    }
+    .testi-card:hover { border-left-color: var(--blue-l); }
+    .testi-stars { display: flex; gap: .2rem; color: var(--blue-l); margin-bottom: 1rem; }
+    .testi-card blockquote { font-size: .95rem; color: rgba(255,255,255,.78); line-height: 1.8; margin-bottom: 1.5rem; font-style: normal; }
+    .testi-author { display: flex; align-items: center; gap: .8rem; }
+    .testi-av { width: 36px; height: 36px; border-radius: 50%; background: var(--blue); display: flex; align-items: center; justify-content: center; font-size: .7rem; font-weight: 700; color: var(--white); flex-shrink: 0; letter-spacing: .05em; }
+    .testi-name { font-size: .85rem; font-weight: 600; color: var(--white); }
+    .testi-biz { font-size: .72rem; color: rgba(255,255,255,.32); margin-top: .15rem; }
+
+    /* edge fades so the moving strip blends out both sides */
+    .testi-fade-left, .testi-fade-right {
+      position: absolute; top: 0; bottom: 0; width: 90px; pointer-events: none; z-index: 2;
+    }
+    .testi-fade-left  { left: 0;  background: linear-gradient(to right, var(--navy) 0%, transparent 100%); }
+    .testi-fade-right { right: 0; background: linear-gradient(to left,  var(--navy) 0%, transparent 100%); }
+
+    /* ── PROJECT SHOWCASE ── */
+    .projects-section { padding: 8rem 0; background: var(--cream); overflow: hidden; }
+    .pj-gutter { padding-left: max(4rem, calc((100vw - 1200px) / 2)); padding-right: max(4rem, calc((100vw - 1200px) / 2)); }
+    .projects-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3.5rem; gap: 2rem; }
+    .projects-header-actions { display: flex; align-items: center; gap: 1.75rem; flex-shrink: 0; }
+
+    .pj-nav { display: flex; gap: .5rem; }
+    .pj-btn {
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 1px solid rgba(14,36,63,.15); background: transparent; color: var(--navy);
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), opacity .25s;
+    }
+    .pj-btn:hover:not(:disabled) { background: var(--navy); color: var(--white); border-color: var(--navy); }
+    .pj-btn:disabled { opacity: .25; cursor: default; }
+
+    .pj-carousel-wrap { position: relative; overflow: hidden; }
+    .pj-track {
+      display: flex; gap: 1.25rem; width: max-content;
+      will-change: transform; cursor: grab; user-select: none;
+      padding-bottom: .25rem;
+    }
+    .pj-track.dragging { cursor: grabbing; }
+    .pj-fade-left, .pj-fade-right {
+      position: absolute; top: 0; bottom: 0; width: 90px; pointer-events: none; z-index: 3;
+    }
+    .pj-fade-left  { left: 0;  background: linear-gradient(to right, var(--cream) 0%, transparent 100%); }
+    .pj-fade-right { right: 0; background: linear-gradient(to left,  var(--cream) 0%, transparent 100%); }
+
+    .pj-card {
+      position: relative; flex: 0 0 360px; height: 27rem;
+      border-radius: 16px; overflow: hidden;
+      scroll-snap-align: start;
+      text-decoration: none; color: var(--white); background: var(--navy);
+      transition: transform .4s var(--ease), box-shadow .4s var(--ease);
+    }
+    .pj-card:hover { transform: translateY(-5px); box-shadow: 0 22px 50px rgba(14,36,63,.18); }
+    .pj-card-img {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      transition: transform .6s var(--ease);
+    }
+    .pj-card:hover .pj-card-img { transform: scale(1.06); }
+    .pj-card-shade {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(14,36,63,0) 0%, rgba(14,36,63,.5) 45%, rgba(14,36,63,.95) 100%);
+    }
+    .pj-tag {
+      position: absolute; top: 1.5rem; left: 1.5rem; z-index: 2;
+      background: var(--blue); color: var(--white);
+      font-size: .62rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      padding: .35rem .85rem; border-radius: 100px;
+    }
+    .pj-card-inner { position: absolute; left: 0; right: 0; bottom: 0; padding: 2rem; }
+    .pj-client {
+      font-size: .63rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--blue-l); margin-bottom: .6rem;
+    }
+    .pj-title {
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 1.15rem; font-weight: 800; line-height: 1.32; color: var(--white);
+      margin-bottom: .6rem;
+    }
+    .pj-desc {
+      font-size: .83rem; line-height: 1.68; color: rgba(255,255,255,.8);
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      margin-bottom: 1.35rem;
+    }
+    .pj-link {
+      display: inline-flex; align-items: center; gap: .45rem;
+      font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--white);
+    }
+    .pj-link svg { transition: transform .25s var(--ease); }
+    .pj-card:hover .pj-link svg { transform: translateX(4px); }
+
+    .pj-dots { display: flex; justify-content: center; gap: .5rem; margin-top: 2.75rem; }
+    .pj-dot {
+      width: 8px; height: 8px; padding: 0; border: none; border-radius: 100px;
+      background: rgba(14,36,63,.2); cursor: pointer;
+      transition: background .25s var(--ease), width .25s var(--ease);
+    }
+    .pj-dot.on { background: var(--navy); width: 24px; }
+
+    @media (max-width: 900px) {
+      .proof-section { padding: 4rem 0; }
+      .proof-gutter { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .projects-section { padding: 5rem 0; }
+      .pj-gutter { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .projects-header { margin-bottom: 2.5rem; }
+      .proof-header-actions { width: 100%; justify-content: space-between; }
+      .testi-nav { display: none; }
+      .testi-carousel { scroll-snap-type: x proximity; gap: 1.25rem; scroll-padding-left: 1.5rem; }
+      .testi-card { flex-basis: 80vw; min-width: 80vw; max-width: 80vw; }
+      .pj-nav { display: none; }
+      .pj-track { scroll-snap-type: x proximity; gap: 1rem; scroll-padding-left: 1.5rem; }
+      .projects-header { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+      .projects-header-actions { width: 100%; }
+      .pj-card { flex: 0 0 82vw; height: 25rem; }
+      .pj-card-inner { padding: 1.5rem; }
+    }
+
+
+    /* ── ENTRY SHOWREEL ── */
+    .entry { position:fixed; inset:0; z-index:9000; cursor:pointer; overflow:hidden; background:#0E243F; display:flex; align-items:center; justify-content:center; color:#fff; isolation:isolate; }
+    .entry-bg { position:absolute; inset:-20%; z-index:-2; background:#0B1C33; overflow:hidden; }
+    .entry-bg i { position:absolute; border-radius:50%; filter:blur(80px); will-change:transform; }
+    .entry-bg .b1 { width:70vmax; height:70vmax; left:-10%; top:-15%; background:radial-gradient(circle, rgba(84,126,188,.55) 0%, rgba(84,126,188,0) 65%); animation:drift1 16s ease-in-out infinite alternate; }
+    .entry-bg .b2 { width:60vmax; height:60vmax; right:-12%; bottom:-20%; background:radial-gradient(circle, rgba(30,62,110,.9) 0%, rgba(30,62,110,0) 65%); animation:drift2 19s ease-in-out infinite alternate; }
+    .entry-bg .b3 { width:38vmax; height:38vmax; left:40%; top:35%; background:radial-gradient(circle, rgba(243,243,244,.16) 0%, rgba(243,243,244,0) 60%); animation:drift3 13s ease-in-out infinite alternate; }
+    @keyframes drift1 { to { transform:translate(18vw,12vh) scale(1.15); } }
+    @keyframes drift2 { to { transform:translate(-16vw,-10vh) scale(1.1); } }
+    @keyframes drift3 { to { transform:translate(-14vw,8vh) scale(1.25); } }
+    .entry-grain { position:absolute; inset:0; width:100%; height:100%; z-index:-1; opacity:.09; mix-blend-mode:overlay; pointer-events:none; }
+    .entry-mark { display:flex; flex-direction:column; align-items:center; text-align:center; gap:1.2rem; padding:0 1.5rem; will-change:transform,opacity; }
+    .entry-logo { position:relative; width:clamp(116px,13vw,164px); aspect-ratio:1; display:block; }
+    .entry-logo img { position:absolute; inset:0; width:100%; height:100%; filter:drop-shadow(0 6px 28px rgba(10,24,41,.55)); clip-path:circle(0% at 50% 50%); animation:logoIn 1s .55s cubic-bezier(.65,0,.35,1) forwards; }
+    @keyframes logoIn { to { clip-path:circle(75% at 50% 50%); } }
+    .entry-ring { position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg); }
+    .entry-ring circle { fill:none; stroke:#fff; stroke-width:2.2; stroke-dasharray:296; stroke-dashoffset:296; animation:ringDraw .9s .1s cubic-bezier(.65,0,.35,1) forwards, ringOut .4s 1.5s ease forwards; }
+    @keyframes ringDraw { to { stroke-dashoffset:0; } }
+    @keyframes ringOut { to { opacity:0; } }
+    .entry-word { margin:0; display:flex; flex-direction:column; align-items:center; color:#fff; font-family:'Nunito Sans',sans-serif; }
+    .ew { display:block; overflow:hidden; line-height:1; }
+    .ew-1 { font-weight:800; font-size:clamp(3rem,9vw,7.5rem); letter-spacing:.06em; padding-left:.06em; }
+    .ew-2 { margin-top:.55rem; font-weight:600; font-size:clamp(.95rem,2.1vw,1.7rem); letter-spacing:.62em; padding-left:.62em; color:rgba(255,255,255,.92); }
+    .ew span { display:inline-block; transform:translateY(105%); animation:letterUp .9s calc(1.05s + var(--i) * .04s) cubic-bezier(.16,1,.3,1) forwards; }
+    @keyframes letterUp { to { transform:none; } }
+    @keyframes entryIn { to { opacity:1; transform:none; } }
+    .entry-mouse { position:absolute; left:50%; bottom:2.2rem; width:24px; height:38px; margin-left:-12px; border:1.5px solid rgba(255,255,255,.75); border-radius:13px; opacity:0; animation:entryIn .9s 2.2s ease forwards; }
+    .entry-mouse i { position:absolute; left:50%; top:7px; width:3px; height:8px; margin-left:-1.5px; border-radius:2px; background:#fff; animation:mouseWheel 1.8s 2.6s ease-in-out infinite; }
+    .entry-hint { position:absolute; left:0; right:0; bottom:5.6rem; text-align:center; font-size:.78rem; font-weight:600; letter-spacing:.08em; color:rgba(255,255,255,.8); opacity:0; animation:entryIn .9s 2.4s ease forwards; }
+    @keyframes mouseWheel { 0%{transform:translateY(0);opacity:1} 70%{transform:translateY(10px);opacity:0} 100%{transform:translateY(0);opacity:0} }
+    @media (prefers-reduced-motion: reduce){ .entry-bg i,.entry-logo img,.entry-ring circle,.ew span,.entry-sub,.entry-mouse,.entry-mouse i{ animation:none !important; } .entry-logo img{clip-path:none} .entry-ring{display:none} .ew span,.entry-mouse{opacity:1; transform:none} }
+    html.holding, html.holding body { overflow:hidden; }
+    .entry.out { transform:translateY(-100%); transition:transform 1s cubic-bezier(.83,0,.17,1); }
+    .entry.out .entry-mark { opacity:0; transform:translateY(-40px); transition:opacity .5s ease, transform .8s cubic-bezier(.83,0,.17,1); }
+    nav { transition: padding .35s var(--ease), box-shadow .35s, transform .45s cubic-bezier(.16,1,.3,1) !important; }
+    .hero { grid-template-columns: minmax(0,1fr) !important; min-height:auto !important; }
+    .hero-left { padding: 8rem 4rem 6rem; }
+    .hero-left > * { max-width: 920px; }
+    @media (max-width:1100px){ .hero-left { padding: 4.5rem 1.5rem 4rem; } }
+    html { scroll-behavior: smooth; }
+    /* ── PAGE TRANSITION ── */
+    #page-transition {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease;
+    }
+    #page-transition.show {
+      opacity: 1;
+      pointer-events: all;
+    }
+    #page-transition.instant .pt-bar-top,
+    #page-transition.instant .pt-bar-bottom,
+    #page-transition.instant .pt-logo-wrap,
+    #page-transition.instant .pt-rule-top,
+    #page-transition.instant .pt-rule-bottom { transition: none !important; }
+
+    /* Curtain panels */
+    .pt-bar-top,
+    .pt-bar-bottom {
+      position: absolute;
+      left: 0; right: 0;
+      height: 50%;
+      background: #0a1829;
+      transition: transform 0.6s cubic-bezier(0.83, 0, 0.17, 1);
+      z-index: 1;
+    }
+    .pt-bar-top  { top: 0;    transform: translateY(-100%); }
+    .pt-bar-bottom { bottom: 0; transform: translateY(100%); }
+    #page-transition.show .pt-bar-top    { transform: translateY(0); }
+    #page-transition.show .pt-bar-bottom { transform: translateY(0); }
+
+    /* Subtle horizontal rule. top and bottom of screen */
+    .pt-rule-top,
+    .pt-rule-bottom {
+      position: absolute;
+      left: 0; right: 0;
+      height: 1px;
+      background: rgba(255,255,255,0.07);
+      z-index: 3;
+      opacity: 0;
+      transition: opacity 0.35s 0.3s ease;
+    }
+    .pt-rule-top    { top: 0; }
+    .pt-rule-bottom { bottom: 0; }
+    #page-transition.show .pt-rule-top,
+    #page-transition.show .pt-rule-bottom { opacity: 1; }
+
+    /* Centre content */
+    .pt-logo-wrap {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.25rem;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.45s 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.55s 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #page-transition.show .pt-logo-wrap {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Monogram. large and considered */
+    .pt-logo-wrap img { width: 240px; height: 240px; object-fit: contain; filter: drop-shadow(0 0 18px rgba(255,255,255,.18)); opacity: 1; }
+
+    /* Wordmark beneath monogram */
+    .pt-wordmark {
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+    }
+
+    /* Thin single line. no bar, just a quiet mark */
+    .pt-line {
+      width: 32px;
+      height: 1px;
+      background: rgba(255,255,255,0.4);
+    }
+
+    /* Exit */
+    #page-transition.hide .pt-bar-top    { transform: translateY(-100%); }
+    #page-transition.hide .pt-bar-bottom { transform: translateY(100%);  }
+    #page-transition.hide .pt-logo-wrap {
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 0.25s cubic-bezier(0.7, 0, 1, 1),
+                  transform 0.25s cubic-bezier(0.7, 0, 1, 1);
+    }
+    #page-transition.hide .pt-rule-top,
+    #page-transition.hide .pt-rule-bottom { opacity: 0; transition: opacity 0.2s ease; }
+
+    /* ══════════════════════════════════════════════════════════
+       CLIENT RESULTS  and  PROJECTS  (rebuilt)
+       Keep this block last in the stylesheet.
+       Replaces the two auto-scrolling marquees. Impact now comes
+       from hierarchy and scale, not motion.
+       ══════════════════════════════════════════════════════════ */
+
+    .proof-section { background: var(--navy); padding: 7rem 0; overflow: hidden; }
+    .proof-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-direction: row; gap: 2rem; margin-bottom: 3.25rem;
+    }
+
+    /* ── Featured quote ── */
+    .pf-feature {
+      display: grid; grid-template-columns: 1.1fr .9fr;
+      gap: 4rem; align-items: center;
+      padding-bottom: 0; margin-bottom: 0;
+    }
+    .pf-mark {
+      font-family: 'Nunito Sans', sans-serif; font-size: 4.5rem; font-weight: 900;
+      line-height: 1; height: 2.4rem; color: var(--blue); opacity: .5;
+      margin-bottom: 1.1rem; user-select: none; overflow: hidden;
+    }
+    .pf-quote {
+      font-size: clamp(1.28rem, 2.1vw, 1.95rem);
+      line-height: 1.45; font-weight: 400; letter-spacing: -.005em;
+      color: var(--white); margin: 0 0 1.75rem; font-style: normal;
+      transition: opacity .3s var(--ease), transform .3s var(--ease);
+    }
+    .pf-feature.swap .pf-quote,
+    .pf-feature.swap .pf-attrib,
+    .pf-feature.swap .pf-shot-img { opacity: 0; transform: translateY(6px); }
+
+    .pf-scope { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 2rem; }
+    .pf-scope span {
+      font-size: .66rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--blue-l); border: 1px solid rgba(122,164,212,.32);
+      padding: .35rem .7rem; border-radius: 100px;
+    }
+    .pf-attrib {
+      display: flex; align-items: center; gap: .85rem; flex-wrap: wrap;
+      transition: opacity .3s var(--ease), transform .3s var(--ease);
+    }
+    .pf-av {
+      width: 46px; height: 46px; border-radius: 50%; background: var(--blue);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .78rem; font-weight: 700; color: var(--white);
+      letter-spacing: .05em; flex-shrink: 0;
+    }
+    .pf-name { font-size: .95rem; font-weight: 600; color: var(--white); }
+    .pf-biz  { font-size: .74rem; color: rgba(255,255,255,.42); margin-top: .15rem; letter-spacing: .04em; }
+    .pf-visit {
+      margin-left: auto; display: inline-flex; align-items: center; gap: .45rem;
+      font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--white); text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,.3); padding-bottom: .25rem;
+      transition: border-color .25s var(--ease), color .25s var(--ease);
+    }
+    .pf-visit:hover { border-color: var(--blue-l); color: var(--blue-l); }
+    .pf-visit svg { transition: transform .25s var(--ease); }
+    .pf-visit:hover svg { transform: translateX(3px); }
+
+    /* the work itself, sitting beside the words about it */
+    .pf-shot {
+      position: relative; display: block; border-radius: 18px; overflow: hidden;
+      aspect-ratio: 4 / 3; background: #10294a; text-decoration: none;
+      box-shadow: 0 26px 60px rgba(0,0,0,.38);
+    }
+    .pf-shot-img {
+      position: absolute; inset: 0; background-size: cover; background-position: center;
+      transition: transform .7s var(--ease), opacity .3s var(--ease);
+    }
+    .pf-shot:hover .pf-shot-img { transform: scale(1.05); }
+    .pf-shot::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(14,36,63,0) 45%, rgba(14,36,63,.8) 100%);
+    }
+    .pf-shot-tag {
+      position: absolute; left: 1.25rem; bottom: 1.25rem; z-index: 2;
+      background: var(--blue); color: var(--white);
+      font-size: .62rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      padding: .38rem .85rem; border-radius: 100px;
+    }
+
+    /* ── Rotation controls ── */
+    .pf-controls { display: flex; align-items: center; gap: 1.25rem; margin-top: 2.5rem; }
+    .pf-dots { display: flex; gap: .45rem; }
+    .pf-dot {
+      width: 7px; height: 7px; padding: 0; border: none; border-radius: 100px;
+      background: rgba(255,255,255,.22); cursor: pointer;
+      transition: background .3s var(--ease), width .3s var(--ease);
+    }
+    .pf-dot:hover { background: rgba(255,255,255,.45); }
+    .pf-dot.on { background: var(--blue-l); width: 24px; }
+    .pf-nav { margin-left: auto; display: flex; gap: .5rem; }
+    .pf-btn {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.2); background: transparent; color: var(--white);
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
+    }
+    .pf-btn:hover { background: var(--white); color: var(--navy); border-color: var(--white); }
+    .pf-btn svg { display: block; }
+
+    /* ══════════════════ PROJECTS ══════════════════ */
+    .projects-section { padding: 8rem 0; background: var(--cream); overflow: visible; }
+    .projects-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; gap: 2rem; }
+
+    .pj-grid {
+      display: grid; grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: 16.5rem; gap: 1.25rem;
+    }
+    .pj-card {
+      position: relative; display: block; overflow: hidden;
+      border-radius: 16px; text-decoration: none; color: var(--white);
+      background: var(--navy); height: auto;
+      transition: transform .45s var(--ease), box-shadow .45s var(--ease);
+    }
+    .pj-card:hover { transform: translateY(-6px); box-shadow: 0 26px 55px rgba(14,36,63,.22); }
+    .pj-lg { grid-column: span 7; grid-row: span 2; }
+    .pj-md { grid-column: span 5; grid-row: span 1; }
+    .pj-sm { grid-column: span 3; grid-row: span 1; }
+
+    .pj-card-img { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform .7s var(--ease); }
+    .pj-card:hover .pj-card-img { transform: scale(1.06); }
+    .pj-card-shade {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(14,36,63,0) 0%, rgba(14,36,63,.42) 48%, rgba(14,36,63,.94) 100%);
+    }
+    .pj-tag {
+      position: absolute; top: 1.15rem; left: 1.15rem; z-index: 2;
+      background: rgba(84,126,188,.92); color: var(--white);
+      font-size: .58rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      padding: .32rem .75rem; border-radius: 100px; backdrop-filter: blur(4px);
+    }
+    .pj-card-inner { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.5rem; z-index: 2; }
+    .pj-lg .pj-card-inner { padding: 2.25rem; }
+
+    .pj-client {
+      font-size: .6rem; font-weight: 700; letter-spacing: .16em;
+      text-transform: none;
+      color: var(--blue-l); margin-bottom: .5rem;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .pj-title {
+      font-family: 'Nunito Sans', sans-serif; font-weight: 800; color: var(--white);
+      font-size: 1rem; line-height: 1.3; margin-bottom: .45rem;
+    }
+    .pj-lg .pj-title { font-size: 1.75rem; line-height: 1.22; margin-bottom: .7rem; }
+    .pj-md .pj-title { font-size: 1.15rem; }
+
+    /* description stays out of the way until the card is engaged */
+    .pj-desc {
+      font-size: .82rem; line-height: 1.65; color: rgba(255,255,255,.82);
+      margin: 0; max-width: 42ch;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .pj-sm .pj-desc, .pj-md .pj-desc {
+      max-height: 0; opacity: 0; overflow: hidden;
+      transition: max-height .4s var(--ease), opacity .3s var(--ease), margin .4s var(--ease);
+    }
+    .pj-sm:hover .pj-desc, .pj-md:hover .pj-desc { max-height: 5rem; opacity: 1; margin-top: .35rem; }
+
+    .pj-link {
+      display: inline-flex; align-items: center; gap: .45rem; margin-top: 1rem;
+      font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--white);
+    }
+    .pj-sm .pj-link { display: none; }
+    .pj-card:hover .pj-link svg { transform: translateX(4px); }
+    .pj-link svg { transition: transform .25s var(--ease); }
+
+    /* ── Responsive ── */
+    @media (max-width: 1100px) {
+      .pf-feature { grid-template-columns: 1fr; gap: 2.25rem; }
+      .pf-shot { order: -1; aspect-ratio: 16 / 10; }
+      .pf-visit { margin-left: 0; width: 100%; margin-top: .5rem; }
+      .pj-grid { grid-template-columns: repeat(6, 1fr); }
+      .pj-lg { grid-column: span 6; grid-row: span 2; }
+      .pj-md { grid-column: span 3; }
+      .pj-sm { grid-column: span 3; }
+    }
+
+    @media (max-width: 760px) {
+      .proof-section { padding: 4.5rem 0; }
+      .projects-section { padding: 4.5rem 0; }
+      .proof-header, .projects-header {
+        flex-direction: column; align-items: flex-start;
+        justify-content: flex-start; gap: 1.15rem; margin-bottom: 2.25rem;
+      }
+      .proof-header h2 { font-size: clamp(1.5rem, 7.2vw, 2rem); }
+      .review-cta { width: 100%; justify-content: center; }
+      .view-all {
+        opacity: 1; width: 100%; justify-content: center;
+        border: 1px solid rgba(14,36,63,.18); border-radius: 100px; padding: .8rem 1.15rem;
+      }
+
+      .pf-feature { gap: 1.75rem; }
+      .pf-mark { font-size: 3.25rem; height: 1.7rem; margin-bottom: .75rem; }
+      .pf-quote { font-size: 1.2rem; line-height: 1.5; margin-bottom: 1.35rem; }
+      .pf-scope { margin-bottom: 1.5rem; }
+
+      .pf-controls { margin-top: 2rem; gap: 1rem; }
+      .pf-btn { width: 36px; height: 36px; }
+
+      .pj-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 14.5rem; gap: .85rem; }
+      .pj-lg { grid-column: span 2; grid-row: span 2; }
+      .pj-md, .pj-sm { grid-column: span 1; grid-row: span 1; }
+      .pj-lg .pj-card-inner { padding: 1.5rem; }
+      .pj-lg .pj-title { font-size: 1.35rem; }
+      .pj-md .pj-title, .pj-sm .pj-title {
+        font-size: .86rem; line-height: 1.28;
+        display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+      }
+      .pj-md .pj-client, .pj-sm .pj-client { font-size: .55rem; letter-spacing: .12em; margin-bottom: .35rem; }
+      .pj-tag { font-size: .53rem; padding: .28rem .6rem; top: .9rem; left: .9rem; }
+      .pj-card-inner { padding: 1.1rem; }
+      .pj-md .pj-desc, .pj-sm .pj-desc, .pj-md .pj-link { display: none; }
+    }
+
+    /* ── HALF-WIDTH CARDS (Strictly Bins, Escape Bros) ── */
+    .pj-half { grid-column: span 6; grid-row: span 1; }
+    .pj-half .pj-title { font-size: 1.15rem; }
+    .pj-half .pj-desc {
+      max-height: 0; opacity: 0; overflow: hidden;
+      transition: max-height .4s var(--ease), opacity .3s var(--ease), margin .4s var(--ease);
+    }
+    .pj-half:hover .pj-desc { max-height: 5rem; opacity: 1; margin-top: .35rem; }
+    @media (max-width: 1100px) { .pj-half { grid-column: span 3; } }
+    @media (max-width: 760px) {
+      .pj-half { grid-column: span 1; }
+      .pj-half .pj-title {
+        font-size: .86rem; line-height: 1.28;
+        display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+      }
+      .pj-half .pj-client { font-size: .55rem; letter-spacing: .12em; margin-bottom: .35rem; }
+      .pj-half .pj-desc, .pj-half .pj-link { display: none; }
+    }
+
+    /* ── THIRD-WIDTH CARDS (newest builds) ── */
+    .pj-third { grid-column: span 4; }
+    @media (max-width: 1100px) { .pj-third { grid-column: span 2; } }
+    @media (max-width: 760px) { .pj-third { grid-column: span 1; } }
+
+  
+    .pref-source { display: inline-flex; align-items: center; gap: .6rem; margin-top: 1.4rem; padding: .62rem 1rem .62rem .8rem; background: #fff; border-radius: 999px; color: #1f1f1f; font-size: .78rem; font-weight: 600; text-decoration: none; line-height: 1.2; box-shadow: 0 6px 18px -8px rgba(0,0,0,.45); transition: transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s; }
+    .pref-source:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgba(84,126,188,.6); }
+    .pref-source:active { transform: scale(.97); }
+    .pref-source:focus-visible { outline: 2px solid #547EBC; outline-offset: 3px; }
+    .pref-source svg { flex: none; }
+  
+    .call-fab { display:none; }
+    @media (max-width: 768px) {
+      .call-fab { position:fixed; right:16px; bottom:16px; z-index:90; display:inline-flex; align-items:center; gap:.5rem; padding:.8rem 1.15rem; border-radius:999px; background:linear-gradient(180deg,#1b3a63 0%,#0E243F 100%); color:#fff; font-size:.8rem; font-weight:600; letter-spacing:.04em; text-decoration:none; box-shadow:0 2px 4px rgba(14,36,63,.25),0 14px 28px -8px rgba(14,36,63,.55); transition:transform .25s cubic-bezier(.34,1.56,.64,1),opacity .25s; }
+      .call-fab:hover { transform:translateY(-2px); }
+      .call-fab:active { transform:scale(.96); }
+      .call-fab:focus-visible { outline:2px solid #547EBC; outline-offset:3px; }
+      .call-fab.text-fab { right:auto; left:16px; background:#fff; color:#0E243F; box-shadow:0 2px 4px rgba(14,36,63,.18),0 14px 28px -8px rgba(14,36,63,.35); }
+    }
+    .cta-text-link:hover { opacity:.8; } .cta-text-link:focus-visible { outline:2px solid #547EBC; outline-offset:3px; }
+  
+
+    /* case study cue on every project card */
+    .pj-card::after {
+      content: ""; position: absolute; top: 1rem; right: 1rem; z-index: 4; width: 30px; height: 30px; border-radius: 50%;
+      background: rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230E243F' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E") center/13px no-repeat;
+      box-shadow: 0 6px 16px -6px rgba(14,36,63,.45);
+      transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+    }
+    .pj-card:hover::after { transform: translateX(3px) scale(1.06); }
+    .pj-card:active::after { transform: scale(.94); }
+    .pj-card:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+    .pj-card .pj-tag { max-width: calc(100% - 5rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* FAQ */
+    .faq-section { padding: 8rem 4rem; background: var(--cream); }
+    .faq-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 5rem; align-items: start; }
+    .faq-sub { margin-top: 1.25rem; color: var(--muted); font-size: .95rem; line-height: 1.7; max-width: 340px; }
+    .faq-list { border-top: 1px solid rgba(14,36,63,.1); }
+    .faq-item { border-bottom: 1px solid rgba(14,36,63,.1); }
+    .faq-item summary {
+      list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem;
+      padding: 1.5rem 0; font-size: 1.02rem; font-weight: 700; color: var(--navy); letter-spacing: .01em;
+      transition: color .2s;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary:hover { color: var(--blue); }
+    .faq-item summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 4px; }
+    .faq-item summary:active { opacity: .8; }
+    .faq-icon { position: relative; flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid rgba(14,36,63,.16); transition: transform .35s cubic-bezier(.34,1.56,.64,1), border-color .2s; }
+    .faq-icon::before, .faq-icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 1.5px; background: currentColor; transform: translate(-50%, -50%); }
+    .faq-icon::after { transform: translate(-50%, -50%) rotate(90deg); transition: opacity .2s; }
+    .faq-item[open] .faq-icon { transform: rotate(180deg); border-color: var(--blue); }
+    .faq-item[open] .faq-icon::after { opacity: 0; }
+    .faq-item p { padding: 0 3.5rem 1.6rem 0; color: var(--muted); font-size: .95rem; line-height: 1.7; }
+    @media (max-width: 900px) {
+      .faq-section { padding: 5rem 1.5rem; }
+      .faq-wrap { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+      .faq-item p { padding-right: 0; }
+    }
+  </style>
+  <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"ab95e155df1ceeec83139e0346d2b823"})});</script>
+  <img src="https://tracker.metricool.com/c3po.jpg?hash=ab95e155df1ceeec83139e0346d2b823" style="display:none" alt="" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Latitude Marketing",
+    "url": "https://www.latitudemarketing.au",
+    "logo": "https://www.latitudemarketing.au/Latitude_Marketing_Horizontal_Navy.png",
+    "image": "https://www.latitudemarketing.au/hero-poster.jpg",
+    "description": "Latitude Marketing is a Sydney-based digital marketing agency helping local businesses grow through website development, paid advertising, social media management, and content creation.",
+    "telephone": "+61435547317",
+    "email": "info@latitudemarketing.au",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Sutherland Shire",
+      "addressRegion": "NSW",
+      "addressCountry": "AU"
+    },
+    "areaServed": {
+      "@type": "GeoCircle",
+      "geoMidpoint": {
+        "@type": "GeoCoordinates",
+        "latitude": -34.0395,
+        "longitude": 151.0900
+      },
+      "geoRadius": "30000"
+    },
+    "priceRange": "$$",
+    "hasMap": "https://maps.google.com/?cid=11083024827161565617",
+    "sameAs": [
+      "https://www.instagram.com/latitude.marketing/",
+      "https://www.facebook.com/people/Latitude-Marketing/61582331022300/",
+      "https://www.linkedin.com/company/latitude-marketing-au/",
+      "https://maps.google.com/?cid=11083024827161565617"
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Digital Marketing Services",
+      "itemListElement": [
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Website Development"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Social Media Management"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Meta Advertising"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Google Ads"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Brand Strategy"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Google Business Profile Optimisation"}}
+      ]
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Latitude Marketing",
+    "url": "https://www.latitudemarketing.au",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://www.latitudemarketing.au/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1934768477184404');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+  <script async preferred-sources-control="manual" src="https://news.google.com/swg/js/v1/publisher.js"></script>
+  <script>
+    (self.PREFERRED_SOURCE = self.PREFERRED_SOURCE || []).push(function (ps) {
+      ps.init({ theme: 'dark', lang: 'en' });
+      function wire() {
+        document.querySelectorAll('.pref-source').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            try { e.preventDefault(); ps.addPreferredSource(); }
+            catch (err) { window.open(a.href, '_blank', 'noopener'); }
+          });
+        });
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
+    });
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does it cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on what your business needs, whether that's a website, Google, content, ads or all of it. After a 20 minute call you get a clear quote in writing, with no hourly rates and no surprise extras."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where should I start?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually with the foundation. If your website or Google Business Profile isn't working, ads and content won't either. The discovery call tells you what to fix first, and what can wait."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How soon will I see results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Google Business Profile and paid ads can start bringing in enquiries within weeks. Search rankings and organic content build over a few months. You get a clear plan for both before we start."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who owns the work and the accounts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You do. Your website, domain, Google profile, social pages and ad accounts all stay in your name."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Am I locked into a contract?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Ongoing work is month to month, and your ad spend stays in your own ad account."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who will I be working with?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Luke, directly. No account managers, no handoffs and no offshore teams."
+      }
+    }
+  ]
+}
+  </script>
+  <script defer src="/ga-events.js"></script>
+  <style>
+    /* ── numbering: one system across the page ── */
+    .drawer-num, .svc-stage-no, .proc-idx {
+      font-family: 'Nunito Sans', sans-serif; font-size: .62rem; font-weight: 800; letter-spacing: .2em;
+      color: var(--blue); font-variant-numeric: tabular-nums; text-transform: uppercase;
+    }
+    .svc-stage-no { display: flex; align-items: center; gap: .6rem; }
+    .svc-stage-no::after, .proc-idx::after { content: ''; display: inline-block; width: 18px; height: 1.5px; border-radius: 2px; background: var(--blue); }
+    .svc-ghost, .proc-big {
+      font-family: 'Nunito Sans', sans-serif; font-weight: 900; font-size: clamp(4.5rem, 8vw, 6.5rem) !important;
+      line-height: 1; letter-spacing: 0; font-variant-numeric: tabular-nums;
+      color: transparent; -webkit-text-stroke: 1.5px rgba(84,126,188,.2) !important;
+    }
+    .svc-ghost { top: 2.4rem !important; right: 0 !important; bottom: auto !important; transform: none !important; }
+    .proc-step { position: relative; }
+    .proc-big { position: absolute; top: 1.5rem; right: 1.25rem; margin: 0; pointer-events: none; z-index: 0; }
+    .proc-step > *:not(.proc-big) { position: relative; z-index: 1; }
+    .proc-tag { display: flex; align-items: center; gap: .6rem; margin-top: .25rem; font-weight: 800; letter-spacing: .2em; }
+    .proc-idx { display: inline-flex; align-items: center; gap: .6rem; }
+    .proc-step h3 { margin-top: 1.6rem; }
+    /* ── HERO: two columns with recent builds ── */
+    .hero { grid-template-columns: minmax(0,1.02fr) minmax(0,1fr) !important; min-height: min(100vh, 980px) !important; background: var(--cream); overflow: hidden; }
+    .hero-left { padding: 7rem 2rem 5rem max(4rem, calc((100vw - 1240px) / 2)) !important; }
+    .hero-left > * { max-width: 640px; }
+    .hero-h1 { font-size: clamp(2.8rem, 4.6vw, 5.2rem); }
+    .hero-trust { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.1rem; margin-top: 2rem; font-size: .8rem; color: rgba(14,36,63,.62); opacity: 0; animation: cineIn .9s 1s var(--ease) forwards; }
+    .hero-h1 { text-shadow: none !important; }
+    .hero-left::after { display: none !important; }
+    .ht-item { display: inline-flex; align-items: center; gap: .45rem; }
+    .ht-item b { color: var(--navy); font-weight: 900; }
+    .ht-stars { color: var(--blue); letter-spacing: .08em; font-size: .78rem; }
+    .ht-rule { width: 1px; height: 14px; background: rgba(14,36,63,.16); }
+    @media (max-width: 1000px) {
+      .hero { grid-template-columns: minmax(0,1fr) !important; min-height: auto !important; }
+      .hero-left { padding: 3.5rem 1.5rem 1.5rem !important; order: 1; }
+      .hero-globe { position: absolute !important; right: -45vw; top: 3rem; width: 100vw; height: 100vw; min-height: 0 !important; opacity: .35; pointer-events: none; }
+      .hg-label { display: none !important; }
+      .ht-rule { display: none; }
+      .hero-h1 { font-size: clamp(1.9rem, 7.6vw, 3rem) !important; }
+    }
+    @media (prefers-reduced-motion: reduce) { .hero-trust { animation: none; opacity: 1; } .hg-lats line, .hg-ring, .hg-mer { animation: none !important; stroke-dashoffset: 0 !important; } }
+
+    /* ── one eyebrow, one heading scale ── */
+    .eyebrow, .section-eyebrow, .proof-eyebrow, .mk-tag, .hero-tag {
+      display: inline-flex !important; align-items: center; gap: .6rem; font-size: .68rem !important; font-weight: 700 !important; letter-spacing: .22em !important; text-transform: uppercase;
+    }
+    .proof-eyebrow, .mk-tag { color: var(--blue-l) !important; }
+    .mk-tag::before { content: ''; display: block; width: 22px; height: 1.5px; background: var(--blue-l); border-radius: 2px; }
+    .proof-eyebrow::before { width: 22px !important; height: 1.5px !important; border-radius: 2px; }
+    .hero-tag::before { width: 22px !important; }
+    .proof-header h2, .cta-text h2, .mk-copy h2 {
+      font-family: 'Nunito Sans', sans-serif; font-size: clamp(2rem, 3.8vw, 3.5rem) !important; font-weight: 800 !important;
+      line-height: 1.07 !important; letter-spacing: .04em !important; text-transform: uppercase;
+    }
+    .mk-copy h2 { font-size: clamp(1.9rem, 3.2vw, 3rem) !important; }
+    .stat-num { font-size: clamp(2.6rem, 4.8vw, 4rem) !important; letter-spacing: .01em !important; font-variant-numeric: tabular-nums; }
+    .stat-lbl { margin-top: .6rem; }
+    /* ── HERO: Latitude Navy with the brand globe ── */
+    .hero { background: radial-gradient(70% 90% at 78% 45%, rgba(84,126,188,.26), transparent 60%), radial-gradient(60% 70% at 0% 100%, rgba(84,126,188,.12), transparent 60%), var(--navy) !important; color: #fff; }
+    .hero .film-grain { mix-blend-mode: overlay; opacity: .08; }
+    .hero-left { background: transparent !important; }
+    .hero-left::before { background-image: linear-gradient(to bottom, rgba(255,255,255,.05) 1px, transparent 1px) !important; background-size: 100% 58px !important; }
+    .hero-tag { color: #7aa4d4 !important; }
+    .hero-tag::before { background: #7aa4d4 !important; }
+    .hero-h1 { color: #fff !important; }
+    .hero-h1 .hline:nth-child(3) span, .hero-h1 .hline:nth-child(4) span { color: #7aa4d4; }
+    .hero-sub { color: rgba(255,255,255,.72) !important; }
+    .hero .btn-dark { background: #fff !important; color: var(--navy) !important; box-shadow: 0 18px 40px -14px rgba(0,0,0,.5) !important; }
+    .hero .btn-dark:hover { background: #e8eef7 !important; }
+    .hero .btn-ghost { background: transparent !important; color: #fff !important; border: 1px solid rgba(255,255,255,.35) !important; }
+    .hero .btn-ghost:hover { border-color: #fff !important; background: rgba(255,255,255,.06) !important; }
+    .hero-trust { color: rgba(255,255,255,.6); }
+    .ht-item b { color: #fff; }
+    .ht-stars { color: #7aa4d4; }
+    .ht-rule { background: rgba(255,255,255,.2); }
+    .hero-scroll { color: rgba(255,255,255,.45) !important; }
+    .hero-scroll .scroll-bar { background: rgba(255,255,255,.25) !important; }
+
+    .hero-globe { position: relative; display: grid; place-items: center; min-height: 560px; }
+    .hg-glow { position: absolute; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(84,126,188,.45), rgba(84,126,188,0)); filter: blur(30px); }
+    .hg-svg { position: relative; width: min(88%, 600px); height: auto; overflow: visible; }
+    .hg-orbit { fill: none; stroke: rgba(255,255,255,.08); stroke-width: 1; stroke-dasharray: 2 7; }
+    .hg-ring { fill: rgba(14,36,63,.35); stroke: #547EBC; stroke-width: 2; stroke-dasharray: 1600; stroke-dashoffset: 1600; animation: hgDraw 2.2s .2s cubic-bezier(.65,0,.35,1) forwards; }
+    .hg-lats line { stroke: rgba(255,255,255,.16); stroke-width: 1; stroke-linecap: round; stroke-dasharray: 520; stroke-dashoffset: 520; animation: hgDraw 1.6s calc(.6s + var(--i) * .06s) cubic-bezier(.16,1,.3,1) forwards; }
+    .hg-lats line.eq { stroke: #7aa4d4; stroke-width: 1.6; }
+    .hg-mer { fill: none; stroke: rgba(255,255,255,.07); stroke-width: 1; stroke-dasharray: 1700; stroke-dashoffset: 1700; animation: hgDraw 2.4s 1.2s cubic-bezier(.65,0,.35,1) forwards; }
+    .hg-pin { fill: #7aa4d4; opacity: 0; animation: hgPin 2.6s 2.2s ease-out infinite; transform-origin: 361px 383px; }
+    @keyframes hgDraw { to { stroke-dashoffset: 0; } }
+    @keyframes hgPin { 0% { opacity: 1; r: 5; } 60% { opacity: .2; r: 14; } 100% { opacity: 1; r: 5; } }
+    .hg-mono { position: absolute; width: min(30%, 200px); height: auto; opacity: 0; transform: scale(.85); animation: hgMono 1.4s 1s cubic-bezier(.16,1,.3,1) forwards; filter: drop-shadow(0 18px 40px rgba(0,0,0,.35)); }
+    @keyframes hgMono { to { opacity: 1; transform: none; } }
+    .hg-label { position: absolute; bottom: 7%; right: 8%; display: inline-flex; align-items: center; gap: .6rem; font-size: .64rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+    .hg-label span { color: #7aa4d4; }
+    .hg-label::before { content: ''; width: 22px; height: 1.5px; background: #7aa4d4; border-radius: 2px; }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE TRANSITION -->
+  <div id="page-transition" aria-hidden="true">
+    <div class="pt-bar-top"></div>
+    <div class="pt-bar-bottom"></div>
+    <div class="pt-rule-top"></div>
+    <div class="pt-rule-bottom"></div>
+    <div class="pt-logo-wrap">
+      <img src="Latitude_Marketing_Monogram_White.png" alt="Latitude Marketing" width="200" height="200" />
+      <div class="pt-line"></div>
+      <div class="pt-wordmark">Latitude Marketing</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      try {
+        if (sessionStorage.getItem('lat-nav')) {
+          sessionStorage.removeItem('lat-nav');
+          var el = document.getElementById('page-transition');
+          if (el) { el.className = 'instant show'; el.style.opacity = '1'; }
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- NAV. always white/visible -->
+  <nav id="nav">
+    <a href="/" class="nav-logo">
+      <img src="Latitude_Marketing_Horizontal_Navy.png" alt="Latitude Marketing" width="86" height="34" />
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="/about">About</a></li>
+          <li><a href="/work">Our Work</a></li>
+        <li><a href="/services">Services</a></li>
+        <li><a href="/tradie-websites">Tradie Websites</a></li>
+      </ul>
+      <a href="/contact" class="nav-cta">BOOK A DISCOVERY CALL</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div id="drawer-overlay"></div>
+  <div id="mobile-drawer">
+    <a href="/"><span class="drawer-num">01</span>Home</a>
+    <a href="/about"><span class="drawer-num">02</span>About</a>
+    <a href="/work"><span class="drawer-num">03</span>Our Work</a>
+    <a href="/services"><span class="drawer-num">04</span>Services</a>
+    <a href="/tradie-websites"><span class="drawer-num">05</span>Tradie Websites</a>
+    <a href="/contact"><span class="drawer-num">06</span>Contact</a>
+    <a href="/contact" class="drawer-cta">BOOK A DISCOVERY CALL</a>
+  </div>
+
+  <!-- HERO -->
+  <!-- ENTRY: full-screen showreel with logo -->
+  <div class="entry" id="entry" role="dialog" aria-label="Latitude Marketing" tabindex="-1">
+    <div class="entry-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+    <svg class="entry-grain" aria-hidden="true"><filter id="eg"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#eg)"/></svg>
+    <div class="entry-mark" id="entryMark">
+      <span class="entry-logo"><svg class="entry-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/></svg><img src="Latitude_Marketing_Monogram_White.png" alt="" width="200" height="200"></span>
+      <p class="entry-word" aria-label="Latitude Marketing"><span class="ew ew-1" aria-hidden="true"><span style="--i:0">L</span><span style="--i:1">A</span><span style="--i:2">T</span><span style="--i:3">I</span><span style="--i:4">T</span><span style="--i:5">U</span><span style="--i:6">D</span><span style="--i:7">E</span></span><span class="ew ew-2" aria-hidden="true"><span style="--i:8">M</span><span style="--i:9">A</span><span style="--i:10">R</span><span style="--i:11">K</span><span style="--i:12">E</span><span style="--i:13">T</span><span style="--i:14">I</span><span style="--i:15">N</span><span style="--i:16">G</span></span></p>
+    </div>
+    <span class="entry-mouse" aria-hidden="true"><i></i></span>
+    <span class="entry-hint" aria-hidden="true">Scroll or tap to enter</span>
+  </div>
+  <script>
+    (function(){
+      var e=document.getElementById('entry'); if(!e) return;
+      var seen=false; try{ seen=sessionStorage.getItem('lat-hold')==='1'; }catch(x){}
+      var internal=false; try{ internal=!!sessionStorage.getItem('lat-nav'); }catch(x){}
+      /* Nov 2026: entry hold switched off. GA4 showed first-time visitors stalling on it (10s avg engagement, 30% engaged). */
+      e.remove(); return;
+      try{ sessionStorage.setItem('lat-hold','1'); }catch(x){}
+      document.documentElement.classList.add('holding');
+      var ready=false, gone=false; setTimeout(function(){ ready=true; },900);
+      function leave(){ if(gone||!ready) return; gone=true;
+        e.classList.add('out'); document.documentElement.classList.remove('holding');
+        setTimeout(function(){ e.remove(); },1000);
+        ['wheel','touchmove','keydown','click'].forEach(function(t){ window.removeEventListener(t,leave); });
+      }
+      window.addEventListener('wheel',leave,{passive:true});
+      window.addEventListener('touchmove',leave,{passive:true});
+      window.addEventListener('keydown',leave);
+      e.addEventListener('click',leave);
+      setTimeout(function(){ ready=true; leave(); },7000);
+    })();
+  </script>
+
+  <section class="hero" id="hero">
+
+    <div class="film-grain" aria-hidden="true"></div>
+
+    <!-- LEFT: text -->
+    <div class="hero-left">
+      <div class="hero-tag">Sutherland Shire, Sydney</div>
+      <h1 class="hero-h1">
+        <span class="hline"><span>YOUR BUSINESS</span></span>
+        <span class="hline"><span>DESERVES TO BE</span></span>
+        <span class="hline"><span>IMPOSSIBLE</span></span>
+        <span class="hline"><span>TO IGNORE.</span></span>
+      </h1>
+      <p class="hero-sub">Strategy-led websites, search visibility and advertising for Sydney businesses that want more enquiries, not more noise.</p>
+      <div class="hero-btns">
+        <a href="/contact" class="btn-dark">BOOK A DISCOVERY CALL</a>
+        <a href="/services" class="btn-ghost">Our Services</a>
+      </div>
+      <div class="hero-trust">
+        <div class="ht-item"><span class="ht-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span><b>5.0</b> on Google</span></div>
+        <span class="ht-rule" aria-hidden="true"></span>
+        <div class="ht-item"><span><b>12</b> local businesses launched</span></div>
+        <span class="ht-rule" aria-hidden="true"></span>
+        <div class="ht-item"><span><b>No</b> lock-in contracts</span></div>
+      </div>
+      <div class="hero-scroll" aria-hidden="true">
+        <div class="scroll-bar"></div>
+        Scroll
+      </div>
+    </div>
+
+    <!-- RIGHT: brand globe -->
+    <div class="hero-globe" aria-hidden="true">
+      <div class="hg-glow"></div>
+      <svg class="hg-svg" viewBox="0 0 600 600">
+        <circle class="hg-orbit" cx="300" cy="300" r="292"/>
+        <circle class="hg-ring" cx="300" cy="300" r="250"/>
+        <g class="hg-lats"><line class="lat " x1="181.3" y1="80.0" x2="418.7" y2="80.0" style="--i:0"/><line class="lat " x1="140.5" y1="107.5" x2="459.5" y2="107.5" style="--i:1"/><line class="lat " x1="112.2" y1="135.0" x2="487.8" y2="135.0" style="--i:2"/><line class="lat " x1="91.2" y1="162.5" x2="508.8" y2="162.5" style="--i:3"/><line class="lat " x1="75.5" y1="190.0" x2="524.5" y2="190.0" style="--i:4"/><line class="lat " x1="64.0" y1="217.5" x2="536.0" y2="217.5" style="--i:5"/><line class="lat " x1="56.1" y1="245.0" x2="543.9" y2="245.0" style="--i:6"/><line class="lat " x1="51.5" y1="272.5" x2="548.5" y2="272.5" style="--i:7"/><line class="lat eq" x1="50.0" y1="300.0" x2="550.0" y2="300.0" style="--i:8"/><line class="lat " x1="51.5" y1="327.5" x2="548.5" y2="327.5" style="--i:9"/><line class="lat " x1="56.1" y1="355.0" x2="543.9" y2="355.0" style="--i:10"/><line class="lat " x1="64.0" y1="382.5" x2="536.0" y2="382.5" style="--i:11"/><line class="lat " x1="75.5" y1="410.0" x2="524.5" y2="410.0" style="--i:12"/><line class="lat " x1="91.2" y1="437.5" x2="508.8" y2="437.5" style="--i:13"/><line class="lat " x1="112.2" y1="465.0" x2="487.8" y2="465.0" style="--i:14"/><line class="lat " x1="140.5" y1="492.5" x2="459.5" y2="492.5" style="--i:15"/><line class="lat " x1="181.3" y1="520.0" x2="418.7" y2="520.0" style="--i:16"/></g>
+        <ellipse class="hg-mer" cx="300" cy="300" rx="120" ry="250"/>
+        <ellipse class="hg-mer" cx="300" cy="300" rx="210" ry="250"/>
+        <circle class="hg-pin" cx="361" cy="383" r="6"/>
+      </svg>
+      <img class="hg-mono" src="Latitude_Marketing_Monogram_White_Transparent.png" alt="" width="200" height="200">
+      <div class="hg-label"><span>34.0&deg; S</span> Sutherland Shire, Sydney</div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee-track">
+      <span>SAL Roofing</span><span class="mdot">·</span>
+      <span>REPAIR HVAC SERVICES</span><span class="mdot">·</span>
+      <span>The Gymea Lily</span><span class="mdot">·</span>
+      <span>Stateline Contract Shooting</span><span class="mdot">·</span>
+      <span>New Life Air</span><span class="mdot">·</span>
+      <span>BRO INDUSTRIES</span><span class="mdot">·</span>
+      <span>SportsGift Trophies</span><span class="mdot">·</span>
+      <span>Strictly Bins</span><span class="mdot">·</span>
+      <span>Escape Bros</span><span class="mdot">·</span>
+      <span>Ready Now Tradie Hire</span><span class="mdot">·</span>
+      <span>Marschke Brothers Construction</span><span class="mdot">·</span>
+      <span>Capital Constructor Group</span><span class="mdot">·</span>
+      <span>SAL Roofing</span><span class="mdot">·</span>
+      <span>REPAIR HVAC SERVICES</span><span class="mdot">·</span>
+      <span>The Gymea Lily</span><span class="mdot">·</span>
+      <span>Stateline Contract Shooting</span><span class="mdot">·</span>
+      <span>New Life Air</span><span class="mdot">·</span>
+      <span>BRO INDUSTRIES</span><span class="mdot">·</span>
+      <span>SportsGift Trophies</span><span class="mdot">·</span>
+      <span>Strictly Bins</span><span class="mdot">·</span>
+      <span>Escape Bros</span><span class="mdot">·</span>
+      <span>Ready Now Tradie Hire</span><span class="mdot">·</span>
+      <span>Marschke Brothers Construction</span><span class="mdot">·</span>
+      <span>Capital Constructor Group</span><span class="mdot">·</span>
+    </div>
+  </div>
+
+
+  <!-- FREE HOMEPAGE MOCKUP (Nov 2026) -->
+  <section class="mk-band" id="free-mockup">
+    <div class="mk-wrap">
+      <div class="mk-copy">
+        <div class="mk-tag">Free homepage mockup</div>
+        <h2>See your new homepage before you spend a cent.</h2>
+        <p>Tell us your business. We build a homepage around your work and send you a private link, usually within 48 hours. No cost, no lock-in.</p>
+      </div>
+      <form class="mk-form" id="mockupForm" action="https://formspree.io/f/mjglroqj" method="POST">
+        <input type="hidden" name="_subject" value="Free homepage mockup request (homepage)">
+        <input type="hidden" name="source" value="homepage mockup band">
+        <label>Business name<input name="business" required autocomplete="organization"></label>
+        <label>Website or Instagram (optional)<input name="current_site"></label>
+        <label>Your name<input name="name" required autocomplete="name"></label>
+        <label>Mobile<input name="phone" type="tel" required autocomplete="tel"></label>
+        <button type="submit" class="btn-dark mk-btn" id="mockupBtn">GET MY FREE MOCKUP</button>
+      </form>
+    </div>
+  </section>
+  <style>
+    .mk-band{background:var(--navy);color:#C9D3E3;padding:5rem 4rem}
+    .mk-wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+    .mk-tag{font-size:.67rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--blue-l);margin-bottom:1rem}
+    .mk-copy h2{font-family:'Nunito Sans',sans-serif;font-size:clamp(1.9rem,3vw,2.8rem);font-weight:900;line-height:1.05;color:#fff;margin:0 0 1rem}
+    .mk-copy p{font-size:1rem;line-height:1.7;max-width:32rem}
+    .mk-form{background:#fff;border-radius:18px;padding:2rem;display:grid;grid-template-columns:1fr 1fr;gap:.9rem;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+    .mk-form label{display:grid;gap:.35rem;font-size:.75rem;font-weight:600;letter-spacing:.04em;color:var(--navy)}
+    .mk-form small{font-weight:400;color:rgba(14,36,63,.55)}
+    .mk-form input{font:inherit;font-size:1rem;font-weight:400;padding:.75rem .9rem;border:1px solid rgba(14,36,63,.18);border-radius:10px;background:var(--cream);color:var(--navy)}
+    .mk-form input:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:transparent}
+    .mk-btn{grid-column:1/-1;justify-content:center;border:0;cursor:pointer;margin-top:.4rem}
+    @media (max-width:900px){.mk-band{padding:3.5rem 1.5rem}.mk-wrap{grid-template-columns:1fr;gap:2rem}.mk-form{grid-template-columns:1fr;padding:1.5rem}}
+  </style>
+  <script>
+  (function(){
+    var f=document.getElementById('mockupForm'),b=document.getElementById('mockupBtn');if(!f)return;
+    f.addEventListener('submit',async function(e){
+      e.preventDefault();b.textContent='Sending...';b.disabled=true;
+      try{
+        var r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
+        if(!r.ok)throw 0;
+        var sent=false,go=function(){if(sent)return;sent=true;location.href='/thank-you';};
+        try{var _fd=new FormData(f);fetch('/api/lead-sms',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'concept',name:_fd.get('name'),business:_fd.get('business'),phone:_fd.get('phone'),current_site:_fd.get('current_site')||_fd.get('website')||''})});}catch(_){}
+        if(typeof fbq==='function')fbq('track','Lead',{content_name:'homepage_mockup'});
+        if(typeof gtag==='function'){gtag('event','conversion',{send_to:'AW-18508542142/pox7CPvNvp0dEL7hx_lE',value:1.0,currency:'AUD'});gtag('event','generate_lead',{form_name:'homepage_mockup',event_callback:go,event_timeout:1500});}
+        setTimeout(go,1600);
+      }catch(_){b.textContent='Something went wrong. Call 0435 547 317';b.disabled=false;}
+    });
+  })();
+  </script>
+
+  <!-- ABOUT -->
+  <section class="about-section">
+    <div class="section-wrap about-grid" id="sydney-marketing-agency">
+
+      <!-- IMAGE LEFT -->
+      <div class="about-img-wrap reveal">
+        <div class="about-img-inner">
+          <video
+            src="about-video.mp4"
+            poster="about-poster.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+            aria-label="Luke McGrath, Founder of Latitude Marketing"
+            style="width:100%;height:100%;object-fit:cover;display:block;"
+          ></video>
+        </div>
+      </div>
+
+      <!-- TEXT RIGHT -->
+      <div class="about-text reveal d2">
+        <div class="section-eyebrow">Sydney Digital Marketing Agency</div>
+        <h2 class="display">BUILT ON REAL EXPERIENCE. BUILT FOR YOU.</h2>
+        <p style="margin-top:1.5rem">Latitude Marketing was founded by <strong>Luke McGrath</strong>, a marketer with over a decade working across some of Australia's most recognised sport and entertainment brands.</p>
+        <p>Before Latitude, Luke was Group Marketing Executive at the <strong>Cronulla-Sutherland Sharks</strong>, with earlier roles at the <strong>Australian Turf Club</strong> and <strong>Tabcorp</strong>. He brings that same level of thinking to local businesses across the Sutherland Shire and Sydney.</p>
+        <p>You work directly with Luke. No handoffs, no account managers, no offshore teams.</p>
+        <div class="cred-list">
+          <div class="cred-item"><span>Cronulla-Sutherland Sharks</span><span>Group Marketing, NRL</span></div>
+          <div class="cred-item"><span>Australian Turf Club</span><span>Trade &amp; Brand Marketing</span></div>
+          <div class="cred-item"><span>Tabcorp</span><span>Digital Marketing</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services-section">
+    <div class="section-wrap">
+      <div class="services-header reveal">
+        <div>
+          <div class="eyebrow">What We Do</div>
+          <h2 class="display">THE SYSTEM THAT DRIVES ENQUIRIES</h2>
+        </div>
+        <a href="/services" class="view-all">View all services</a>
+      </div>
+
+      <div class="svc-stages" id="svcStages">
+        <div class="svc-stage" data-stage="0">
+          <span class="svc-fill" aria-hidden="true"></span><span class="svc-dot" aria-hidden="true"></span><span class="svc-ghost" aria-hidden="true" data-n="01">01</span>
+          <div class="svc-stage-no">01</div>
+          <div class="svc-stage-name"><span data-t="Foundation">Foundation</span></div>
+          <p class="svc-stage-note">Get this right before you spend a dollar on traffic.</p>
+          <ul class="svc-list">
+            <li><a href="/services">Website Development</a></li>
+            <li><a href="/services">Brand Strategy</a></li>
+          </ul>
+        </div>
+        <div class="svc-stage" data-stage="1">
+          <span class="svc-fill" aria-hidden="true"></span><span class="svc-dot" aria-hidden="true"></span><span class="svc-ghost" aria-hidden="true" data-n="02">02</span>
+          <div class="svc-stage-no">02</div>
+          <div class="svc-stage-name"><span data-t="Visibility">Visibility</span></div>
+          <p class="svc-stage-note">Turn up when someone actually goes looking for you.</p>
+          <ul class="svc-list">
+            <li><a href="/services">Google Business Profile</a></li>
+            <li><a href="/services">Social Media &amp; Content</a></li>
+            <li><a href="/services">AI Search Visibility</a></li>
+          </ul>
+        </div>
+        <div class="svc-stage" data-stage="2">
+          <span class="svc-fill" aria-hidden="true"></span><span class="svc-dot" aria-hidden="true"></span><span class="svc-ghost" aria-hidden="true" data-n="03">03</span>
+          <div class="svc-stage-no">03</div>
+          <div class="svc-stage-name"><span data-t="Demand">Demand</span></div>
+          <p class="svc-stage-note">Put budget behind it and measure what comes back.</p>
+          <ul class="svc-list">
+            <li><a href="/services">Paid Advertising</a></li>
+            <li><a href="/services">Performance Marketing</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENT RESULTS -->
+  <section class="proof-section">
+    <div class="proof-inner proof-gutter">
+
+      <div class="proof-header reveal">
+        <div>
+          <div class="proof-eyebrow">Client Results</div>
+          <h2>WHAT OUR CLIENTS SAY</h2>
+        </div>
+        <a href="https://g.page/r/CbHZzCNc0M6ZEBM/review" target="_blank" rel="noopener" class="review-cta">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.8 1.7 7-6.3-3.8-6.3 3.8 1.7-7L1 9.2l7.1-.6z"></path></svg>
+          Leave us a review
+        </a>
+      </div>
+
+      <div class="pf-feature reveal" id="pfFeature">
+        <div class="pf-feature-body">
+          <div class="pf-mark">&ldquo;</div>
+          <blockquote class="pf-quote" id="pfQuote">Luke built us from nothing. New website, Google Ads, the whole lot. We were a brand new business with no online presence and within three months we had a steady flow of enquiries coming through.</blockquote>
+          <div class="pf-scope" id="pfScope"><span>Website</span><span>Google Ads</span><span>Google Business</span></div>
+          <div class="pf-attrib">
+            <div class="pf-av" id="pfAv">ZK</div>
+            <div>
+              <div class="pf-name" id="pfName">Zac Kennedy</div>
+              <div class="pf-biz" id="pfBiz">REPAIR HVAC SERVICES</div>
+            </div>
+            <a class="pf-visit" id="pfVisit" href="/work/repair-hvac-services">View the work <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+
+          <div class="pf-controls">
+            <div class="pf-dots" id="pfDots"><button class="pf-dot on" type="button" data-i="0" aria-label="Review 1"></button><button class="pf-dot" type="button" data-i="1" aria-label="Review 2"></button><button class="pf-dot" type="button" data-i="2" aria-label="Review 3"></button><button class="pf-dot" type="button" data-i="3" aria-label="Review 4"></button><button class="pf-dot" type="button" data-i="4" aria-label="Review 5"></button><button class="pf-dot" type="button" data-i="5" aria-label="Review 6"></button></div>
+            <div class="pf-nav">
+              <button class="pf-btn" type="button" id="pfPrev" aria-label="Previous review"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+              <button class="pf-btn" type="button" id="pfNext" aria-label="Next review"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+        </div>
+
+        <a class="pf-shot" id="pfShot" href="/work/repair-hvac-services" aria-label="View the work we did for Zac Kennedy">
+          <div class="pf-shot-img" id="pfShotImg" style="background-image:url('project-hvac.jpg')"></div>
+          <span class="pf-shot-tag" id="pfShotTag">Website + Google Ads</span>
+        </a>
+      </div>
+
+
+
+    </div>
+  </section>
+
+  <!-- PROJECT SHOWCASE -->
+  <section class="projects-section" id="projects">
+    <div class="pj-gutter">
+
+      <div class="projects-header reveal">
+        <div>
+          <div class="eyebrow">Our Work</div>
+          <h2 class="display">PROJECTS WE'RE PROUD OF</h2>
+        </div>
+        <div class="projects-header-actions">
+          <a href="/work" class="view-all">View all work <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <a href="/contact" class="view-all">Start your project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="pj-grid reveal">
+        <a class="pj-card pj-lg" href="/work/sal-roofing">
+          <div class="pj-card-img" style="background-image:url('project-salroofing.jpg')"></div>
+          <div class="pj-card-shade"></div>
+          <span class="pj-tag">Website + Paid Ads</span>
+          <div class="pj-card-inner">
+            <div class="pj-client">SAL Roofing</div>
+            <h3 class="pj-title">Sharper positioning and paid visibility for a metal roofing specialist</h3>
+            <p class="pj-desc">Refreshed website plus Meta and Google Ads, putting SAL Roofing's Colorbond work in front of Sydney homeowners actively searching for a roofer.</p>
+            <span class="pj-link">View project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
+        </a>
+        <a class="pj-card pj-md" href="/work/repair-hvac-services">
+          <div class="pj-card-img" style="background-image:url('project-hvac.jpg')"></div>
+          <div class="pj-card-shade"></div>
+          <span class="pj-tag">Website + Google Ads</span>
+          <div class="pj-card-inner">
+            <div class="pj-client">REPAIR HVAC SERVICES</div>
+            <h3 class="pj-title">Zero online presence to fully visible</h3>
+            <p class="pj-desc">REPAIR HVAC had no online presence at all. We built their website, set up Google Business, launched social media and got them showing up locally.</p>
+            <span class="pj-link">View project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
+        </a>
+        <a class="pj-card pj-md" href="/work/the-gymea-lily">
+          <div class="pj-card-img" style="background-image:url('project-gymea.jpg')"></div>
+          <div class="pj-card-shade"></div>
+          <span class="pj-tag">Social Media + EDM</span>
+          <div class="pj-card-inner">
+            <div class="pj-client">The Gymea Lily</div>
+            <h3 class="pj-title">Full digital takeover for a local lifestyle brand</h3>
+            <p class="pj-desc">Content, socials, email campaigns, website and paid ads run as one system, keeping The Gymea Lily in front of the Shire every week.</p>
+            <span class="pj-link">View project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
+        </a>
+        <a class="pj-card pj-sm" href="/work/stateline-contract-shooting">
+          <div class="pj-card-img" style="background-image:url('project-stateline.jpg')"></div>
+          <div class="pj-card-shade"></div>
+          <span class="pj-tag">Website Build</span>
+          <div class="pj-card-inner">
+            <div class="pj-client">STATELINE CONTRACT SHOOTING</div>
+            <h3 class="pj-title">Built to be found across NSW</h3>
+            <p class="pj-desc">Stateline had no website. We built a four page site around Sam's licences, species covered and service area.</p>
+            <span class="pj-link">View project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
+        </a>
+        <a class="pj-card pj-sm" href="/work/bro-industries">
+          <div class="pj-card-img" style="background-image:url('project-bro.jpg')"></div>
+          <div class="pj-card-shade"></div>
+          <span class="pj-tag">Website + Social + Brand</span>
+          <div class="pj-card-inner">
+            <div class="pj-client">BRO INDUSTRIES</div>
+            <h3 class="pj-title">A professional foundation for a licensed plumber</h3>
+            <p class="pj-desc">Website, social media presence and brand positioning built from scratch, giving BRO INDUSTRIES a base to scale from across Sydney.</p>
+            <span class="pj-link">View project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
+        </a>
+        <a class="pj-card pj-sm" href="/work/new-life-air">
+          <div class="pj-card-img" style="background-image:url('project-newlifeair.jpg')"></div>
+          <div class="pj-card-shade"></div>
+          <span class="pj-tag">Website + Paid Ads</span>
+          <div class="pj-card-inner">
+            <div class="pj-client">NEW LIFE AIR</div>
+            <h3 class="pj-title">Zero online presence to fully launched</h3>
+            <p class="pj-desc">New Life Air had no digital footprint. We built the website, set up all social channels, established their Google Business Profile and launched Google Ads.</p>
+            <span class="pj-link">View project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
+        </a>
+        <a class="pj-card pj-sm" href="/work/sportsgift-trophies">
+          <div class="pj-card-img" style="background-image:url('project-sportsgift.jpg')"></div>
+          <div class="pj-card-shade"></div>
+          <span class="pj-tag">Website + Google Business + SEO</span>
+          <div class="pj-card-inner">
+            <div class="pj-client">SportsGift Trophies</div>
+            <h3 class="pj-title">A complete presence for Sydney's trophy specialists</h3>
+            <p class="pj-desc">Built from the ground up: new website, Google Business Profile and local SEO. SportsGift now shows up where their customers are searching.</p>
+            <span class="pj-link">View project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
+        </a>
+        <a class="pj-card pj-half pj-third" href="/work/lps-plumbing-group">
+          <div class="pj-card-img" style="background-image:url('project-lps.jpg');background-position:center 30%"></div>
+          <div class="pj-card-shade"></div>
+          <span class="pj-tag">Website Build</span>
+          <div class="pj-card-inner">
+            <div class="pj-client">LPS Plumbing Group</div>
+            <h3 class="pj-title">Built for builders, ready to rank</h3>
+            <p class="pj-desc">A 30 page site for a Sydney plumbing crew on high end builds, with a quote form that takes plans straight to the director.</p>
+            <span class="pj-link">View project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
+        </a>
+        <a class="pj-card pj-half pj-third" href="/work/strictly-bins">
+          <div class="pj-card-img" style="background-image:url('work/img/strictlybins-team.jpg')"></div>
+          <div class="pj-card-shade"></div>
+          <span class="pj-tag">Brand + Website + Print</span>
+          <div class="pj-card-inner">
+            <div class="pj-client">Strictly Bins</div>
+            <h3 class="pj-title">A fresh brand for a St George bin cleaning crew</h3>
+            <p class="pj-desc">Brand, website and print built from scratch, so locals across St George can find Strictly Bins, trust them and book.</p>
+            <span class="pj-link">View project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
+        </a>
+        <a class="pj-card pj-half pj-third" href="/work/escape-bros">
+          <div class="pj-card-img" style="background-image:url('https://escapebros.com.au/hero-poster.jpg')"></div>
+          <div class="pj-card-shade"></div>
+          <span class="pj-tag">Website Build</span>
+          <div class="pj-card-inner">
+            <div class="pj-client">Escape Bros</div>
+            <h3 class="pj-title">A launch site for a group trip organiser</h3>
+            <p class="pj-desc">Golf weekends, footy trips and event getaways, with an enquiry form that captures the group, dates and budget up front.</p>
+            <span class="pj-link">View project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
+        </a>
+        <a class="pj-card pj-half pj-third" href="/work/ready-now-tradie-hire">
+          <div class="pj-card-img" style="background-image:url('project-readynow.jpg')"></div>
+          <div class="pj-card-shade"></div>
+          <span class="pj-tag">Website + Booking</span>
+          <div class="pj-card-inner">
+            <div class="pj-client">Ready Now Tradie Hire</div>
+            <h3 class="pj-title">Labour hire you can book online</h3>
+            <p class="pj-desc">Workers listed by trade, a three-step booking flow and a profile for every tradie, so builders can lock in labour in minutes.</p>
+            <span class="pj-link">View project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
+        </a>
+        <a class="pj-card pj-half pj-third" href="/work/marschke-brothers-construction">
+          <div class="pj-card-img" style="background-image:url('project-marschke.jpg')"></div>
+          <div class="pj-card-shade"></div>
+          <span class="pj-tag">Website Build</span>
+          <div class="pj-card-inner">
+            <div class="pj-client">Marschke Brothers Construction</div>
+            <h3 class="pj-title">From Instagram only to a proper home online</h3>
+            <p class="pj-desc">A one-page site, domain and business email for a Sydney carpentry and building crew, with their decks, pergolas and renos front and centre.</p>
+            <span class="pj-link">View project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
+        </a>
+        <a class="pj-card pj-half pj-third" href="/work/capital-constructor-group">
+          <div class="pj-card-img" style="background-image:url('project-capital.jpg')"></div>
+          <div class="pj-card-shade"></div>
+          <span class="pj-tag">Website Build</span>
+          <div class="pj-card-inner">
+            <div class="pj-client">Capital Constructor Group</div>
+            <h3 class="pj-title">A roofing crew built to win plumbers' work</h3>
+            <p class="pj-desc">A site that speaks to plumbing businesses, not homeowners: on site in 48 hours, photo reports under their name, and a simple way to send a job.</p>
+            <span class="pj-link">View project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MID-PAGE CTA: AFTER PROJECTS -->
+  <section class="mid-cta">
+    <div class="mid-cta-inner reveal">
+      <div class="mid-cta-text">
+        <h3>Want results like these for your business?</h3>
+        <p>Every project above started with the same 20-minute call.</p>
+      </div>
+      <a href="/contact" class="btn-dark">BOOK A DISCOVERY CALL</a>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-section">
+    <div class="section-wrap">
+      <div class="stats-grid">
+
+        <div class="stat-block reveal">
+          <div class="stat-num"><span data-count="12">12</span></div>
+          <div class="stat-lbl">Local businesses<br>built and launched</div>
+        </div>
+
+        <div class="stat-block reveal d1">
+          <div class="stat-num">5.0</div>
+          <div class="stat-lbl">Google rating from<br>our clients</div>
+        </div>
+
+        <div class="stat-block reveal d2">
+          <div class="stat-num"><span data-count="1">1</span></div>
+          <div class="stat-lbl">Person you deal with.<br>Always Luke.</div>
+        </div>
+
+        <div class="stat-block reveal d3">
+          <div class="stat-num"><span data-count="0">0</span></div>
+          <div class="stat-lbl">Lock-in contracts.<br>Ad spend stays in your account.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process-section">
+    <div class="section-wrap">
+      <div class="reveal">
+        <div class="eyebrow">How It Works</div>
+        <h2 class="display">FROM INVISIBLE TO IMPOSSIBLE TO MISS</h2>
+      </div>
+      <div class="process-grid">
+        <div class="proc-step reveal">
+          <div class="proc-big" aria-hidden="true">01</div>
+          <span class="proc-tag"><span class="proc-idx">01</span>Discovery</span>
+          <h3>Free Discovery Call</h3>
+          <p>20 minutes. We audit your online presence and tell you honestly what's costing you enquiries.</p>
+        </div>
+        <div class="proc-step reveal d1">
+          <div class="proc-big" aria-hidden="true">02</div>
+          <span class="proc-tag"><span class="proc-idx">02</span>Planning</span>
+          <h3>Custom Strategy</h3>
+          <p>No packages. We map the channels and tactics that move the needle fastest for your situation.</p>
+        </div>
+        <div class="proc-step reveal d2">
+          <div class="proc-big" aria-hidden="true">03</div>
+          <span class="proc-tag"><span class="proc-idx">03</span>Execution</span>
+          <h3>We Build &amp; Launch</h3>
+          <p>Website, content and ads. We handle everything so you're not stuck doing it yourself.</p>
+        </div>
+        <div class="proc-step reveal d3">
+          <div class="proc-big" aria-hidden="true">04</div>
+          <span class="proc-tag"><span class="proc-idx">04</span>Growth</span>
+          <h3>Ongoing Optimisation</h3>
+          <p>Monthly reporting and continuous improvements. You always know what's driving results.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <!-- FAQ -->
+  <section class="faq-section" id="faq">
+    <div class="section-wrap faq-wrap">
+      <div class="faq-head reveal">
+        <div class="eyebrow">Questions</div>
+        <h2 class="display">THE THINGS PEOPLE ASK FIRST</h2>
+        <p class="faq-sub">Straight answers before you book a call. Anything else, just ask.</p>
+      </div>
+      <div class="faq-list reveal">
+          <details class="faq-item">
+            <summary>How much does it cost?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>It depends on what your business needs, whether that's a website, Google, content, ads or all of it. After a 20 minute call you get a clear quote in writing, with no hourly rates and no surprise extras.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Where should I start?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>Usually with the foundation. If your website or Google Business Profile isn't working, ads and content won't either. The discovery call tells you what to fix first, and what can wait.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How soon will I see results?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>Google Business Profile and paid ads can start bringing in enquiries within weeks. Search rankings and organic content build over a few months. You get a clear plan for both before we start.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Who owns the work and the accounts?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>You do. Your website, domain, Google profile, social pages and ad accounts all stay in your name.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Am I locked into a contract?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>No. Ongoing work is month to month, and your ad spend stays in your own ad account.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Who will I be working with?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>Luke, directly. No account managers, no handoffs and no offshore teams.</p>
+          </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta-inner reveal">
+      <div class="cta-text">
+        <div class="eyebrow" style="color:rgba(255,255,255,.35)">Ready to grow?</div>
+        <h2>LET'S MAKE YOUR BUSINESS UNMISSABLE</h2>
+        <p>Book a free 20-minute discovery call. No pitch, no fluff, just honest advice on what to fix first.</p>
+      </div>
+      <div class="cta-right">
+        <a href="/contact" class="btn-white">BOOK A DISCOVERY CALL</a>
+        <span class="cta-note" style="text-align:center;width:100%;">Free &middot; No obligation &middot; 20 minutes</span>
+        <a href="sms:+61435547317" class="cta-text-link" style="display:block;text-align:center;width:100%;margin-top:.9rem;color:#fff;font-size:.85rem;font-weight:600;text-underline-offset:3px;">Rather text? Message Luke on 0435 547 317</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="section-wrap footer-top">
+      <div class="footer-brand">
+        <img src="Latitude_Marketing_Horizontal_White.png" alt="Latitude Marketing" width="86" height="34" />
+        <p>A Sutherland Shire marketing agency helping local businesses grow through websites, content, and paid advertising.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/latitude.marketing/" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+          <a href="https://www.facebook.com/people/Latitude-Marketing/61582331022300/" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+          <a href="https://www.linkedin.com/company/latitude-marketing-au/" target="_blank" rel="noopener" aria-label="LinkedIn">LI</a>
+        </div>
+        <a class="pref-source" href="https://www.google.com/preferences/source?q=latitudemarketing.au" target="_blank" rel="noopener" aria-label="Add Latitude Marketing as a preferred source on Google"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Add us as a preferred source on Google</span></a>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/work">Our Work</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/tradie-websites">Tradie Websites</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col"><h4>Services</h4><ul>
+        <li><a href="/services/website-development">Website Development</a></li>
+        <li><a href="/services/social-media">Social Media</a></li>
+        <li><a href="/services/paid-advertising">Paid Advertising</a></li>
+        <li><a href="/services/brand-strategy">Brand Strategy</a></li>
+        <li><a href="/services/google-business-profile">Google Business Profile</a></li>
+        <li><a href="/services/performance-marketing">Performance Marketing</a></li>
+        <li><a href="/services/ai-search-visibility">AI Search Visibility</a></li>
+        <li><a href="/services/ai-setup-management">AI Setup and Management</a></li>
+      </ul></div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:info@latitudemarketing.au">info@latitudemarketing.au</a></li>
+          <li><a href="tel:+61435547317">(+61) 435 547 317</a></li>
+          <li><a href="/contact">Book a Call</a></li>
+          <li><a href="https://g.page/r/CbHZzCNc0M6ZEBM/review" target="_blank" rel="noopener">Find us on Google</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="section-wrap footer-bottom">
+      <p>&copy; 2026 Latitude Marketing. All rights reserved.</p>
+      <p>Sutherland Shire, Sydney NSW</p>
+    </div>
+  </footer>
+
+  <script>
+    /* NAV compact on scroll */
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('compact', window.scrollY > 40);
+    }, { passive: true });
+
+    /* Mobile drawer */
+    const toggle  = document.getElementById('menuToggle');
+    const drawer  = document.getElementById('mobile-drawer');
+    const overlay = document.getElementById('drawer-overlay');
+    let open = false;
+    function setDrawer(v) {
+      open = v;
+      toggle.classList.toggle('open', open);
+      drawer.classList.toggle('open', open);
+      overlay.classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+    toggle.addEventListener('click', () => setDrawer(!open));
+    overlay.addEventListener('click', () => setDrawer(false));
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setDrawer(false)));
+
+    /* Scroll reveal */
+    const ro = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+    /* ── HERO CARD: sheen + tilt ── */
+    (function () {
+      var card = document.getElementById('heroCard');
+      var sheen = document.getElementById('heroSheen');
+      if (!card || !sheen) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (window.matchMedia('(hover: none)').matches) return;
+
+      var raf = 0;
+      window.addEventListener('mousemove', function (e) {
+        if (window.scrollY > window.innerHeight) return;
+        if (window.innerWidth < 900) return;
+        if (raf) return;
+        raf = window.requestAnimationFrame(function () {
+          raf = 0;
+          var r = card.getBoundingClientRect();
+          sheen.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          sheen.style.setProperty('--my', (e.clientY - r.top) + 'px');
+          var x = (e.clientX / window.innerWidth - 0.5) * 2;
+          var y = (e.clientY / window.innerHeight - 0.5) * 2;
+          card.style.transform = 'rotateY(' + (x * 3.2) + 'deg) rotateX(' + (-y * 3.2) + 'deg)';
+        });
+      }, { passive: true });
+
+      window.addEventListener('mouseleave', function () {
+        card.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      });
+    })();
+
+    /* Featured client result. Rotates on a timer, with dots and arrows for manual
+       control. Pauses on hover and keyboard focus, and while the tab is hidden.
+       Reduced-motion users get a static quote they can still step through. */
+    (function () {
+      var DATA = [{"q": "\"Luke built us from nothing. New website, Google Ads, the whole lot. We were a brand new business with no online presence and within three months we had a steady flow of enquiries coming through.\"", "name": "Zac Kennedy", "biz": "REPAIR HVAC SERVICES", "av": "ZK", "scope": ["Website", "Google Ads", "Google Business"], "img": "project-hvac.jpg", "tag": "Website + Google Ads", "href": "/work/repair-hvac-services"}, {"q": "\"Working directly with Luke makes all the difference. No waiting on account managers. He understands our business and the results speak for themselves.\"", "name": "Sam Longmuir", "biz": "SAL Roofing", "av": "SL", "scope": ["Website", "Meta Ads", "Google Ads"], "img": "project-salroofing.jpg", "tag": "Website + Paid Ads", "href": "/work/sal-roofing"}, {"q": "\"Finally an agency that actually does what they say. Our social engagement is up, we're getting messages from new customers every week, and the reporting is always clear.\"", "name": "The Gymea Lily", "biz": "Retail &amp; Lifestyle", "av": "GL", "scope": ["Social Media", "EDM", "Paid Ads"], "img": "project-gymea.jpg", "tag": "Social Media + EDM", "href": "/work/the-gymea-lily"}, {"q": "\"Latitude built us a website and set up our Google Ads from scratch. The phone started ringing within the first week. Luke knows what he's doing and delivers real results.\"", "name": "Sam Cox", "biz": "NEW LIFE AIR", "av": "SC", "scope": ["Website", "Google Ads", "Google Business"], "img": "project-newlifeair.jpg", "tag": "Website + Paid Ads", "href": "/work/new-life-air"}, {"q": "\"Luke built out our whole digital presence. Website, socials, the lot. Professional, fast, and he actually gets what a small business needs. Huge difference to our enquiries.\"", "name": "Jack McGrath", "biz": "BRO INDUSTRIES", "av": "JM", "scope": ["Website", "Social Media", "Brand"], "img": "project-bro.jpg", "tag": "Website + Social + Brand", "href": "/work/bro-industries"}, {"q": "\"We'd been relying on word of mouth for years. Luke set up our website and ads and we're now getting consistent enquiries online. Should've done it years ago.\"", "name": "Peter McGrath", "biz": "SportsGift Trophies", "av": "PM", "scope": ["Website", "Google Business", "Local SEO"], "img": "project-sportsgift.jpg", "tag": "Website + Google Business + SEO", "href": "/work/sportsgift-trophies"}];
+      var feat = document.getElementById('pfFeature');
+      var dots = document.getElementById('pfDots');
+      if (!feat || !dots) return;
+
+      var el = {
+        q: document.getElementById('pfQuote'),
+        scope: document.getElementById('pfScope'),
+        av: document.getElementById('pfAv'),
+        name: document.getElementById('pfName'),
+        biz: document.getElementById('pfBiz'),
+        visit: document.getElementById('pfVisit'),
+        shot: document.getElementById('pfShot'),
+        img: document.getElementById('pfShotImg'),
+        tag: document.getElementById('pfShotTag')
+      };
+
+      var HOLD = 7000;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var current = 0, timer = null, paused = false;
+
+      /* preload the project shots so a swap never lands on an empty tile */
+      DATA.forEach(function (d) { var im = new Image(); im.src = d.img; });
+
+      function paint(i) {
+        var d = DATA[i];
+        el.q.innerHTML = d.q.replace(/^"|"$/g, '');
+        el.scope.innerHTML = d.scope.map(function (x) { return '<span>' + x + '</span>'; }).join('');
+        el.av.textContent = d.av;
+        el.name.innerHTML = d.name;
+        el.biz.innerHTML = d.biz;
+        el.visit.href = d.href;
+        el.shot.href = d.href;
+        el.shot.setAttribute('aria-label', 'View the work we did for ' + d.name);
+        el.img.style.backgroundImage = "url('" + d.img + "')";
+        el.tag.textContent = d.tag;
+        Array.prototype.forEach.call(dots.children, function (b, n) {
+          b.classList.toggle('on', n === i);
+        });
+      }
+
+      function go(i) {
+        i = (i + DATA.length) % DATA.length;
+        if (i === current) return;
+        current = i;
+        feat.classList.add('swap');
+        window.setTimeout(function () {
+          paint(i);
+          feat.classList.remove('swap');
+        }, 220);
+      }
+
+      function stop() { if (timer) { window.clearInterval(timer); timer = null; } }
+      function start() {
+        stop();
+        if (reduce.matches || paused) return;
+        timer = window.setInterval(function () { go(current + 1); }, HOLD);
+      }
+      /* a manual step resets the dwell rather than fighting the timer */
+      function step(i) { go(i); start(); }
+
+      dots.addEventListener('click', function (e) {
+        var b = e.target.closest('.pf-dot');
+        if (b) step(parseInt(b.getAttribute('data-i'), 10));
+      });
+      document.getElementById('pfPrev').addEventListener('click', function () { step(current - 1); });
+      document.getElementById('pfNext').addEventListener('click', function () { step(current + 1); });
+
+      feat.addEventListener('mouseenter', function () { paused = true; stop(); });
+      feat.addEventListener('mouseleave', function () { paused = false; start(); });
+      feat.addEventListener('focusin',  function () { paused = true; stop(); });
+      feat.addEventListener('focusout', function () { paused = false; start(); });
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) { stop(); } else { start(); }
+      });
+
+      start();
+    })();
+
+    /* Counters */
+    function runCount(el, target) {
+      let start; const dur = 1500;
+      const tick = ts => {
+        if (!start) start = ts;
+        const p = Math.min((ts - start) / dur, 1);
+        el.textContent = Math.round((1 - Math.pow(1 - p, 3)) * target);
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+    const co = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { runCount(e.target, +e.target.dataset.count); co.unobserve(e.target); } });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('[data-count]').forEach(el => co.observe(el));
+    
+
+    /* PAGE TRANSITION */
+    (function () {
+      var pt = document.getElementById('page-transition');
+      if (!pt) return;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var CURTAIN = 600;
+
+      function openCurtain() {
+        pt.classList.remove('instant');
+        pt.classList.add('hide');
+        window.setTimeout(function () {
+          pt.classList.remove('show', 'hide');
+          pt.style.opacity = '0';
+          pt.style.pointerEvents = 'none';
+        }, CURTAIN + 40);
+      }
+
+      function closeCurtain(done) {
+        pt.classList.remove('hide', 'instant');
+        pt.style.opacity = '';
+        pt.style.pointerEvents = '';
+        pt.classList.add('show');
+        if (done) { window.setTimeout(done, CURTAIN); }
+      }
+
+      document.querySelectorAll('a[href]').forEach(function (a) {
+        var href = a.getAttribute('href');
+        if (!href) return;
+        if (href.charAt(0) === '#') return;
+        if (/^(https?:|mailto:|tel:)/.test(href)) return;
+        if (a.target === '_blank' || a.hasAttribute('download')) return;
+
+        a.addEventListener('click', function (e) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          e.preventDefault();
+          var dest = this.getAttribute('href');
+          try { sessionStorage.setItem('lat-nav', '1'); } catch (err) {}
+          if (reduce) { window.location.href = dest; return; }
+          closeCurtain(function () { window.location.href = dest; });
+          window.setTimeout(function () { window.location.href = dest; }, 1600);
+        });
+      });
+
+      window.addEventListener('pageshow', function (e) {
+        if (e.persisted) {
+          pt.classList.remove('show', 'hide', 'instant');
+          pt.style.opacity = '0';
+          pt.style.pointerEvents = 'none';
+        }
+      });
+
+      if (pt.classList.contains('show')) {
+        window.requestAnimationFrame(function () {
+          window.requestAnimationFrame(openCurtain);
+        });
+      }
+    })();
+
+
+
+  </script>
+
+
+  <div class="mobile-cta-bar" id="mobileCtaBar">
+    <div class="mobile-cta-text">Ready to grow?<span>Free 20-min discovery call</span></div>
+    <a class="mobile-cta-btn" href="https://www.latitudemarketing.au/contact">Book a Call</a>
+  </div>
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+<script src="/assets/lm-convert.js" defer></script>
+  <a class="call-fab text-fab" href="sms:+61435547317" aria-label="Text Luke on 0435 547 317"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Text Luke</a>
+  <a class="call-fab" href="tel:+61435547317" aria-label="Call Luke on 0435 547 317"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call Luke</a>
+
+<script>
+(() => {
+  const wrap = document.getElementById('svcStages'); if (!wrap) return;
+  const stages = [...wrap.querySelectorAll('.svc-stage')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  
+  const clamp = v => Math.max(0, Math.min(1, v));
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const vh = innerHeight, mobile = innerWidth <= 900;
+    if (mobile) {
+      stages.forEach(s => {
+        const r = s.getBoundingClientRect();
+        const p = clamp((vh * .72 - r.top) / (r.height + 36));
+        s.style.setProperty('--p', p.toFixed(3));
+        if (r.top < vh * .8) s.classList.add('on');
+
+        s.style.setProperty('--g', ((r.top - vh * .4) * .12).toFixed(1) + 'px');
+      });
+      let cur = -1; stages.forEach((s, i) => { const r = s.getBoundingClientRect(); if (r.top < vh * .5 && r.bottom > vh * .2) cur = i; });
+      stages.forEach((s, i) => s.classList.toggle('now', i === cur));
+    } else {
+      const r = wrap.getBoundingClientRect();
+      const t = clamp((vh * .9 - r.top) / (vh * .45)) * stages.length;
+      stages.forEach((s, i) => {
+        const p = clamp(t - i);
+        s.style.setProperty('--p', p.toFixed(3));
+        if (t > i + .02) s.classList.add('on');
+        s.classList.toggle('now', t >= stages.length - .01 ? true : (t > i + .02 && t < i + 1.15));
+        s.style.setProperty('--g', ((r.top - vh * .35) * .1 * (1 + i * .25)).toFixed(1) + 'px');
+      });
+    }
+  }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
+</script>
+<script src="/assets/vendor/gsap.min.js" defer></script>
+<script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/assets/vendor/lenis.min.js" defer></script>
+<script src="/assets/lm-motion.js" defer></script>
+</body>
+</html>

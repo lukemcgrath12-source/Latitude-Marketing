@@ -1519,38 +1519,15 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
     .ht-item b { color: var(--navy); font-weight: 900; }
     .ht-stars { color: var(--blue); letter-spacing: .08em; font-size: .78rem; }
     .ht-rule { width: 1px; height: 14px; background: rgba(14,36,63,.16); }
-    .hero-show { position: relative; min-height: 560px; perspective: 1600px; }
-    .hs-glow { position: absolute; inset: 8% -10% 4% 6%; border-radius: 50%; pointer-events: none;
-      background: radial-gradient(closest-side, rgba(84,126,188,.28), rgba(84,126,188,0) 70%), radial-gradient(closest-side at 70% 70%, rgba(14,36,63,.14), transparent 70%); filter: blur(10px); }
-    .hs-card, .hs-phone { position: absolute; margin: 0; overflow: hidden; background: #fff; will-change: transform;
-      box-shadow: 0 2px 4px rgba(14,36,63,.06), 0 24px 48px -12px rgba(14,36,63,.28), 0 60px 90px -30px rgba(14,36,63,.3); }
-    .hs-card { border-radius: 12px; width: 70%; aspect-ratio: 16 / 10.6; border: 1px solid rgba(14,36,63,.08); }
-    .hs-card img, .hs-phone img { display: block; width: 100%; height: auto; }
-    .hs-bar { display: flex; align-items: center; gap: 5px; height: 26px; padding: 0 12px; background: #f1efea; border-bottom: 1px solid rgba(14,36,63,.07); }
-    .hs-bar i { width: 7px; height: 7px; border-radius: 50%; background: rgba(14,36,63,.16); }
-    .hs-bar em { margin-left: 10px; font-style: normal; font-size: .58rem; letter-spacing: .04em; color: rgba(14,36,63,.45); background: #fff; padding: 3px 10px; border-radius: 99px; }
-    .hs-l { top: 12%; left: 0; transform: rotate(-4deg); opacity: .92; }
-    .hs-r { top: 6%; right: -12%; transform: rotate(3deg); opacity: .92; }
-    .hs-main { top: 30%; left: 14%; width: 76%; z-index: 2; }
-    .hs-phone { width: 19%; aspect-ratio: 585 / 1266; bottom: 6%; right: 6%; z-index: 3; border-radius: 22px; border: 5px solid #0E243F; }
-    .hs-chip { position: absolute; z-index: 4; left: 8%; bottom: 10%; display: inline-flex; align-items: center; gap: .55rem;
-      background: rgba(255,255,255,.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(14,36,63,.08);
-      border-radius: 99px; padding: .65rem 1rem; font-size: .74rem; font-weight: 700; color: var(--navy);
-      box-shadow: 0 16px 34px -12px rgba(14,36,63,.3); }
-    .hs-dot { width: 8px; height: 8px; border-radius: 50%; background: #3fb27f; box-shadow: 0 0 0 4px rgba(63,178,127,.18); }
-    @keyframes hsFloat { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
-    .hs-phone { animation: hsFloat 7s ease-in-out infinite; }
-    .hs-chip { animation: hsFloat 8s 1s ease-in-out infinite; }
     @media (max-width: 1000px) {
       .hero { grid-template-columns: minmax(0,1fr) !important; min-height: auto !important; }
       .hero-left { padding: 3.5rem 1.5rem 1.5rem !important; order: 1; }
-      .hero-show { order: 2; min-height: 0; height: 92vw; max-height: 520px; margin: 0 1.25rem 2.5rem; }
-      .hs-r { right: -8%; } .hs-phone { width: 24%; right: 2%; }
-      .hs-chip { left: 0; bottom: 4%; font-size: .68rem; }
+      .hero-globe { position: absolute !important; right: -45vw; top: 3rem; width: 100vw; height: 100vw; min-height: 0 !important; opacity: .35; pointer-events: none; }
+      .hg-label { display: none !important; }
       .ht-rule { display: none; }
       .hero-h1 { font-size: clamp(1.9rem, 7.6vw, 3rem) !important; }
     }
-    @media (prefers-reduced-motion: reduce) { .hs-phone, .hs-chip { animation: none; } .hero-trust { animation: none; opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .hero-trust { animation: none; opacity: 1; } .hg-lats line, .hg-ring, .hg-mer { animation: none !important; stroke-dashoffset: 0 !important; } }
 
     /* ── one eyebrow, one heading scale ── */
     .eyebrow, .section-eyebrow, .proof-eyebrow, .mk-tag, .hero-tag {
@@ -1567,6 +1544,43 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
     .mk-copy h2 { font-size: clamp(1.9rem, 3.2vw, 3rem) !important; }
     .stat-num { font-size: clamp(2.6rem, 4.8vw, 4rem) !important; letter-spacing: .01em !important; font-variant-numeric: tabular-nums; }
     .stat-lbl { margin-top: .6rem; }
+    /* ── HERO: Latitude Navy with the brand globe ── */
+    .hero { background: radial-gradient(70% 90% at 78% 45%, rgba(84,126,188,.26), transparent 60%), radial-gradient(60% 70% at 0% 100%, rgba(84,126,188,.12), transparent 60%), var(--navy) !important; color: #fff; }
+    .hero .film-grain { mix-blend-mode: overlay; opacity: .08; }
+    .hero-left { background: transparent !important; }
+    .hero-left::before { background-image: linear-gradient(to bottom, rgba(255,255,255,.05) 1px, transparent 1px) !important; background-size: 100% 58px !important; }
+    .hero-tag { color: #7aa4d4 !important; }
+    .hero-tag::before { background: #7aa4d4 !important; }
+    .hero-h1 { color: #fff !important; }
+    .hero-h1 .hline:nth-child(3) span, .hero-h1 .hline:nth-child(4) span { color: #7aa4d4; }
+    .hero-sub { color: rgba(255,255,255,.72) !important; }
+    .hero .btn-dark { background: #fff !important; color: var(--navy) !important; box-shadow: 0 18px 40px -14px rgba(0,0,0,.5) !important; }
+    .hero .btn-dark:hover { background: #e8eef7 !important; }
+    .hero .btn-ghost { background: transparent !important; color: #fff !important; border: 1px solid rgba(255,255,255,.35) !important; }
+    .hero .btn-ghost:hover { border-color: #fff !important; background: rgba(255,255,255,.06) !important; }
+    .hero-trust { color: rgba(255,255,255,.6); }
+    .ht-item b { color: #fff; }
+    .ht-stars { color: #7aa4d4; }
+    .ht-rule { background: rgba(255,255,255,.2); }
+    .hero-scroll { color: rgba(255,255,255,.45) !important; }
+    .hero-scroll .scroll-bar { background: rgba(255,255,255,.25) !important; }
+
+    .hero-globe { position: relative; display: grid; place-items: center; min-height: 560px; }
+    .hg-glow { position: absolute; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(84,126,188,.45), rgba(84,126,188,0)); filter: blur(30px); }
+    .hg-svg { position: relative; width: min(88%, 600px); height: auto; overflow: visible; }
+    .hg-orbit { fill: none; stroke: rgba(255,255,255,.08); stroke-width: 1; stroke-dasharray: 2 7; }
+    .hg-ring { fill: rgba(14,36,63,.35); stroke: #547EBC; stroke-width: 2; stroke-dasharray: 1600; stroke-dashoffset: 1600; animation: hgDraw 2.2s .2s cubic-bezier(.65,0,.35,1) forwards; }
+    .hg-lats line { stroke: rgba(255,255,255,.16); stroke-width: 1; stroke-linecap: round; stroke-dasharray: 520; stroke-dashoffset: 520; animation: hgDraw 1.6s calc(.6s + var(--i) * .06s) cubic-bezier(.16,1,.3,1) forwards; }
+    .hg-lats line.eq { stroke: #7aa4d4; stroke-width: 1.6; }
+    .hg-mer { fill: none; stroke: rgba(255,255,255,.07); stroke-width: 1; stroke-dasharray: 1700; stroke-dashoffset: 1700; animation: hgDraw 2.4s 1.2s cubic-bezier(.65,0,.35,1) forwards; }
+    .hg-pin { fill: #7aa4d4; opacity: 0; animation: hgPin 2.6s 2.2s ease-out infinite; transform-origin: 361px 383px; }
+    @keyframes hgDraw { to { stroke-dashoffset: 0; } }
+    @keyframes hgPin { 0% { opacity: 1; r: 5; } 60% { opacity: .2; r: 14; } 100% { opacity: 1; r: 5; } }
+    .hg-mono { position: absolute; width: min(30%, 200px); height: auto; opacity: 0; transform: scale(.85); animation: hgMono 1.4s 1s cubic-bezier(.16,1,.3,1) forwards; filter: drop-shadow(0 18px 40px rgba(0,0,0,.35)); }
+    @keyframes hgMono { to { opacity: 1; transform: none; } }
+    .hg-label { position: absolute; bottom: 7%; right: 8%; display: inline-flex; align-items: center; gap: .6rem; font-size: .64rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+    .hg-label span { color: #7aa4d4; }
+    .hg-label::before { content: ''; width: 22px; height: 1.5px; background: #7aa4d4; border-radius: 2px; }
   </style>
 </head>
 <body>
@@ -1691,14 +1705,19 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
       </div>
     </div>
 
-    <!-- RIGHT: recent client builds -->
-    <div class="hero-show" aria-hidden="true">
-      <div class="hs-glow"></div>
-      <figure class="hs-card hs-l" data-depth="0.35"><span class="hs-bar"><i></i><i></i><i></i><em>marschkebrothersconstruction.com.au</em></span><img src="work/img/marschke-desktop.jpg" alt="" width="1920" height="1200" fetchpriority="low"></figure>
-      <figure class="hs-card hs-r" data-depth="0.5"><span class="hs-bar"><i></i><i></i><i></i><em>lpsplumbinggroup.com.au</em></span><img src="work/img/lps-desktop-v2.jpg" alt="" width="1920" height="1200" fetchpriority="low"></figure>
-      <figure class="hs-card hs-main" data-depth="0.8"><span class="hs-bar"><i></i><i></i><i></i><em>salroofing.com.au</em></span><img src="work/img/salroofing-desktop.jpg" alt="" width="1920" height="1200"></figure>
-      <figure class="hs-phone" data-depth="1.2"><img src="work/img/hvac-m1.jpg" alt="" width="585" height="1266"></figure>
-      <div class="hs-chip" data-depth="1.4"><span class="hs-dot"></span>Recent Latitude builds</div>
+    <!-- RIGHT: brand globe -->
+    <div class="hero-globe" aria-hidden="true">
+      <div class="hg-glow"></div>
+      <svg class="hg-svg" viewBox="0 0 600 600">
+        <circle class="hg-orbit" cx="300" cy="300" r="292"/>
+        <circle class="hg-ring" cx="300" cy="300" r="250"/>
+        <g class="hg-lats"><line class="lat " x1="181.3" y1="80.0" x2="418.7" y2="80.0" style="--i:0"/><line class="lat " x1="140.5" y1="107.5" x2="459.5" y2="107.5" style="--i:1"/><line class="lat " x1="112.2" y1="135.0" x2="487.8" y2="135.0" style="--i:2"/><line class="lat " x1="91.2" y1="162.5" x2="508.8" y2="162.5" style="--i:3"/><line class="lat " x1="75.5" y1="190.0" x2="524.5" y2="190.0" style="--i:4"/><line class="lat " x1="64.0" y1="217.5" x2="536.0" y2="217.5" style="--i:5"/><line class="lat " x1="56.1" y1="245.0" x2="543.9" y2="245.0" style="--i:6"/><line class="lat " x1="51.5" y1="272.5" x2="548.5" y2="272.5" style="--i:7"/><line class="lat eq" x1="50.0" y1="300.0" x2="550.0" y2="300.0" style="--i:8"/><line class="lat " x1="51.5" y1="327.5" x2="548.5" y2="327.5" style="--i:9"/><line class="lat " x1="56.1" y1="355.0" x2="543.9" y2="355.0" style="--i:10"/><line class="lat " x1="64.0" y1="382.5" x2="536.0" y2="382.5" style="--i:11"/><line class="lat " x1="75.5" y1="410.0" x2="524.5" y2="410.0" style="--i:12"/><line class="lat " x1="91.2" y1="437.5" x2="508.8" y2="437.5" style="--i:13"/><line class="lat " x1="112.2" y1="465.0" x2="487.8" y2="465.0" style="--i:14"/><line class="lat " x1="140.5" y1="492.5" x2="459.5" y2="492.5" style="--i:15"/><line class="lat " x1="181.3" y1="520.0" x2="418.7" y2="520.0" style="--i:16"/></g>
+        <ellipse class="hg-mer" cx="300" cy="300" rx="120" ry="250"/>
+        <ellipse class="hg-mer" cx="300" cy="300" rx="210" ry="250"/>
+        <circle class="hg-pin" cx="361" cy="383" r="6"/>
+      </svg>
+      <img class="hg-mono" src="Latitude_Marketing_Monogram_White_Transparent.png" alt="" width="200" height="200">
+      <div class="hg-label"><span>34.0&deg; S</span> Sutherland Shire, Sydney</div>
     </div>
   </section>
 

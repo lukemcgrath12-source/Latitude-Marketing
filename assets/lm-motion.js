@@ -73,21 +73,18 @@
       scrollTrigger: { trigger: n.parentElement, start: 'top 85%', once: true } });
   });
 
-  /* hero: client builds rise in, follow the pointer and separate on scroll */
-  var show = document.querySelector('.hero-show');
-  if (show) {
-    var layers = show.querySelectorAll('[data-depth]');
-    gsap.from(layers, { y: 120, opacity: 0, rotate: function (i) { return i % 2 ? 6 : -6; }, duration: 1.6, ease: 'expo.out', stagger: 0.12, delay: 0.25 });
-    layers.forEach(function (el) {
-      var d = +el.dataset.depth || 0.5;
-      gsap.to(el, { yPercent: -18 * d, ease: 'none', scrollTrigger: { trigger: show, start: 'top top', end: 'bottom top', scrub: true } });
-    });
+  /* hero: the brand globe drifts with the pointer and sinks on scroll */
+  var globe = document.querySelector('.hero-globe');
+  if (globe) {
+    var svg = globe.querySelector('.hg-svg'), mono = globe.querySelector('.hg-mono');
+    gsap.to(globe, { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to(svg, { rotate: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     if (window.matchMedia('(pointer: fine)').matches) {
-      var qx = [], qy = [];
-      layers.forEach(function (el) { qx.push(gsap.quickTo(el, 'x', { duration: 1.2, ease: 'power3.out' })); qy.push(gsap.quickTo(el, 'y', { duration: 1.2, ease: 'power3.out' })); });
+      var sx = gsap.quickTo(svg, 'x', { duration: 1.4, ease: 'power3.out' }), sy = gsap.quickTo(svg, 'y', { duration: 1.4, ease: 'power3.out' });
+      var mx = gsap.quickTo(mono, 'x', { duration: 1.1, ease: 'power3.out' }), my = gsap.quickTo(mono, 'y', { duration: 1.1, ease: 'power3.out' });
       document.querySelector('.hero').addEventListener('pointermove', function (e) {
-        var r = show.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
-        layers.forEach(function (el, i) { var d = +el.dataset.depth || 0.5; qx[i](nx * 34 * d); qy[i](ny * 24 * d); });
+        var nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
+        sx(nx * 18); sy(ny * 14); mx(nx * 36); my(ny * 28);
       });
     }
   }
