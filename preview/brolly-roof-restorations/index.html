@@ -60,7 +60,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .ph span{border:1.5px dashed rgba(255,255,255,.35);border-radius:12px;padding:12px 16px}
 .ba-lbl{position:absolute;top:16px;z-index:3;background:rgba(255,255,255,.92);color:var(--ink);font:800 11px Manrope;letter-spacing:.14em;text-transform:uppercase;padding:7px 11px;border-radius:999px}
 .ba{position:absolute;inset:0;--p:50%}
-.ba .after{clip-path:inset(0 0 0 var(--p))}
+.ba .after{clip-path:inset(0 0 0 var(--p));justify-content:flex-end;padding-right:7%}
+.ba > .ph:first-child{justify-content:flex-start;padding-left:7%}
 .ba .after .ph{background:linear-gradient(160deg,#5d6a5a,#3d4a3b)}
 .ba .bar{position:absolute;top:0;bottom:0;left:var(--p);width:3px;background:var(--yel);transform:translateX(-50%);z-index:2}
 .ba .bar:after{content:'';position:absolute;top:50%;left:50%;width:44px;height:44px;border-radius:50%;background:var(--yel);transform:translate(-50%,-50%);box-shadow:0 6px 20px rgba(0,0,0,.35)}
@@ -165,8 +166,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
   <div class="hero-media">
     <span class="ba-lbl" style="left:16px">Before</span><span class="ba-lbl" style="right:16px">After</span>
     <div class="ba" id="ba">
-      <div class="ph"><span>Before photo of a roof Brolly restored</span></div>
-      <div class="ph after"><span>After photo, same roof</span></div>
+      <div class="ph"><span>Before photo</span></div>
+      <div class="ph after"><span>After photo</span></div>
       <div class="bar"></div>
       <input type="range" min="5" max="95" value="50" aria-label="Drag to compare before and after">
     </div>
