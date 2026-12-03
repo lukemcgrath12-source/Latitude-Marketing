@@ -52,7 +52,7 @@ h1,h2,h3{font-family:Poppins,sans-serif;letter-spacing:-.025em;line-height:1.02}
 .hero-panel>*{position:relative}
 .kick{display:inline-flex;align-items:center;gap:8px;font:700 12px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--sky-d)}
 .kick:before{content:'';width:22px;height:2px;background:var(--grad);border-radius:2px}
-h1{font-size:clamp(2.6rem,6.2vw,5.6rem);font-weight:800;margin:16px 0 0}
+h1{font-size:clamp(2.6rem,5.2vw,4.7rem);font-weight:800;margin:16px 0 0}
 h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
 h1 .ln span{display:block;transform:translateY(108%);animation:up 1s var(--ease) forwards}
 h1 .ln:nth-child(2) span{animation-delay:.12s}
@@ -67,7 +67,7 @@ h1 .ln:nth-child(3) span{animation-delay:.24s;background:var(--grad);-webkit-bac
 .stat{background:var(--white);border-radius:20px;padding:22px 20px}
 .stat b{display:block;font:800 clamp(1.6rem,3vw,2.3rem)/1 Poppins;letter-spacing:-.02em}
 .stat span{display:block;color:var(--mut);font-size:13.5px;margin-top:8px}
-.stat .st{color:#F5B301}
+.stat .st{color:#F5B301;font-size:.42em;letter-spacing:2px;vertical-align:middle}
 section{padding:90px 0}
 .sec-head{max-width:760px;margin-bottom:38px}
 h2{font-size:clamp(2.1rem,4.6vw,3.8rem);font-weight:800}
@@ -93,17 +93,28 @@ h2{font-size:clamp(2.1rem,4.6vw,3.8rem);font-weight:800}
 .card .ic svg{width:22px;height:22px}
 .card h3{font-size:22px;margin-bottom:8px}
 .card p{color:var(--mut);font-size:15px}
-/* colours */
-.cp{display:grid;gap:12px}
-.house{background:var(--white);border-radius:var(--r);padding:26px 18px 8px}
-.house svg{width:100%;height:auto;display:block}
-#roof{transition:fill .6s var(--ease)}
-.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:var(--white);border-radius:var(--r);padding:16px;align-content:start}
-.sw button{border:2px solid transparent;border-radius:16px;background:var(--paper);padding:9px;text-align:left;font:600 13px Inter;cursor:pointer;transition:transform .3s var(--ease),border-color .3s}
-.sw button:hover{transform:translateY(-3px)}
-.sw button.on{border-color:var(--sky)}
-.sw i{display:block;height:46px;border-radius:10px;margin-bottom:7px}
-.sw p{grid-column:1/-1;color:var(--mut);font-size:12.5px;margin-top:4px}
+.card-big{position:relative;overflow:hidden;min-height:360px;padding:0;display:flex;align-items:flex-end;color:#fff}
+.card-big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.card-big:hover img{transform:scale(1.05)}
+.card-big:after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(13,27,42,.88),rgba(13,27,42,0) 60%)}
+.cb-in{position:relative;z-index:1;padding:28px}
+.card-big h3{font-size:clamp(24px,2.4vw,32px)}
+.card-big p{color:#d5dde5;max-width:40ch}
+.tag{display:inline-block;background:var(--grad);border-radius:999px;padding:5px 11px;font:700 11.5px Inter;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+.card-cta{background:var(--navy);color:#fff;display:flex;flex-direction:column;align-items:flex-start}
+.card-cta p{color:#9fb0c0;margin-bottom:20px}
+.card-cta .btn{margin-top:auto}
+/* why */
+.why{display:grid;gap:12px}
+.w-photo{position:relative;border-radius:var(--r);overflow:hidden;min-height:320px;background:#ccc}
+.w-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.w-photo figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.94);border-radius:14px;padding:10px 14px;font:600 13.5px Inter}
+.w-tile{background:var(--white);border-radius:var(--r);padding:26px}
+.w-tile img{height:84px;width:auto;margin-bottom:16px}
+.w-tile h3,.w-navy h3{font-size:22px;margin-bottom:8px}
+.w-tile p{color:var(--mut);font-size:15px}
+.w-navy{background:var(--navy);color:#fff;border-radius:var(--r);padding:30px 26px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.w-navy p{color:#9fb0c0;font-size:15px;margin-bottom:18px}
 /* process */
 .proc{background:var(--navy);color:#fff;border-radius:var(--r)}
 .proc .wrapin{padding:70px 22px}
@@ -144,13 +155,13 @@ footer img{height:54px}
 .callbar a{flex:1;justify-content:center}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
-@media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}.gal{grid-template-columns:repeat(4,1fr)}.svc{grid-template-columns:1fr 1fr}.revs{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}.gal{grid-template-columns:repeat(4,1fr)}.svc{grid-template-columns:1fr 1fr}.card-big{grid-column:1/-1}.why{grid-template-columns:1fr 1fr}.w-photo,.w-navy{grid-column:1/-1}.revs{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1000px){
  .wrap{padding:0 20px}.navwrap{padding:12px 20px}
  .nav-links,.pill{display:flex}
  .hero-grid{grid-template-columns:1.06fr 1fr;min-height:calc(100svh - 120px)}
  .hero-panel{padding:60px 58px 40px}
- .svc{grid-template-columns:repeat(4,1fr)}
+ .svc{grid-template-columns:1.6fr 1fr 1fr}.card-big{grid-row:span 2;grid-column:auto}.why{grid-template-columns:1.5fr 1fr 1fr}.w-photo{grid-row:span 2;grid-column:auto;min-height:520px}.w-navy{grid-column:span 2}
  .cp{grid-template-columns:1.4fr 1fr}
  .steps{grid-template-columns:repeat(5,1fr)}
  .proc .wrapin{padding:90px 56px}
@@ -164,7 +175,7 @@ footer img{height:54px}
 <div class="concept">Homepage concept for <b>Brolly Roof Restorations</b> by Latitude Marketing. Built with your own logo, photos and reviews.</div>
 <div class="navwrap"><nav class="navbar" aria-label="Main">
   <a class="logo" href="#" aria-label="Brolly Roof Restorations home"><img src="https://static.wixstatic.com/media/a7e259_4f1e5491ed8b4cdea3dba3ca39624f55~mv2.png/v1/fit/w_300,h_168,q_85/b.png" alt="Brolly Roof Restorations"></a>
-  <div class="nav-links"><a href="#work">Before and after</a><a href="#services">Services</a><a href="#colours">Colours</a><a href="#reviews">Reviews</a></div>
+  <div class="nav-links"><a href="#work">Before and after</a><a href="#services">Services</a><a href="#why">Why Brolly</a><a href="#reviews">Reviews</a></div>
   <div class="nav-r"><a class="pill" href="tel:0431669686"><i></i>Mon to Sat · 0431 669 686</a><a class="btn btn-sky" href="#quote">Free quote</a></div>
 </nav></div>
 
@@ -182,7 +193,7 @@ footer img{height:54px}
     </div>
   </div>
   <div class="stats">
-    <div class="stat rv"><b><span class="st">★</span> 5.0</b><span>Rated on Google</span></div>
+    <div class="stat rv"><b>5.0 <span class="st">★★★★★</span></b><span>Rated on Google</span></div>
     <div class="stat rv"><b>10 years</b><span>Warranty on restorations</span></div>
     <div class="stat rv"><b>Dulux</b><span>Accredited applicator</span></div>
     <div class="stat rv"><b>6am</b><span>Start, Monday to Saturday</span></div>
@@ -200,26 +211,21 @@ footer img{height:54px}
 <section id="services" style="padding-top:0"><div class="wrap">
   <div class="sec-head rv"><span class="kick">Services</span><h2 style="margin-top:14px">Everything your roof needs</h2></div>
   <div class="svc">
-    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></div><h3>Roof restoration</h3><p>Restorations for all roofs of any size and condition, tile or metal.</p></div>
+    <div class="card card-big rv"><img src="https://static.wixstatic.com/media/a7e259_4e260b7e1c5d4bfb98b790d8299959b0~mv2.jpg/v1/fill/w_1200,h_1000,q_85/b.jpg" alt="Tiled roof restored by Brolly" loading="lazy"><div class="cb-in"><span class="tag">Most booked</span><h3>Roof restoration</h3><p>Restorations for all roofs of any size and condition, tile or metal. Washed, repaired, primed and coated.</p></div></div>
     <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><h3>Roof repair</h3><p>From fixing leaks to replacing damaged tiles, all types of roof repair.</p></div>
     <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div><h3>Gutter cleaning</h3><p>Gutters cleared out on all roofs, so water goes where it should.</p></div>
     <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v4a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/><path d="M18 14v6"/></svg></div><h3>Gutter installation</h3><p>New gutters fitted and finished to match your restored roof.</p></div>
+    <a class="card card-cta rv" href="#quote"><h3>Not sure what your roof needs?</h3><p>We will take a look and give you a clear price. Free.</p><span class="btn btn-sky">Free roof check<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   </div>
 </div></section>
 
-<section id="colours" style="padding-top:0"><div class="wrap">
-  <div class="sec-head rv"><span class="kick">Choose your colour</span><h2 style="margin-top:14px">See your new roof before we start</h2><p>Tap a colour to preview it. We match the final colour on site.</p></div>
-  <div class="cp">
-    <div class="house rv"><svg viewBox="0 0 600 360" role="img" aria-label="House with recoloured roof"><rect x="0" y="330" width="600" height="30" fill="#E6E3D8"/><rect x="95" y="190" width="410" height="140" fill="#C8775A"/><g fill="#B5684D"><rect x="95" y="196" width="410" height="1.5"/><rect x="109" y="208" width="410" height="1.5"/><rect x="95" y="220" width="410" height="1.5"/><rect x="109" y="232" width="410" height="1.5"/><rect x="95" y="244" width="410" height="1.5"/><rect x="109" y="256" width="410" height="1.5"/><rect x="95" y="268" width="410" height="1.5"/><rect x="109" y="280" width="410" height="1.5"/><rect x="95" y="292" width="410" height="1.5"/><rect x="109" y="304" width="410" height="1.5"/><rect x="95" y="316" width="410" height="1.5"/></g><polygon id="roof" points="60,200 300,60 540,200" fill="#33373B"/><polygon points="60,200 300,60 540,200 528,208 300,76 72,208" fill="rgba(0,0,0,.18)"/><rect x="390" y="96" width="34" height="62" fill="#9a958a"/><rect x="140" y="230" width="90" height="70" rx="3" fill="#dbe3e8" stroke="#fff" stroke-width="4"/><rect x="370" y="230" width="90" height="70" rx="3" fill="#dbe3e8" stroke="#fff" stroke-width="4"/><rect x="265" y="240" width="70" height="90" rx="3" fill="#0D1B2A"/><circle cx="322" cy="288" r="3.5" fill="#1AA7E0"/></svg></div>
-    <div class="sw rv" id="sw">
-      <button class="on" data-c="#33373B"><i style="background:#33373B"></i>Charcoal</button>
-      <button data-c="#5B6064"><i style="background:#5B6064"></i>Slate grey</button>
-      <button data-c="#8D9396"><i style="background:#8D9396"></i>Light grey</button>
-      <button data-c="#E3E1D6"><i style="background:#E3E1D6;box-shadow:inset 0 0 0 1px #ddd"></i>Off white</button>
-      <button data-c="#7C8A82"><i style="background:#7C8A82"></i>Sage</button>
-      <button data-c="#9A4B3A"><i style="background:#9A4B3A"></i>Heritage red</button>
-      <p>Screen colours are a guide only.</p>
-    </div>
+<section id="why" style="padding-top:0"><div class="wrap">
+  <div class="sec-head rv"><span class="kick">Why Brolly</span><h2 style="margin-top:14px">Done properly, backed for 10 years</h2></div>
+  <div class="why">
+    <figure class="w-photo rv"><img src="https://static.wixstatic.com/media/a7e259_699666ad786d4334acc8914aa77afa0d~mv2.jpg/v1/fill/w_1200,h_1100,q_85/b.jpg" alt="Roof finished by Brolly Roof Restorations" loading="lazy"><figcaption>Washed, repaired, primed and two top coats</figcaption></figure>
+    <div class="w-tile rv"><img src="https://static.wixstatic.com/media/a7e259_d7b4f6d9fcd949759468ead8663a2a15~mv2.png/v1/fit/w_220,h_220,q_85/b.png" alt="Dulux Accredited"><h3>Dulux Accredited</h3><p>Quality coatings, applied the way Dulux specifies.</p></div>
+    <div class="w-tile rv"><img src="https://static.wixstatic.com/media/a7e259_46ddcdaa91194f3cbd75700885b5e2a7~mv2.png/v1/fit/w_220,h_220,q_85/b.png" alt="10 years warranty"><h3>10 year warranty</h3><p>Every restoration is covered for a decade.</p></div>
+    <div class="w-navy rv"><h3>On time and kept in the loop</h3><p>Running late? We call ahead. Job done? The site is cleaned up before we leave.</p><a class="btn btn-sky" href="#quote">Book a free roof check<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </div>
 </div></section>
 
@@ -278,8 +284,6 @@ footer img{height:54px}
  r.addEventListener('pointerdown',function(){clearInterval(sweep)});
  var io2=new IntersectionObserver(function(e){if(e[0].isIntersecting){demo();io2.disconnect()}},{threshold:.5});io2.observe(ba);
  document.getElementById('baTabs').addEventListener('click',function(e){var b=e.target.closest('.ba-tab');if(!b)return;document.querySelectorAll('.ba-tab').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.getElementById('bImg').src=b.dataset.b;document.getElementById('aImg').src=b.dataset.a;r.value=50;set(50);demo();});
- var sw=document.getElementById('sw'),roof=document.getElementById('roof');
- sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;sw.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');roof.setAttribute('fill',b.dataset.c)});
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 })();
