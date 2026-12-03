@@ -48,6 +48,58 @@
       --ease:  cubic-bezier(0.16, 1, 0.3, 1);
     }
 
+
+    /* ══ HERO (Dec 2026 bento, card media + panel) ══ */
+    .hx{padding:96px 1.25rem 1.25rem;background:var(--cream)}
+    .hx-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:1.25rem;min-height:calc(100svh - 116px);max-width:1680px;margin:0 auto}
+    .hx-media{position:relative;border-radius:28px;overflow:hidden;background:var(--navy);min-height:420px;clip-path:inset(12% 8% 12% 8% round 28px);animation:hxOpen 1.3s .15s var(--ease) forwards}
+    @keyframes hxOpen{to{clip-path:inset(0 0 0 0 round 28px)}}
+    .hx-slides{position:absolute;inset:-3%;transition:transform .9s var(--ease)}
+    .hx-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
+    .hx-slide.on{opacity:1}
+    .hx-slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
+    .hx-slide.on img{animation:hxZoom 7s linear forwards}
+    @keyframes hxZoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+    .hx-media::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(14,36,63,.72),rgba(14,36,63,0) 46%),linear-gradient(to bottom,rgba(14,36,63,.28),transparent 22%);pointer-events:none}
+    .hx-pill{position:absolute;top:18px;left:18px;z-index:2;display:flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-radius:999px;padding:.55rem .95rem;font-size:.78rem;font-weight:700;color:var(--navy);opacity:0;animation:fadeUp .8s 1.1s var(--ease) forwards}
+    .hx-pill i{width:8px;height:8px;border-radius:50%;background:var(--blue);animation:hxPulse 2.2s infinite}
+    @keyframes hxPulse{0%{box-shadow:0 0 0 0 rgba(84,126,188,.6)}70%{box-shadow:0 0 0 9px rgba(84,126,188,0)}100%{box-shadow:0 0 0 0 rgba(84,126,188,0)}}
+    .hx-cap{position:absolute;left:18px;right:18px;bottom:18px;z-index:2;display:grid;gap:.15rem;color:#fff;text-decoration:none;opacity:0;animation:fadeUp .8s 1.3s var(--ease) forwards}
+    .hx-cap-k{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-l)}
+    .hx-cap-n{font-size:clamp(1.3rem,2vw,1.75rem);font-weight:800;letter-spacing:-.01em;transition:opacity .4s}
+    .hx-cap-w{font-size:.85rem;color:rgba(255,255,255,.75);transition:opacity .4s}
+    .hx-cap.swap .hx-cap-n,.hx-cap.swap .hx-cap-w{opacity:0}
+    .hx-bar{display:block;height:2px;background:rgba(255,255,255,.22);border-radius:2px;margin-top:.8rem;overflow:hidden;max-width:220px}
+    .hx-bar b{display:block;height:100%;width:0;background:#fff}
+    .hx-bar b.run{animation:hxBar 5s linear forwards}
+    @keyframes hxBar{to{width:100%}}
+    .hx-cap:hover .hx-cap-n{text-decoration:underline;text-underline-offset:4px}
+    .hx-cap:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:8px}
+    .hx-panel{position:relative;overflow:hidden;background:#fff;border-radius:28px;padding:clamp(2rem,4vw,4rem) clamp(1.75rem,4.5vw,4.5rem) 2rem;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(24px);animation:fadeUp 1s .05s var(--ease) forwards;box-shadow:0 1px 0 rgba(14,36,63,.04),0 30px 60px -40px rgba(14,36,63,.25)}
+    .hx-panel::before{content:'';position:absolute;right:-18%;top:-30%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(84,126,188,.16),rgba(84,126,188,0) 65%);pointer-events:none;animation:hxDrift 14s ease-in-out infinite alternate}
+    @keyframes hxDrift{to{transform:translate(-12%,14%) scale(1.15)}}
+    .hx-panel > *{position:relative}
+    .hx-panel .hero-h1{font-size:clamp(2.2rem,3.9vw,4.4rem);line-height:.98;margin-bottom:1.6rem}
+    @media (min-width:981px){.hx-panel .hero-h1 .hline span{white-space:nowrap}}
+    @media (min-width:981px){.hx-grid{height:calc(100svh - 116px);min-height:600px;max-height:940px}}
+    .hx-foot{margin-top:2.25rem;padding-top:1.25rem;border-top:1px solid rgba(14,36,63,.1);display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:.84rem;font-weight:600;opacity:0;animation:fadeUp .8s 1.2s var(--ease) forwards}
+    .hx-foot a{color:var(--navy);text-decoration:none;transition:color .3s}
+    .hx-foot a:hover{color:var(--blue)}
+    .hx-foot a:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+    .hx-foot span{flex-basis:100%;margin-top:.4rem;font-weight:600;font-size:.74rem;letter-spacing:.06em;color:rgba(14,36,63,.5)}
+    @media (max-width:980px){
+      .hx{padding:78px .75rem .75rem}
+      .hx-grid{grid-template-columns:1fr;min-height:0;gap:.75rem}
+      .hx-media{min-height:0;aspect-ratio:4/4.2;max-height:62svh;border-radius:22px}
+      .hx-panel{border-radius:22px;padding:2.25rem 1.5rem 1.75rem}
+      .hx-panel .hero-h1{font-size:clamp(2.1rem,9vw,3rem)}
+      .hx-foot{margin-top:2rem}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .hx-media,.hx-panel,.hx-pill,.hx-cap,.hx-foot{animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important}
+      .hx-slide.on img,.hx-panel::before,.hx-pill i{animation:none!important}
+      .hx-slide img{transform:none}
+    }
     html { scroll-behavior: smooth; }
     body { font-family: 'Nunito Sans', sans-serif; background: var(--cream); color: var(--navy); overflow-x: hidden; letter-spacing: .02em; }
 
@@ -1579,32 +1631,37 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
     })();
   </script>
 
-  <section class="hero" id="hero">
-
-    <div class="film-grain" aria-hidden="true"></div>
-
-    <!-- LEFT: text -->
-    <div class="hero-left">
-      <div class="hero-tag">Sutherland Shire, Sydney</div>
-      <h1 class="hero-h1">
-        <span class="hline"><span>YOUR BUSINESS</span></span>
-        <span class="hline"><span>DESERVES TO BE</span></span>
-        <span class="hline"><span>IMPOSSIBLE</span></span>
-        <span class="hline"><span>TO IGNORE.</span></span>
-      </h1>
-      <p class="hero-sub">Strategy-led websites, search visibility and advertising for Sydney businesses that want more enquiries, not more noise.</p>
-      <div class="hero-btns">
-        <a href="/contact" class="btn-dark">BOOK A DISCOVERY CALL</a>
-        <a href="/services" class="btn-ghost">Our Services</a>
+  <section class="hx" id="hero">
+    <div class="hx-grid">
+      <div class="hx-media" id="hxMedia">
+        <div class="hx-slides"><div class="hx-slide on" data-name="SAL Roofing" data-what="Website + paid ads" data-href="/work/sal-roofing"><img src="/project-salroofing.jpg" alt="SAL Roofing, a Latitude Marketing client" style="object-position:center 35%" fetchpriority="high"></div><div class="hx-slide" data-name="REPAIR HVAC SERVICES" data-what="Website + Google Ads" data-href="/work/repair-hvac-services"><img src="/project-hvac.jpg" alt="REPAIR HVAC SERVICES, a Latitude Marketing client" style="object-position:center" loading="lazy"></div><div class="hx-slide" data-name="LPS Plumbing Group" data-what="Website build" data-href="/work/lps-plumbing-group"><img src="/project-lps.jpg" alt="LPS Plumbing Group, a Latitude Marketing client" style="object-position:center 30%" loading="lazy"></div><div class="hx-slide" data-name="The Gymea Lily" data-what="Social media + EDM" data-href="/work/the-gymea-lily"><img src="/project-gymea.jpg" alt="The Gymea Lily, a Latitude Marketing client" style="object-position:center 30%" loading="lazy"></div><div class="hx-slide" data-name="BRO INDUSTRIES" data-what="Website + social + brand" data-href="/work/bro-industries"><img src="/project-bro.jpg" alt="BRO INDUSTRIES, a Latitude Marketing client" style="object-position:center" loading="lazy"></div></div>
+        <div class="hx-pill"><i></i>Sutherland Shire, Sydney</div>
+        <a class="hx-cap" id="hxCap" href="/work/sal-roofing">
+          <span class="hx-cap-k">Recent work</span>
+          <span class="hx-cap-n" id="hxName">SAL Roofing</span>
+          <span class="hx-cap-w" id="hxWhat">Website + paid ads</span>
+          <span class="hx-bar"><b id="hxBar"></b></span>
+        </a>
       </div>
-      <p class="hero-price" style="margin-top:1.1rem;font-size:.78rem;font-weight:600;letter-spacing:.06em;color:rgba(14,36,63,.55);">No lock-in &middot; Work direct with Luke</p>
-      <div class="hero-scroll" aria-hidden="true">
-        <div class="scroll-bar"></div>
-        Scroll
+      <div class="hx-panel">
+        <div class="hero-tag">Websites, search and ads</div>
+        <h1 class="hero-h1">
+          <span class="hline"><span>YOUR BUSINESS</span></span>
+          <span class="hline"><span>DESERVES TO BE</span></span>
+          <span class="hline"><span><em>IMPOSSIBLE</em></span></span>
+          <span class="hline"><span>TO IGNORE.</span></span>
+        </h1>
+        <p class="hero-sub">Strategy-led websites, search visibility and advertising for Sydney businesses that want more enquiries, not more noise.</p>
+        <div class="hero-btns">
+          <a href="/contact" class="btn-dark">BOOK A DISCOVERY CALL</a>
+          <a href="/work" class="btn-ghost">See our work</a>
+        </div>
+        <div class="hx-foot">
+          <a href="/services/website-development">Websites</a><a href="/services/google-business-profile">Google Business Profile</a><a href="/services/social-media">Social</a><a href="/services/paid-advertising">Paid ads</a><a href="/tradie-websites">Tradie websites</a>
+          <span>No lock-in. Work direct with Luke.</span>
+        </div>
       </div>
     </div>
-
-    <!-- RIGHT: video in a floating depth card -->
   </section>
 
   <!-- MARQUEE -->
@@ -2439,5 +2496,19 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
   update();
 })();
 </script>
+
+  <script>
+  (function(){
+    var m=document.getElementById('hxMedia');if(!m)return;
+    var sl=m.querySelectorAll('.hx-slide'),cap=document.getElementById('hxCap'),nm=document.getElementById('hxName'),wt=document.getElementById('hxWhat'),bar=document.getElementById('hxBar'),i=0,t;
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function bump(){bar.classList.remove('run');void bar.offsetWidth;bar.classList.add('run');}
+    function go(n){sl[i].classList.remove('on');i=(n+sl.length)%sl.length;var s=sl[i];s.classList.add('on');cap.classList.add('swap');setTimeout(function(){nm.textContent=s.dataset.name;wt.textContent=s.dataset.what;cap.href=s.dataset.href;cap.classList.remove('swap');},380);bump();}
+    function loop(){clearInterval(t);if(reduce)return;bump();t=setInterval(function(){go(i+1);},5000);}
+    setTimeout(loop,1400);
+    document.addEventListener('visibilitychange',function(){if(document.hidden)clearInterval(t);else loop();});
+    if(!reduce&&window.matchMedia('(pointer:fine)').matches){var w=m.querySelector('.hx-slides');m.addEventListener('pointermove',function(e){var r=m.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;w.style.transform='translate('+(-x*18)+'px,'+(-y*18)+'px)';});m.addEventListener('pointerleave',function(){w.style.transform='';});}
+  })();
+  </script>
 </body>
 </html>
