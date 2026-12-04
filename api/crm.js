@@ -2,6 +2,9 @@
 // Each collection is one private JSON file in this project's Vercel Blob store.
 // Locked by middleware.js (CRM_PASSWORD) before a request ever reaches this function.
 const { put, get } = require('@vercel/blob');
+// Updates queued from the repo (crm/updates.json, behind the CRM password). Each batch is applied once, the next time the CRM loads.
+let UPDATES = [];
+try { UPDATES = require('../crm/updates.json'); } catch (e) { UPDATES = []; }
 
 const COLS = ['clients', 'tasks', 'pipeline', 'outreach', 'content', 'brands', 'campaigns', 'log', 'meta'];
 const path = c => `crm/${c}.json`;
@@ -31,12 +34,42 @@ async function write(c, docs) {
   });
 }
 
+async function applyOps(ops) {
+  const byCol = {};
+  for (const o of ops) {
+    if (!COLS.includes(o.c) || !okId(o.id) || !['set', 'update', 'delete'].includes(o.op)) throw new Error('Bad write');
+    (byCol[o.c] = byCol[o.c] || []).push(o);
+  }
+  for (const [c, list] of Object.entries(byCol)) {
+    const docs = await read(c);
+    for (const o of list) {
+      if (o.op === 'delete') delete docs[o.id];
+      else if (o.op === 'set') docs[o.id] = o.data || {};
+      else docs[o.id] = { ...(docs[o.id] || {}), ...(o.data || {}) };
+    }
+    await write(c, docs);
+  }
+}
+
+async function applyQueued() {
+  if (!UPDATES.length) return;
+  const meta = await read('meta');
+  if (!meta.seed) return;
+  const done = new Set((meta.applied && meta.applied.ids) || []);
+  const todo = UPDATES.filter(u => u && u.id && !done.has(u.id));
+  if (!todo.length) return;
+  for (const u of todo) { await applyOps(u.ops || []); done.add(u.id); }
+  meta.applied = { ids: [...done], at: new Date().toISOString() };
+  await write('meta', meta);
+}
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   try {
     if (req.method === 'GET') {
       const c = String(req.query.c || '');
+      if (c === 'meta') await applyQueued();
       if (!COLS.includes(c)) return res.status(400).json({ error: 'Unknown collection' });
       return res.status(200).json({ docs: await read(c) });
     }
@@ -56,22 +89,7 @@ module.exports = async (req, res) => {
     }
 
     const ops = Array.isArray(body.ops) ? body.ops.slice(0, 200) : [];
-    const byCol = {};
-    for (const o of ops) {
-      if (!COLS.includes(o.c) || !okId(o.id) || !['set', 'update', 'delete'].includes(o.op)) {
-        return res.status(400).json({ error: 'Bad write' });
-      }
-      (byCol[o.c] = byCol[o.c] || []).push(o);
-    }
-    for (const [c, list] of Object.entries(byCol)) {
-      const docs = await read(c);
-      for (const o of list) {
-        if (o.op === 'delete') delete docs[o.id];
-        else if (o.op === 'set') docs[o.id] = o.data || {};
-        else docs[o.id] = { ...(docs[o.id] || {}), ...(o.data || {}) };
-      }
-      await write(c, docs);
-    }
+    await applyOps(ops);
     return res.status(200).json({ ok: true, written: ops.length });
   } catch (e) {
     return res.status(500).json({ error: (e && e.message) || 'Storage error' });

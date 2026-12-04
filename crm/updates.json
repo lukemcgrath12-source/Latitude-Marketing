@@ -1,0 +1,444 @@
+[
+ {
+  "id": "2026-12-04-cleanup",
+  "ops": [
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "1",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "2",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "3",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "5",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "6",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "8",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "9",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "10",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "12",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "13",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "14",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "19",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "24",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "25",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "28",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "29",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "34",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "35",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "37",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "38",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "40",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "41",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "43",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "44",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "45",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "46",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "49",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "51",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "57",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "59",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "60",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "61",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "1101",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "1103",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "1104",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "1105",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "1107",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "1108",
+    "data": {
+     "done": true
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "20",
+    "data": {
+     "due": "2026-12-08",
+     "priority": "high"
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "22",
+    "data": {
+     "due": "2026-12-08",
+     "priority": "high"
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "32",
+    "data": {
+     "due": "2026-12-10",
+     "priority": "med"
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "23",
+    "data": {
+     "due": "2026-12-09",
+     "priority": "med"
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "27",
+    "data": {
+     "due": "2026-12-10",
+     "priority": "low"
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "39",
+    "data": {
+     "due": "2026-12-12",
+     "priority": "med"
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "42",
+    "data": {
+     "due": "2026-12-14",
+     "priority": "low"
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "53",
+    "data": {
+     "due": "2026-12-08",
+     "priority": "med",
+     "text": "Check the $60 reviews carousel went on Simon's invoice"
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "1102",
+    "data": {
+     "due": "2026-12-10",
+     "priority": "med"
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "48",
+    "data": {
+     "due": "2026-12-10",
+     "priority": "high"
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "31",
+    "data": {
+     "due": "2026-12-12",
+     "priority": "med",
+     "text": "Launch Latitude Google Ads once the Formspree redirect is fixed"
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "33",
+    "data": {
+     "due": "2026-12-11",
+     "priority": "med"
+    }
+   },
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "26",
+    "data": {
+     "due": "2026-12-09",
+     "priority": "med",
+     "text": "Lock package prices (Services page shows packages with no prices)"
+    }
+   },
+   {
+    "op": "set",
+    "c": "tasks",
+    "id": "1213",
+    "data": {
+     "id": 1213,
+     "client": "Latitude",
+     "done": false,
+     "due": "2026-12-07",
+     "priority": "high",
+     "text": "Check outstanding invoices are paid: Ready Now #35, Bevarna #37, Strictly Bins #38"
+    }
+   }
+  ]
+ }
+]
