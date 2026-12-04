@@ -384,6 +384,47 @@
       .call-fab:active { transform:scale(.96); }
       .call-fab:focus-visible { outline:2px solid #547EBC; outline-offset:3px; }
     }
+
+    /* SERVICES v2 */
+    .sx-jump{position:sticky;top:64px;z-index:40;background:rgba(247,245,241,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(14,36,63,.07);}
+    .sx-jump-in{max-width:1200px;margin:0 auto;padding:.8rem 4rem;display:flex;gap:.5rem;overflow-x:auto;scrollbar-width:none;}
+    .sx-jump-in::-webkit-scrollbar{display:none;}
+    .sx-jump a{flex:none;font-size:.8rem;font-weight:700;color:var(--navy);text-decoration:none;padding:.5rem 1rem;border:1px solid rgba(14,36,63,.14);border-radius:100px;background:var(--white);transition:background .2s,color .2s,border-color .2s;}
+    .sx-jump a:hover{background:var(--navy);color:var(--white);border-color:var(--navy);}
+    .sx-jump a:focus-visible,.sx-media figcaption a:focus-visible{outline:2px solid var(--blue);outline-offset:3px;}
+    .sx{background:var(--cream);padding:2rem 4rem 5rem;}
+    .sx-row{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.05fr 1fr;gap:4.5rem;align-items:center;padding:4.5rem 0;border-bottom:1px solid rgba(14,36,63,.08);scroll-margin-top:130px;}
+    .sx-row:last-child{border-bottom:0;}
+    .sx-flip .sx-media{order:2;}
+    .sx-media{position:relative;margin:0;}
+    .sx-media img{display:block;width:100%;height:100%;object-fit:cover;}
+    .sx-shot,.sx-photo,.sx-duo{border-radius:16px;overflow:hidden;box-shadow:0 2px 6px rgba(14,36,63,.06),0 24px 48px -20px rgba(14,36,63,.28);background:var(--cream2);}
+    .sx-shot{aspect-ratio:16/10;}
+    .sx-shot img{object-position:top center;}
+    .sx-photo{aspect-ratio:5/4;}
+    .sx-photo img{object-position:center 30%;}
+    .sx-duo{aspect-ratio:5/4;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--white);padding:6px;}
+    .sx-duo img{border-radius:11px;}
+    .sx-media figcaption{position:absolute;left:16px;bottom:16px;}
+    .sx-media figcaption a{display:inline-block;background:var(--white);color:var(--navy);font-size:.76rem;font-weight:700;text-decoration:none;padding:.5rem .9rem;border-radius:100px;box-shadow:0 6px 18px -8px rgba(14,36,63,.45);transition:transform .2s;}
+    .sx-media figcaption a:hover{transform:translateY(-2px);}
+    .sx-copy .svc-tag{margin-bottom:1rem;}
+    .sx-copy h2{font-family:'Nunito Sans',sans-serif;font-size:clamp(1.9rem,3.2vw,2.75rem);font-weight:800;line-height:1.05;letter-spacing:-.01em;text-transform:uppercase;color:var(--navy);margin-bottom:1.1rem;}
+    .sx-lead{font-size:1.05rem;line-height:1.75;color:#3d5068;margin-bottom:1.6rem;max-width:34em;}
+    .sx-inc{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.65rem 1.5rem;margin-bottom:2rem;}
+    .sx-inc li{position:relative;padding-left:1.5rem;font-size:.9rem;line-height:1.45;color:var(--navy);}
+    .sx-inc li::before{content:'';position:absolute;left:0;top:.38em;width:.8rem;height:.45rem;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg);}
+    .sx-links{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;}
+    .sx-links .svc-proof-link{margin-top:0;}
+    @media(max-width:1024px){
+      .sx-row{grid-template-columns:1fr;gap:2rem;padding:3rem 0;}
+      .sx-flip .sx-media{order:0;}
+    }
+    @media(max-width:768px){
+      .sx-jump{top:58px;} .sx-jump-in{padding:.7rem 1.5rem;}
+      .sx{padding:1rem 1.5rem 3rem;}
+      .sx-inc{grid-template-columns:1fr;}
+    }
   </style>
   <script type="application/ld+json">
   {
@@ -524,202 +565,76 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
     </div>
   </div>
 
-  <!-- WEBSITE -->
-  
+  <!-- SERVICES -->
+  <nav class="sx-jump" aria-label="Services on this page"><div class="sx-jump-in"><a href="#websites">Website development</a><a href="#social">Social media and content</a><a href="#ads">Paid advertising</a><a href="#gbp">Google Business Profile</a><a href="#brand">Brand strategy and positioning</a></div></nav>
 
-  <div class="service-block-section svc-block-1">
-    
-    <div class="section-wrap service-block reveal" style="max-width:1100px;">
-      <div class="svc-left">
+  <section class="sx" aria-label="Our services">
+    <article class="sx-row" id="websites">
+      <figure class="sx-media reveal">
+        <div class="sx-shot"><img src="work/img/salroofing-desktop.jpg" alt="SAL Roofing website built by Latitude Marketing" loading="lazy" width="1920" height="1200"></div>
+        <figcaption><a href="/work/sal-roofing">Recent work: SAL Roofing &rarr;</a></figcaption>
+      </figure>
+      <div class="sx-copy reveal d1">
         <div class="svc-tag">Foundation</div>
-        <h2>WEBSITE DEVELOPMENT</h2>
+        <h2>Website development</h2>
+        <p class="sx-lead">Most business websites look fine and do nothing. We build sites with one job: turn visitors into enquiries. Fast, mobile-first, with a clear next step on every page.</p>
+        <ul class="sx-inc"><li>Custom design in your brand</li><li>Mobile-first, fast build</li><li>Forms wired to your inbox</li><li>Analytics and conversion tracking</li><li>On-page SEO foundations</li><li>Google Business Profile link-up</li></ul>
+        <div class="sx-links"><a href="/contact" class="btn-dark">Get a quote</a><a href="/services/website-development" class="svc-proof-link">Full details &rarr;</a></div>
       </div>
-      <div class="svc-right">
-        <p>Most business websites look decent but don't actually do anything. They get visitors and lose them. We build sites with one job: turn visitors into enquiries.</p>
-        <p>Every site we build is <strong>fast, mobile-first</strong>, and set up with clear calls to action so potential customers always know what to do next.</p>
-        <div class="includes-list">
-          <h4>What's included</h4>
-          <ul>
-            <li>Custom design in your brand colours and fonts</li>
-            <li>Mobile-first, fast-loading build</li>
-            <li>Contact forms wired to your inbox</li>
-            <li>Google Analytics and conversion tracking</li>
-            <li>Google Business Profile optimisation</li>
-            <li>On-page SEO foundations</li>
-          </ul>
-        </div>
-        <a href="/work/sal-roofing" class="svc-proof-link">See the case study &rarr;</a>
-        <a href="/services/website-development" class="svc-proof-link" style="display:block;margin-top:.75rem;">Full details on Website Development &rarr;</a>
-      </div>
-      <div class="svc-visual">
-        <div class="mock-browser">
-          <div class="mock-browser-bar">
-            <div class="mock-browser-dot"></div><div class="mock-browser-dot"></div><div class="mock-browser-dot"></div>
-            <div class="mock-browser-url"></div>
-          </div>
-          <div class="mock-browser-body">
-            <div class="mock-line" style="width:75%;height:12px;"></div>
-            <div class="mock-line short"></div>
-            <div class="mock-btn">BOOK NOW</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="service-block-section svc-block-2">
-    
-    <div class="section-wrap service-block reveal" style="max-width:1100px;">
-      <div class="svc-left">
+    </article>
+    <article class="sx-row sx-flip" id="social">
+      <figure class="sx-media reveal">
+        <div class="sx-duo"><img src="work/img/gymea-s1.jpg" alt="The Gymea Lily Instagram post" loading="lazy" width="720" height="900"><img src="work/img/gymea-s2.jpg" alt="The Gymea Lily Instagram post" loading="lazy" width="720" height="900"></div>
+        <figcaption><a href="/work/the-gymea-lily">Recent work: The Gymea Lily &rarr;</a></figcaption>
+      </figure>
+      <div class="sx-copy reveal d1">
         <div class="svc-tag">Trust</div>
-        <h2>SOCIAL MEDIA &amp; CONTENT</h2>
+        <h2>Social media and content</h2>
+        <p class="sx-lead">Posting more isn't the fix. Posting the right things is. We plan, design and write your content so people who find you can see you're the real deal.</p>
+        <ul class="sx-inc"><li>Monthly content calendar</li><li>Graphics and captions</li><li>Instagram, Facebook and LinkedIn</li><li>Stories and Reels</li><li>Comment and DM monitoring</li><li>Monthly report</li></ul>
+        <div class="sx-links"><a href="/contact" class="btn-dark">Get a quote</a><a href="/services/social-media" class="svc-proof-link">Full details &rarr;</a></div>
       </div>
-      <div class="svc-right">
-        <p>Posting isn't the problem. Most businesses post regularly and still get nothing from it. The problem is reaching people who don't already follow you.</p>
-        <p>We build a content strategy that <strong>educates your audience</strong>, shows your expertise, and keeps your business front of mind, then we execute it for you.</p>
-        <div class="includes-list">
-          <h4>What's included</h4>
-          <ul>
-            <li>Monthly content calendar</li>
-            <li>Post creation: graphics and copy</li>
-            <li>Instagram, Facebook and LinkedIn management</li>
-            <li>Story and reel content</li>
-            <li>Community management and reply monitoring</li>
-            <li>Monthly performance reporting</li>
-          </ul>
-        </div>
-        <a href="/work" class="svc-proof-link">See our work &rarr;</a>
-        <a href="/services/social-media" class="svc-proof-link" style="display:block;margin-top:.75rem;">Full details on Social Media &rarr;</a>
-      </div>
-      <div class="svc-visual">
-        <div class="mock-social-head">
-          <div class="mock-social-avatar">L</div>
-          <div class="mock-social-name"></div>
-        </div>
-        <div class="mock-grid">
-          <div style="background:var(--navy);"></div>
-          <div style="background:var(--cream2);border:1px solid rgba(14,36,63,.1);"></div>
-          <div style="background:var(--blue);"></div>
-          <div style="background:var(--blue-l);"></div>
-          <div style="background:var(--navy);"></div>
-          <div style="background:var(--cream2);border:1px solid rgba(14,36,63,.1);"></div>
-          <div style="background:var(--blue);"></div>
-          <div style="background:var(--navy);"></div>
-          <div style="background:var(--blue-l);"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="service-block-section svc-block-3">
-    
-    <div class="section-wrap service-block reveal" style="max-width:1100px;">
-      <div class="svc-left">
+    </article>
+    <article class="sx-row" id="ads">
+      <figure class="sx-media reveal">
+        <div class="sx-photo"><img src="project-hvac.jpg" alt="Zac and Jack from REPAIR HVAC SERVICES" loading="lazy" width="900" height="1080"></div>
+        <figcaption><a href="/work/repair-hvac-services">Recent work: REPAIR HVAC SERVICES &rarr;</a></figcaption>
+      </figure>
+      <div class="sx-copy reveal d1">
         <div class="svc-tag">Visibility</div>
-        <h2>PAID ADVERTISING</h2>
+        <h2>Paid advertising</h2>
+        <p class="sx-lead">Organic reach only goes so far. Meta and Google Ads put you in front of people who are ready to buy, on a budget that suits where your business is at.</p>
+        <ul class="sx-inc"><li>Meta Ads: Facebook and Instagram</li><li>Google Search Ads</li><li>Audience and keyword setup</li><li>Ad copy and creative</li><li>Pixel and conversion tracking</li><li>Weekly optimisation</li></ul>
+        <div class="sx-links"><a href="/contact" class="btn-dark">Get a quote</a><a href="/services/paid-advertising" class="svc-proof-link">Full details &rarr;</a></div>
       </div>
-      <div class="svc-right">
-        <p>Organic reach is under 5%. If you're relying on posts alone to grow, you're invisible to 95% of your potential customers. Paid ads fix that.</p>
-        <p>We run <strong>Meta and Google Ads</strong> campaigns that put your business in front of the right people at the right time, with budgets that make sense for where you're at.</p>
-        <div class="includes-list">
-          <h4>What's included</h4>
-          <ul>
-            <li>Meta Ads: Facebook and Instagram</li>
-            <li>Google Search and Display Ads</li>
-            <li>Audience research and targeting setup</li>
-            <li>Ad creative: copy and design</li>
-            <li>Pixel and conversion tracking</li>
-            <li>Weekly optimisation and monthly reports</li>
-          </ul>
-        </div>
-        <a href="/work" class="svc-proof-link">See our work &rarr;</a>
-        <a href="/services/paid-advertising" class="svc-proof-link" style="display:block;margin-top:.75rem;">Full details on Paid Advertising &rarr;</a>
-      </div>
-      <div class="svc-visual">
-        <div class="mock-chart-label">Reach</div>
-        <div class="mock-chart">
-          <div class="mock-bar" style="height:30%;"></div>
-          <div class="mock-bar" style="height:48%;"></div>
-          <div class="mock-bar" style="height:40%;"></div>
-          <div class="mock-bar" style="height:70%;"></div>
-          <div class="mock-bar last" style="height:100%;"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="service-block-section svc-block-4">
-    
-    <div class="section-wrap service-block reveal" style="max-width:1100px;">
-      <div class="svc-left">
-        <div class="svc-tag">Strategy</div>
-        <h2>BRAND STRATEGY &amp; POSITIONING</h2>
-      </div>
-      <div class="svc-right">
-        <p>Before you spend a dollar on ads or content, you need to know who you're talking to and why they should choose you over everyone else.</p>
-        <p>We help you define your <strong>message, audience, and positioning</strong>, so every piece of marketing you produce hits harder and compounds over time.</p>
-        <div class="includes-list">
-          <h4>What's included</h4>
-          <ul>
-            <li>Target audience definition</li>
-            <li>Brand message and tone of voice</li>
-            <li>Competitor positioning audit</li>
-            <li>Service and offer framing</li>
-            <li>Visual brand direction</li>
-            <li>Marketing strategy roadmap</li>
-          </ul>
-        </div>
-        <a href="/work" class="svc-proof-link">See our work &rarr;</a>
-        <a href="/services/brand-strategy" class="svc-proof-link" style="display:block;margin-top:.75rem;">Full details on Brand Strategy &rarr;</a>
-      </div>
-      <div class="svc-visual">
-        <div class="mock-swatches">
-          <div class="mock-swatch" style="background:var(--navy);"></div>
-          <div class="mock-swatch" style="background:var(--blue);"></div>
-          <div class="mock-swatch" style="background:var(--blue-l);"></div>
-          <div class="mock-swatch" style="background:var(--cream2);border:1px solid rgba(14,36,63,.1);"></div>
-        </div>
-        <div class="mock-type-sample">
-          <span class="mock-type-a" style="font-size:2.4rem;">Aa</span>
-          <span class="mock-type-a" style="font-size:1.1rem;font-weight:400;color:var(--muted);">Aa</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="service-block-section svc-block-5">
-    
-    <div class="section-wrap service-block reveal" style="max-width:1100px;">
-      <div class="svc-left">
+    </article>
+    <article class="sx-row sx-flip" id="gbp">
+      <figure class="sx-media reveal">
+        <div class="sx-photo"><img src="project-sportsgift.jpg" alt="SportsGift Trophies showroom" loading="lazy" width="900" height="1080"></div>
+        <figcaption><a href="/work/sportsgift-trophies">Recent work: SportsGift Trophies &rarr;</a></figcaption>
+      </figure>
+      <div class="sx-copy reveal d1">
         <div class="svc-tag">Local visibility</div>
-        <h2>GOOGLE BUSINESS PROFILE</h2>
+        <h2>Google Business Profile</h2>
+        <p class="sx-lead">When someone searches for a local business, the map shows up before any website. We set up, verify and optimise your profile so the calls come to you, not the next listing.</p>
+        <ul class="sx-inc"><li>Claim and verification</li><li>Categories and service areas</li><li>Photos, hours and description</li><li>Review request link</li><li>Regular Google posts</li><li>Call and click tracking</li></ul>
+        <div class="sx-links"><a href="/contact" class="btn-dark">Get a quote</a><a href="/services/google-business-profile" class="svc-proof-link">Full details &rarr;</a></div>
       </div>
-      <div class="svc-right">
-        <p>When someone searches for a local business, the map results show up before any website. If your profile is missing, unverified or half filled in, those calls go to whoever is listed above you.</p>
-        <p>We set up, verify and <strong>optimise your Google Business Profile</strong> so you show up in the map pack, look credible, and make it easy for people to call you straight from Google.</p>
-        <div class="includes-list">
-          <h4>What's included</h4>
-          <ul>
-            <li>Profile setup, claim and verification</li>
-            <li>Categories, services and service areas</li>
-            <li>Photos, business description and hours</li>
-            <li>Review request link and reply templates</li>
-            <li>Regular Google posts</li>
-            <li>Call and website click tracking</li>
-          </ul>
-        </div>
-        <a href="/services/google-business-profile" class="svc-proof-link">Full details on Google Business Profile &rarr;</a>
+    </article>
+    <article class="sx-row" id="brand">
+      <figure class="sx-media reveal">
+        <div class="sx-shot"><img src="work/img/og-strictlybins.jpg" alt="Strictly Bins brand and website by Latitude Marketing" loading="lazy" width="1200" height="630"></div>
+        <figcaption><a href="/work/strictly-bins">Recent work: Strictly Bins &rarr;</a></figcaption>
+      </figure>
+      <div class="sx-copy reveal d1">
+        <div class="svc-tag">Strategy</div>
+        <h2>Brand strategy and positioning</h2>
+        <p class="sx-lead">Before you spend on ads or content, you need to know who you're talking to and why they should pick you. We sharpen the message so every dollar works harder.</p>
+        <ul class="sx-inc"><li>Target audience definition</li><li>Message and tone of voice</li><li>Competitor positioning audit</li><li>Offer framing</li><li>Visual brand direction</li><li>Marketing roadmap</li></ul>
+        <div class="sx-links"><a href="/contact" class="btn-dark">Get a quote</a><a href="/services/brand-strategy" class="svc-proof-link">Full details &rarr;</a></div>
       </div>
-      <div class="svc-visual">
-        <div class="mock-map"><div class="mock-map-pin" aria-hidden="true"></div></div>
-        <div class="mock-listing">
-          <div class="mock-line" style="width:70%;height:9px;margin-bottom:6px;"></div>
-          <div class="mock-stars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-          <div class="mock-btn" style="margin-top:8px;">CALL</div>
-        </div>
-      </div>
-    </div>
-  </div>
+    </article>
+  </section>
 
   <!-- ADDITIONAL SERVICES -->
   <section class="mid-cta">
