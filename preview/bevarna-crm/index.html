@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bevarna Leads | Demo by Latitude Marketing</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14243E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#14243E;--navy-2:#1C2F4D;--teal:#14243E;--teal-d:#14243E;--teal-l:#E8EDF4;--on:#FFFFFF;--dw:700;
+  --paper:#F8F6F2;--surface:#FFFFFF;--line:rgba(30,27,75,.09);--line-2:rgba(30,27,75,.16);
+  --ink:#14243E;--ink-2:#4A4870;--ink-3:#7D7B9C;
+  --amber:#A8650C;--amber-l:#FBEFDC;--red:#B23A3A;--red-l:#F9E4E4;--green:#1D7A52;--green-l:#E0F2E9;
+  --r:4px;--r-s:4px;
+  --shadow:0 1px 2px rgba(30,27,75,.05),0 10px 28px -16px rgba(30,27,75,.28);
+  --serif:'Archivo',system-ui,sans-serif;--sans:'Instrument Sans',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;font-family:var(--sans);font-size:15px;line-height:1.5;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+
+/* demo bar */
+.demo{background:var(--navy);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:9px 16px;padding-top:calc(9px + env(safe-area-inset-top,0px))}
+.demo b{font-weight:600}
+.demo a{color:#9FD8D8}
+.demo button{border:0;background:var(--teal);color:var(--on);border-radius:999px;padding:6px 14px;font-weight:600;font-size:13px}
+.demo button:hover{background:#0f8b8b}.demo button:active{transform:scale(.97)}
+.demo .ghost{background:transparent;border:1px solid rgba(255,255,255,.3)}
+
+/* shell */
+.shell{display:grid;grid-template-columns:232px 1fr;min-height:calc(100vh - 40px)}
+.side{background:var(--surface);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh}
+.side img{width:150px;height:auto;margin:4px 8px 6px}
+.side .logo-mark{display:none}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:12px;border:0;background:transparent;border-radius:var(--r-s);padding:10px 12px;font-weight:500;color:var(--ink-2);text-align:left}
+.nav button svg{width:18px;height:18px;flex-shrink:0}
+.nav button:hover{background:var(--paper);color:var(--ink)}
+.nav button[aria-current="page"]{background:var(--navy);color:#fff}
+.nav .count{margin-left:auto;background:var(--teal);color:var(--on);font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px}
+.nav button[aria-current="page"] .count{background:#fff;color:var(--navy)}
+.side-foot{margin-top:auto;font-size:12px;color:var(--ink-3);padding:0 8px}
+.side-foot a{color:var(--ink-2)}
+
+main{min-width:0;padding:28px 32px 120px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.4vw,42px);line-height:1.05;letter-spacing:-.01em;margin:0}
+.sub{color:var(--ink-3);font-size:14px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:var(--r-s);padding:10px 16px;font-weight:600;font-size:14px;background:var(--teal);color:var(--on);text-decoration:none;transition:transform .15s,background-color .15s}
+.btn:hover{background:var(--teal-d)}.btn:active{transform:scale(.97)}
+.btn.line{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+.btn.line:hover{background:var(--paper)}
+.btn svg{width:16px;height:16px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.stat{background:var(--surface);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow)}
+.stat .n{font-family:var(--serif);font-size:34px;line-height:1;letter-spacing:-.01em}
+.stat .l{font-size:13px;color:var(--ink-2);margin-top:8px;font-weight:500}
+.stat .h{font-size:12px;color:var(--ink-3);margin-top:2px}
+.stat.dark{background:var(--navy);color:#fff}.stat.dark .l{color:rgba(255,255,255,.85)}.stat.dark .h{color:rgba(255,255,255,.6)}
+
+/* cards */
+.grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.card{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card h2{font-family:var(--serif);font-weight:400;font-size:22px;margin:0 0 4px}
+.card .cs{font-size:13px;color:var(--ink-3);margin-bottom:14px}
+.empty{color:var(--ink-3);font-size:14px;padding:20px 0;text-align:center}
+
+/* lead rows */
+.lrow{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;width:100%;border:0;background:transparent;text-align:left;padding:12px 8px;border-top:1px solid var(--line);border-radius:10px}
+.lrow:first-of-type{border-top:0}
+.lrow:hover{background:var(--paper)}
+.ava{width:40px;height:40px;border-radius:12px;background:var(--teal-l);color:var(--teal-d);display:grid;place-items:center;font-weight:700;font-size:14px;flex-shrink:0}
+.lname{font-weight:600}
+.lmeta{font-size:13px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wait{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.wait.ok{background:var(--green-l);color:var(--green)}
+.wait.warn{background:var(--amber-l);color:var(--amber)}
+.wait.bad{background:var(--red-l);color:var(--red)}
+.wait.due{background:var(--amber-l);color:var(--amber)}
+.wait.quote{background:var(--teal-l);color:var(--teal-d)}
+.src{display:inline-block;font-size:11px;font-weight:700;color:var(--ink-2);background:var(--paper);border-radius:6px;padding:1px 7px;margin-right:6px}
+
+/* speed to lead hero */
+.speed{background:var(--navy);color:#fff;border-radius:var(--r);padding:22px 24px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;margin-bottom:16px;box-shadow:var(--shadow)}
+.speed .k{font-size:13px;color:#9FD8D8;font-weight:600}
+.speed .t{font-family:var(--serif);font-size:26px;line-height:1.15;margin-top:4px}
+.speed .m{font-size:14px;color:rgba(255,255,255,.75);margin-top:6px}
+.speed .clock{font-family:var(--serif);font-size:44px;line-height:1;text-align:right}
+.speed .clock small{display:block;font-family:var(--sans);font-size:12px;color:rgba(255,255,255,.6);margin-top:6px}
+.speed .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.speed .btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.speed .btn.line:hover{background:rgba(255,255,255,.08)}
+.speed.calm{background:var(--surface);color:var(--ink)}
+.speed.calm .k{color:var(--green)}.speed.calm .m{color:var(--ink-3)}
+
+/* pipeline */
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-bottom:6px}
+.col{background:rgba(30,27,75,.04);border-radius:var(--r);padding:10px;min-height:300px;transition:background-color .15s}
+.col.over{background:var(--teal-l);outline:2px dashed var(--teal);outline-offset:-2px}
+.col h3{font-size:13px;font-weight:700;margin:4px 6px 10px;display:flex;justify-content:space-between;color:var(--ink-2)}
+.col h3 span{font-weight:600;color:var(--ink-3)}
+.tile{display:block;width:100%;text-align:left;border:0;background:var(--surface);border-radius:12px;padding:12px;margin-bottom:8px;box-shadow:var(--shadow);transition:transform .15s}
+.tile:hover{transform:translateY(-1px)}
+.tile[draggable="true"]{cursor:grab}.tile.dragging{opacity:.4}
+.tile{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.tile.lifted{opacity:.35}
+.dragghost{position:fixed;z-index:80;pointer-events:none;width:220px;transform:translate(-50%,-60%) rotate(-2deg);box-shadow:0 24px 50px -18px rgba(30,27,75,.55)}
+.dnd-hint{display:none}
+.tile .tn{font-weight:600}.tile .tj{font-size:13px;color:var(--ink-2);margin-top:2px}
+.tile .tf{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px;color:var(--ink-3)}
+.tile .val{font-weight:700;color:var(--ink)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--line-2);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.mlist{display:none}
+
+/* customers */
+.search{display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:var(--r-s);box-shadow:inset 0 0 0 1px var(--line-2);padding:0 12px;margin-bottom:14px;max-width:360px}
+.search input{border:0;outline:0;background:transparent;padding:10px 0;flex:1;min-width:0}
+.search svg{width:16px;height:16px;color:var(--ink-3)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:12px 10px;border-top:1px solid var(--line)}
+thead th{border-top:0;font-size:12px;color:var(--ink-3);font-weight:600}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--paper)}
+td.r,th.r{text-align:right}
+
+/* insights */
+.bars{display:flex;align-items:flex-end;gap:10px;height:180px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bar i{display:block;width:100%;max-width:46px;border-radius:8px 8px 4px 4px;background:var(--teal);transform-origin:bottom;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.bar span{font-size:12px;color:var(--ink-3)}.bar b{font-size:12px}
+.srcrow{display:grid;grid-template-columns:120px 1fr 40px;gap:10px;align-items:center;padding:8px 0;font-size:14px}
+.srcbar{height:10px;border-radius:999px;background:var(--paper);overflow:hidden}.srcbar i{display:block;height:100%;background:var(--navy);border-radius:999px}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(30,27,75,.4);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--surface);z-index:50;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s;display:flex;flex-direction:column;visibility:hidden}
+.drawer.open{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:-20px 0 60px -30px rgba(30,27,75,.5)}
+.dh{padding:20px 22px 16px;border-bottom:1px solid var(--line);padding-top:calc(20px + env(safe-area-inset-top,0px))}
+.dh .x{float:right;border:0;background:var(--paper);width:34px;height:34px;border-radius:50%;font-size:18px;line-height:1}
+.dh h2{font-family:var(--serif);font-weight:400;font-size:28px;margin:0}
+.dh .dm{color:var(--ink-3);font-size:14px;margin-top:2px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.quick a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:12px;background:var(--teal-l);color:var(--teal-d);text-decoration:none;font-size:13px;font-weight:600}
+.quick a:hover{background:#d2eaea}.quick a:active{transform:scale(.97)}
+.quick svg{width:18px;height:18px}
+.db{flex:1;overflow-y:auto;padding:18px 22px 24px}
+.sec{margin-bottom:20px}
+.sec h3{font-size:12px;font-weight:700;color:var(--ink-3);margin:0 0 8px}
+.msg{background:var(--paper);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--ink-2)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.steps button{border:0;border-radius:8px;padding:9px 2px;font-size:12px;font-weight:600;background:var(--paper);color:var(--ink-2)}
+.steps button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.steps button.lost[aria-pressed="true"]{background:var(--red);color:#fff}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label.fl{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--ink-3)}
+.fl input,.fl select,.fl textarea{width:100%;min-width:0;border:1px solid var(--line-2);border-radius:var(--r-s);padding:9px 11px;background:var(--surface);font-size:14px;font-weight:400;color:var(--ink);outline:0}
+.fl input:focus,.fl select:focus,.fl textarea:focus{border-color:var(--teal)}
+.note{border-left:3px solid var(--teal-l);padding:4px 0 4px 12px;margin-bottom:10px;font-size:14px}
+.note small{display:block;color:var(--ink-3);font-size:12px}
+.addnote{display:flex;gap:8px;margin-top:8px}
+.addnote input{flex:1;border:1px solid var(--line-2);border-radius:var(--r-s);padding:9px 11px;outline:0;min-width:0}
+
+/* modal */
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%);width:min(480px,calc(100% - 24px));background:var(--surface);border-radius:var(--r);padding:22px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s;box-shadow:var(--shadow)}
+.modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.modal h2{font-family:var(--serif);font-weight:400;font-size:24px;margin:0 0 14px}
+.modal .fl{margin-bottom:10px}
+.mact{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+
+/* toast */
+.toast{position:fixed;left:50%;width:max-content;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);background:var(--navy);color:#fff;border-radius:14px;padding:12px 16px;font-size:14px;display:flex;gap:12px;align-items:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1);z-index:70;box-shadow:0 20px 40px -20px rgba(30,27,75,.7);max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast .dot{width:10px;height:10px;border-radius:50%;background:#4FD1C5;flex-shrink:0;box-shadow:0 0 0 4px rgba(79,209,197,.25)}
+.toast button{border:0;background:#fff;color:var(--navy);border-radius:999px;padding:5px 12px;font-weight:700;font-size:13px}
+
+/* mobile tabs */
+.tabs{display:none}
+
+@media (max-width:1100px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}}
+/* iPad and small laptops: slim icon sidebar */
+@media (min-width:821px) and (max-width:1279px){
+  .shell{grid-template-columns:76px 1fr}
+  .side{padding:18px 10px;align-items:center}
+  .side .logo-full{display:none}
+  .side .logo-mark{display:block;width:40px;height:40px;margin:2px 0 8px;border-radius:10px}
+  .nav button{width:52px;height:52px;justify-content:center;padding:0;position:relative;font-size:0}
+  .nav button svg{width:22px;height:22px}
+  .nav .count{position:absolute;top:4px;right:4px;margin:0;font-size:10px;padding:0 6px}
+  .side-foot{display:none}
+  main{padding:24px 22px 120px}
+}
+@media (min-width:821px) and (max-width:1023px){
+  .board{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .col{min-height:0}
+}
+@media (pointer:coarse){
+  .chip,.btn{min-height:44px}
+  .steps button{padding:12px 2px}
+  .lrow{padding:14px 8px}
+  .dnd-hint{display:block}
+}
+@media (max-width:820px){
+  .shell{grid-template-columns:1fr}
+  .side{display:none}
+  main{padding:18px 14px 110px}
+  .mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .mhead img{width:120px;height:auto}
+  .head .btn[data-add]{display:none}
+  .board{display:none}.mlist{display:block}
+  .speed{grid-template-columns:1fr}.speed .clock{text-align:left}
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:30}
+  .tabs button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--ink-3);padding:6px 0;position:relative}
+  .tabs button svg{width:22px;height:22px}
+  .tabs button[aria-current="page"]{color:var(--teal)}
+  .tabs .count{position:absolute;top:0;left:calc(50% + 6px);background:var(--red);color:#fff;font-size:10px;border-radius:999px;padding:0 6px}
+  table .hide-m{display:none}
+  .toast{bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+  .head .btn{padding:9px 12px}
+}
+@media (min-width:821px){.mhead{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+h1,.card h2,.stat .n,.speed .t,.speed .clock,.dh h2,.modal h2,.cal-nav h2,.tile .tn{font-weight:var(--dw);letter-spacing:-.01em}
+.speed .k{color:var(--teal-l)}
+.demo .ghost{color:#fff}.side .logo-full{width:auto;max-width:150px;max-height:72px}.mhead img{width:auto!important;max-width:150px;max-height:40px}
+.speed{background:var(--navy-2)}.speed .btn{background:#B9C7DC;color:var(--navy)}.speed .btn.line{background:transparent;color:#fff}.speed .k{color:#B9C7DC}.btn,.chip,.demo button{text-transform:uppercase;letter-spacing:.04em;font-size:13px}.demo button{background:#B9C7DC;color:#14243E}.demo .ghost{background:transparent;color:#fff}
+</style>
+</head>
+<body>
+
+<div class="demo" role="note">
+  <span><b>Demo</b> with sample customers. Built by <a href="https://www.latitudemarketing.au" target="_blank" rel="noopener">Latitude Marketing</a>.</span>
+  <button id="simBtn" type="button">Send a test website enquiry</button>
+  <button id="resetBtn" class="ghost" type="button">Reset demo</button>
+</div>
+
+<div class="shell">
+  <aside class="side" aria-label="Main">
+    <img class="logo-full" src="logo.png" alt="Bevarna Projects" width="948" height="160">
+    <img class="logo-mark" src="mark.png" alt="Bevarna Projects" width="40" height="40">
+    <nav class="nav" aria-label="Sections">
+      <button data-view="today" aria-current="page" title="Today" aria-label="Today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Today<span class="count" data-count="new"></span></button>
+      <button data-view="leads" title="Leads" aria-label="Leads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg>Leads</button>
+      <button data-view="customers" title="Customers" aria-label="Customers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a6 6 0 0 0-4-5.6"/></svg>Customers</button>
+      <button data-view="insights" title="Insights" aria-label="Insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Insights</button>
+    </nav>
+    <div class="side-foot">Enquiries from the Bevarna website land here automatically.</div>
+  </aside>
+
+  <main id="main">
+    <div class="mhead"><img src="logo.png" alt="Bevarna Projects" width="948" height="160"><button class="btn" type="button" data-add>+ Lead</button></div>
+    <section id="v-today"></section>
+    <section id="v-leads" hidden></section>
+    <section id="v-customers" hidden></section>
+    <section id="v-insights" hidden></section>
+  </main>
+</div>
+
+<nav class="tabs" aria-label="Sections">
+  <button data-view="today" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Today<span class="count" data-count="new"></span></button>
+  <button data-view="leads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg>Leads</button>
+  <button data-view="customers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/></svg>Customers</button>
+  <button data-view="insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Insights</button>
+</nav>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Lead details" aria-hidden="true"></aside>
+
+<div class="modal" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addT">
+  <h2 id="addT">Add a lead</h2>
+  <form id="addForm">
+    <label class="fl">Name<input name="name" required maxlength="80" autocomplete="off"></label>
+    <div class="f2">
+      <label class="fl">Phone<input name="phone" type="tel" maxlength="20"></label>
+      <label class="fl">Suburb<input name="suburb" maxlength="40"></label>
+    </div>
+    <div class="f2">
+      <label class="fl">Job<select name="job"></select></label>
+      <label class="fl">Came from<select name="source"><option>Phone call</option><option>Website form</option><option>Google</option><option>Facebook</option><option>Referral</option></select></label>
+    </div>
+    <label class="fl">Notes<textarea name="message" rows="3" maxlength="500"></textarea></label>
+    <div class="mact"><button type="button" class="btn line" data-close>Cancel</button><button class="btn" type="submit">Add lead</button></div>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="dot"></span><span id="toastT"></span><button id="toastB" type="button" hidden>Open</button></div>
+
+<script>
+(function(){
+const KEY='bevarna-crm-demo-v1';
+const JOBS=["Renovation", "Extension", "Exterior transformation", "Knockdown rebuild", "Commercial fit out", "Driveway and landscaping"];
+const STAGES=[['new','New'],['contacted','Contacted'],['quoted','Quoted'],['won','Won'],['lost','Lost']];
+const MIN=60e3,HR=36e5,DAY=864e5;
+const TOUCH=matchMedia('(hover:none) and (pointer:coarse)').matches;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>n?'$'+Number(n).toLocaleString('en-AU'):'';
+const initials=n=>String(n).split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const ymd=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const today=()=>ymd(Date.now());
+
+function ago(ms){const m=Math.max(0,Math.round(ms/MIN));if(m<1)return'just now';if(m<60)return m+' min';const h=Math.round(m/60);if(h<24)return h+' hr';const d=Math.round(h/24);return d+(d===1?' day':' days')}
+function fmtDate(s){if(!s)return'';const d=new Date(s+'T00:00:00');return d.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})}
+
+const SAMPLES=[{"name": "Claire Foster", "suburb": "Clovelly", "job": "Extension", "source": "Website form", "status": "new", "age": 18, "value": 0, "fu": null, "msg": "Ground floor extension at the rear, plans drafted by our architect. Keen to get a builder involved early.", "note": "", "reply": 45}, {"name": "James Kerr", "suburb": "Maroubra", "job": "Exterior transformation", "source": "Google", "status": "new", "age": 80, "value": 0, "fu": null, "msg": "Front of the house needs a full overhaul: driveway, automatic gate and landscaping.", "note": "", "reply": 45}, {"name": "Natalie Wong", "suburb": "Randwick", "job": "Renovation", "source": "Website form", "status": "contacted", "age": 1560, "value": 0, "fu": 0, "msg": "Kitchen and two bathrooms.", "note": "Site visit booked Wednesday 10am.", "reply": 45}, {"name": "Hugh Bennett", "suburb": "Bronte", "job": "Knockdown rebuild", "source": "Referral", "status": "contacted", "age": 4320, "value": 0, "fu": 1, "msg": "DA approved, looking for a builder.", "note": "", "reply": 45}, {"name": "Olivia Hart", "suburb": "Rose Bay", "job": "Extension", "source": "Referral", "status": "quoted", "age": 12960, "value": 385000, "fu": -1, "msg": "Second storey addition.", "note": "Quote and program sent.", "reply": 45}, {"name": "Marcus Lee", "suburb": "Kensington", "job": "Renovation", "source": "Google", "status": "quoted", "age": 7200, "value": 96000, "fu": 0, "msg": "Full bathroom and laundry renovation.", "note": "", "reply": 45}, {"name": "Botany Cafe (Sara)", "suburb": "Botany", "job": "Commercial fit out", "source": "Website form", "status": "quoted", "age": 5760, "value": 72000, "fu": 3, "msg": "Cafe fit out, drawings attached.", "note": "", "reply": 45}, {"name": "Daniel Price", "suburb": "South Coogee", "job": "Exterior transformation", "source": "Referral", "status": "won", "age": 50400, "value": 64000, "fu": null, "msg": "Driveway, automatic gate and full exterior.", "note": "Signed. Works start Monday.", "reply": 45}, {"name": "Emma Shaw", "suburb": "Paddington", "job": "Renovation", "source": "Google", "status": "won", "age": 30240, "value": 118000, "fu": null, "msg": "Terrace renovation.", "note": "", "reply": 45}, {"name": "Will Hogan", "suburb": "Mascot", "job": "Driveway and landscaping", "source": "Website form", "status": "won", "age": 20160, "value": 28500, "fu": null, "msg": "New driveway and garden.", "note": "", "reply": 45}, {"name": "Fiona Ross", "suburb": "Bronte", "job": "Extension", "source": "Google", "status": "lost", "age": 36000, "value": 240000, "fu": null, "msg": "Went with another builder.", "note": "", "reply": 45}];
+function sample(){const n=Date.now();return SAMPLES.map((o,i)=>({id:'s'+i+Math.random().toString(36).slice(2,6),email:'',phone:'0400 000 '+String(101+i),name:o.name,suburb:o.suburb,job:o.job,source:o.source,status:o.status,value:o.value||0,message:o.msg,
+  created:n-o.age*MIN,firstContact:o.status==='new'?null:n-(o.age-o.reply)*MIN,followUp:o.fu==null?'':ymd(n+o.fu*DAY),notes:o.note?[{at:n-Math.max(o.age-120,30)*MIN,text:o.note}]:[]}))}
+let S=load();
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(Array.isArray(j)&&j.length)return j}catch(e){}return sample()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+let view='today',filter='new',q='';
+
+/* ---------- views ---------- */
+function rowFor(l,badge){return `<button class="lrow" data-open="${l.id}"><span class="ava">${esc(initials(l.name))}</span><span style="min-width:0"><span class="lname">${esc(l.name)}</span><div class="lmeta"><span class="src">${esc(l.source)}</span>${esc(l.job)}, ${esc(l.suburb)}</div></span>${badge}</button>`}
+function waitBadge(l){const ms=Date.now()-l.created;const cls=ms<15*MIN?'ok':ms<HR?'warn':'bad';return `<span class="wait ${cls} num">${ago(ms)}</span>`}
+
+function renderToday(){
+  const now=Date.now();
+  const fresh=S.filter(l=>l.status==='new').sort((a,b)=>a.created-b.created);
+  const due=S.filter(l=>['contacted','quoted'].includes(l.status)&&l.followUp&&l.followUp<=today()).sort((a,b)=>a.followUp.localeCompare(b.followUp));
+  const quoted=S.filter(l=>l.status==='quoted');
+  const monthStart=new Date();monthStart.setDate(1);monthStart.setHours(0,0,0,0);
+  const won30=S.filter(l=>l.status==='won'&&l.created>now-30*DAY);
+  const resp=S.filter(l=>l.firstContact).map(l=>l.firstContact-l.created).filter(x=>x>=0);
+  const avg=resp.length?resp.reduce((a,b)=>a+b,0)/resp.length:0;
+  const week=S.filter(l=>l.created>now-7*DAY).length;
+  const oldest=fresh[0];
+  const hero=oldest?`<div class="speed"><div><div class="k">Reply first, win the job</div><div class="t">${esc(oldest.name)} is waiting on a reply</div><div class="m">${esc(oldest.job)} in ${esc(oldest.suburb)}. ${fresh.length>1?`${fresh.length-1} more new ${fresh.length-1===1?'enquiry':'enquiries'} after this one.`:'Most customers go with whoever calls back first.'}</div></div><div class="clock num" data-tick="${oldest.created}">${ago(now-oldest.created)}<small>since they enquired</small></div>
+    <div class="acts"><a class="btn" href="tel:${esc(oldest.phone.replace(/\s/g,''))}" data-contact="${oldest.id}">${ICON.phone}Call ${esc(oldest.name.split(' ')[0])}</a><a class="btn line" href="sms:${esc(oldest.phone.replace(/\s/g,''))}" data-contact="${oldest.id}">${ICON.sms}Text</a><button class="btn line" data-open="${oldest.id}">Open lead</button></div></div>`
+    :`<div class="speed calm"><div><div class="k">All caught up</div><div class="t">Every enquiry has had a reply</div><div class="m">New website enquiries will show up here the moment they come in.</div></div></div>`;
+  $('#v-today').innerHTML=`
+  <div class="head"><div><h1>G'day, Lewis</h1><div class="sub">${new Date().toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'})}</div></div><button class="btn" type="button" data-add>+ Add lead</button></div>
+  ${hero}
+  <div class="stats">
+    <div class="stat"><div class="n num">${week}</div><div class="l">New enquiries</div><div class="h">Last 7 days</div></div>
+    <div class="stat"><div class="n num">${avg?ago(avg):'n/a'}</div><div class="l">Average reply time</div><div class="h">Enquiry to first contact</div></div>
+    <div class="stat"><div class="n num">${money(quoted.reduce((a,l)=>a+(+l.value||0),0))||'$0'}</div><div class="l">Quotes waiting</div><div class="h">${quoted.length} ${quoted.length===1?'quote':'quotes'} out</div></div>
+    <div class="stat dark"><div class="n num">${money(won30.reduce((a,l)=>a+(+l.value||0),0))||'$0'}</div><div class="l">Work won</div><div class="h">Last 30 days</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h2>Needs a reply</h2><div class="cs">New enquiries nobody has contacted yet</div>${fresh.length?fresh.map(l=>rowFor(l,waitBadge(l))).join(''):'<div class="empty">Nothing waiting. Nice work.</div>'}</div>
+    <div class="card"><h2>Follow up today</h2><div class="cs">Calls and quotes you said you'd chase</div>${due.length?due.map(l=>rowFor(l,`<span class="wait ${l.followUp<today()?'bad':'due'}">${l.followUp<today()?'Overdue':'Today'}</span>`)).join(''):'<div class="empty">No follow-ups due.</div>'}</div>
+  </div>`;
+}
+
+function renderLeads(){
+  const cols=STAGES.filter(s=>s[0]!=='lost');
+  const tile=l=>`<button class="tile" draggable="${!TOUCH}" data-id="${l.id}" data-open="${l.id}"><div class="tn">${esc(l.name)}</div><div class="tj">${esc(l.job)}, ${esc(l.suburb)}</div><div class="tf"><span>${l.status==='new'?'Waiting '+ago(Date.now()-l.created):l.followUp?'Follow up '+fmtDate(l.followUp):esc(l.source)}</span><span class="val num">${money(l.value)}</span></div></button>`;
+  const sum=k=>S.filter(l=>l.status===k).reduce((a,l)=>a+(+l.value||0),0);
+  const mine=S.filter(l=>l.status===filter).sort((a,b)=>b.created-a.created);
+  $('#v-leads').innerHTML=`
+  <div class="head"><div><h1>Leads</h1><div class="sub">${TOUCH?'Press and hold a card, then drag it to move it along.':'Drag a card to move it along.'} Every website enquiry starts in New.</div></div><button class="btn" type="button" data-add>+ Add lead</button></div>
+  <div class="board">${cols.map(([k,t])=>`<div class="col" data-stage="${k}"><h3>${t} ${S.filter(l=>l.status===k).length} <span class="num">${money(sum(k))}</span></h3>${S.filter(l=>l.status===k).sort((a,b)=>b.created-a.created).map(tile).join('')}</div>`).join('')}</div>
+  <div class="mlist"><div class="filters">${STAGES.map(([k,t])=>`<button class="chip" data-filter="${k}" aria-pressed="${filter===k}">${t} ${S.filter(l=>l.status===k).length}</button>`).join('')}</div>
+  <div class="card">${mine.length?mine.map(l=>rowFor(l,l.value?`<span class="wait quote num">${money(l.value)}</span>`:l.status==='new'?waitBadge(l):'')).join(''):'<div class="empty">Nothing here.</div>'}</div></div>`;
+  document.querySelectorAll('.tile').forEach(t=>{t.addEventListener('dragstart',e=>{t.classList.add('dragging');e.dataTransfer.setData('text/plain',t.dataset.id)});t.addEventListener('dragend',()=>t.classList.remove('dragging'))});
+  wireTouchDrag();
+  document.querySelectorAll('.col').forEach(c=>{c.addEventListener('dragover',e=>{e.preventDefault();c.classList.add('over')});c.addEventListener('dragleave',()=>c.classList.remove('over'));c.addEventListener('drop',e=>{e.preventDefault();c.classList.remove('over');const l=byId(e.dataTransfer.getData('text/plain'));if(l)setStage(l,c.dataset.stage)})});
+}
+
+let td=null,suppressClick=false;
+function wireTouchDrag(){
+  const board=document.querySelector('.board');if(!board||board.dataset.td)return;board.dataset.td='1';
+  board.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse')return;const t=e.target.closest('.tile');if(!t)return;
+    td={t,id:t.dataset.id,x:e.clientX,y:e.clientY,armed:false,ghost:null,col:null};
+    td.timer=setTimeout(()=>{if(!td)return;td.armed=true;t.classList.add('lifted');try{navigator.vibrate&&navigator.vibrate(10)}catch(_){}
+      const g=t.cloneNode(true);g.classList.remove('lifted');g.classList.add('dragghost');g.style.left=td.x+'px';g.style.top=td.y+'px';document.body.appendChild(g);td.ghost=g},280);
+  });
+  board.addEventListener('pointermove',e=>{if(!td)return;
+    if(!td.armed){if(Math.hypot(e.clientX-td.x,e.clientY-td.y)>8){clearTimeout(td.timer);td=null}return}
+    td.ghost.style.left=e.clientX+'px';td.ghost.style.top=e.clientY+'px';
+    const el=document.elementFromPoint(e.clientX,e.clientY);const c=el&&el.closest('.col');
+    if(c!==td.col){td.col&&td.col.classList.remove('over');td.col=c;c&&c.classList.add('over')}
+  });
+  const end=e=>{if(!td)return;clearTimeout(td.timer);
+    if(td.armed){suppressClick=true;setTimeout(()=>suppressClick=false,400);td.ghost&&td.ghost.remove();td.t.classList.remove('lifted');
+      const c=td.col;c&&c.classList.remove('over');const l=byId(td.id);const id=td.id;td=null;if(c&&l&&c.dataset.stage!==l.status)setStage(l,c.dataset.stage);return}
+    td=null};
+  board.addEventListener('pointerup',end);board.addEventListener('pointercancel',end);
+}
+document.addEventListener('touchmove',e=>{if(td&&td.armed)e.preventDefault()},{passive:false});
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.tile'))e.preventDefault()});
+document.addEventListener('click',e=>{if(suppressClick&&e.target.closest('.tile')){e.stopPropagation();e.preventDefault()}},true);
+
+function renderCustomers(){
+  const rows=S.filter(l=>l.status==='won').filter(l=>!q||(l.name+' '+l.suburb+' '+l.job).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>b.created-a.created);
+  $('#v-customers').innerHTML=`
+  <div class="head"><div><h1>Customers</h1><div class="sub">Everyone you've done work for, ready for their next service reminder</div></div></div>
+  <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="custQ" placeholder="Search name, suburb or job" value="${esc(q)}" aria-label="Search customers"></label>
+  <div class="card" style="padding:8px 12px">${rows.length?`<table><thead><tr><th>Name</th><th>Suburb</th><th class="hide-m">Job</th><th class="r">Value</th></tr></thead><tbody>${rows.map(l=>`<tr data-open="${l.id}" tabindex="0"><td><b>${esc(l.name)}</b></td><td>${esc(l.suburb)}</td><td class="hide-m">${esc(l.job)}</td><td class="r num">${money(l.value)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No customers match.</div>'}</div>`;
+  const i=$('#custQ');i.addEventListener('input',()=>{q=i.value;renderCustomers();const j=$('#custQ');j.focus();j.setSelectionRange(j.value.length,j.value.length)});
+}
+
+function renderInsights(){
+  const now=Date.now();
+  const weeks=[3,2,1,0].map(w=>{const a=now-(w+1)*7*DAY,b=now-w*7*DAY;return{label:w?w+'w ago':'This week',n:S.filter(l=>l.created>a&&l.created<=b).length}});
+  const max=Math.max(1,...weeks.map(w=>w.n));
+  const srcs={};S.forEach(l=>srcs[l.source]=(srcs[l.source]||0)+1);
+  const top=Object.entries(srcs).sort((a,b)=>b[1]-a[1]);const tmax=Math.max(1,...top.map(x=>x[1]));
+  const decided=S.filter(l=>['won','lost'].includes(l.status));const won=decided.filter(l=>l.status==='won');
+  const rate=decided.length?Math.round(won.length/decided.length*100):0;
+  $('#v-insights').innerHTML=`
+  <div class="head"><div><h1>Insights</h1><div class="sub">Where your work comes from and how much you win</div></div></div>
+  <div class="stats">
+    <div class="stat"><div class="n num">${S.length}</div><div class="l">Total enquiries</div><div class="h">All time</div></div>
+    <div class="stat"><div class="n num">${rate}%</div><div class="l">Win rate</div><div class="h">Of quotes decided</div></div>
+    <div class="stat"><div class="n num">${money(won.length?Math.round(won.reduce((a,l)=>a+(+l.value||0),0)/won.length):0)||'$0'}</div><div class="l">Average job</div><div class="h">Won work</div></div>
+    <div class="stat dark"><div class="n num">${S.filter(l=>l.source==='Website form').length}</div><div class="l">From the website</div><div class="h">Enquiries via the form</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h2>Enquiries per week</h2><div class="cs">Last four weeks</div><div class="bars">${weeks.map(w=>`<div class="bar"><b class="num">${w.n}</b><i style="height:${Math.max(4,w.n/max*130)}px"></i><span>${w.label}</span></div>`).join('')}</div></div>
+    <div class="card"><h2>Where leads come from</h2><div class="cs">Shows which marketing is paying off</div>${top.map(([s,n])=>`<div class="srcrow"><span>${esc(s)}</span><span class="srcbar"><i style="width:${n/tmax*100}%"></i></span><b class="num">${n}</b></div>`).join('')}</div>
+  </div>`;
+}
+
+const ICON={phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
+ sms:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+ mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>'};
+
+/* ---------- drawer ---------- */
+let openId=null;
+function byId(id){return S.find(l=>l.id===id)}
+function openLead(id){const l=byId(id);if(!l)return;openId=id;const ph=String(l.phone||'').replace(/\s/g,'');
+  $('#drawer').innerHTML=`<div class="dh"><button class="x" data-closedrawer aria-label="Close">×</button><h2>${esc(l.name)}</h2><div class="dm">${esc(l.job)}, ${esc(l.suburb)}. ${esc(l.source)}, ${(a=>a==='just now'?a:a+' ago')(ago(Date.now()-l.created))}</div>
+    <div class="quick"><a href="tel:${esc(ph)}" data-contact="${l.id}">${ICON.phone}Call</a><a href="sms:${esc(ph)}" data-contact="${l.id}">${ICON.sms}Text</a><a href="mailto:${esc(l.email)}" data-contact="${l.id}">${ICON.mail}Email</a></div></div>
+  <div class="db">
+    <div class="sec"><h3>Stage</h3><div class="steps">${STAGES.map(([k,t])=>`<button class="${k==='lost'?'lost':''}" data-stage-set="${k}" aria-pressed="${l.status===k}">${t}</button>`).join('')}</div></div>
+    ${l.message?`<div class="sec"><h3>Their message</h3><div class="msg">${esc(l.message)}</div></div>`:''}
+    <div class="sec f2"><label class="fl">Quote value ($)<input id="dVal" type="number" min="0" step="10" inputmode="numeric" value="${l.value||''}"></label><label class="fl">Follow up on<input id="dFu" type="date" value="${esc(l.followUp)}"></label></div>
+    <div class="sec f2"><label class="fl">Phone<input id="dPh" type="tel" value="${esc(l.phone)}"></label><label class="fl">Email<input id="dEm" type="email" value="${esc(l.email)}"></label></div>
+    <div class="sec"><h3>Notes</h3>${(l.notes||[]).slice().reverse().map(n=>`<div class="note">${esc(n.text)}<small>${new Date(n.at).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</small></div>`).join('')||'<div class="empty" style="padding:6px 0;text-align:left">No notes yet.</div>'}
+      <form class="addnote" id="noteF"><input id="noteI" placeholder="Add a note, e.g. booked site visit Tue" maxlength="300" aria-label="New note"><button class="btn" type="submit">Add</button></form></div>
+  </div>`;
+  $('#drawer').classList.add('open');$('#drawer').setAttribute('aria-hidden','false');$('#scrim').classList.add('open');
+  const upd=(f,v)=>{l[f]=v;save();renderAll(false)};
+  $('#dVal').addEventListener('change',e=>upd('value',Math.max(0,Math.round(+e.target.value||0))));
+  $('#dFu').addEventListener('change',e=>upd('followUp',e.target.value));
+  $('#dPh').addEventListener('change',e=>upd('phone',e.target.value.slice(0,20)));
+  $('#dEm').addEventListener('change',e=>upd('email',e.target.value.slice(0,80)));
+  $('#noteF').addEventListener('submit',e=>{e.preventDefault();const t=$('#noteI').value.trim();if(!t)return;(l.notes??=[]).push({at:Date.now(),text:t.slice(0,300)});save();openLead(id);renderAll(false)});
+  setTimeout(()=>$('#drawer .x').focus(),50);
+}
+function closeDrawer(){openId=null;$('#drawer').classList.remove('open');$('#drawer').setAttribute('aria-hidden','true');$('#scrim').classList.remove('open')}
+function setStage(l,k){const was=l.status;l.status=k;if(k!=='new'&&!l.firstContact)l.firstContact=Date.now();if(k==='quoted'&&!l.followUp)l.followUp=ymd(Date.now()+2*DAY);save();renderAll(false);if(openId===l.id)openLead(l.id);if(k==='won'&&was!=='won')toast(`Nice one. ${l.name.split(' ')[0]} is now a customer.`)}
+
+/* ---------- add / simulate ---------- */
+const NAMES=['Liam Walsh','Ava Patel','Noah Kelly','Isla Murphy','Jack Ryan','Mia Costa','Lucas Brennan','Zoe Hughes','Ethan Doyle','Chloe Martin'];
+const SUBS=["South Coogee", "Maroubra", "Randwick", "Clovelly", "Bronte", "Kensington", "Paddington", "Rose Bay", "Mascot", "Botany"];
+const MSGS={"Renovation": "Looking to renovate the kitchen and two bathrooms. Can we arrange a site visit?", "Extension": "Want to add a second storey. We have plans drafted.", "Exterior transformation": "Want to redo the front of the house: driveway, gate and landscaping.", "Knockdown rebuild": "DA approved for a knockdown rebuild. Looking for a builder.", "Commercial fit out": "Need pricing on a shop fit out, drawings attached.", "Driveway and landscaping": "New driveway and front landscaping."};
+function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+function addLead(o){const l={id:Math.random().toString(36).slice(2,9),email:'',notes:[],value:0,followUp:'',firstContact:null,status:'new',created:Date.now(),...o};S.unshift(l);save();renderAll(false);return l}
+$('#simBtn').addEventListener('click',()=>{const job=rnd(Object.keys(MSGS));const l=addLead({name:rnd(NAMES),phone:'0400 000 '+String(200+Math.floor(Math.random()*700)),suburb:rnd(SUBS),job,source:'Website form',message:MSGS[job]});
+  toast(`New website enquiry: ${l.name}, ${l.job.toLowerCase()} in ${l.suburb}`,l.id);if(view!=='today')go('today')});
+$('#resetBtn').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}S=sample();closeDrawer();renderAll();toast('Demo reset')});
+
+const addM=$('#addModal');$('#addForm [name=job]').innerHTML=JOBS.map(j=>`<option>${j}</option>`).join('');
+function openAdd(){addM.classList.add('open');$('#scrim').classList.add('open');setTimeout(()=>$('#addForm [name=name]').focus(),50)}
+function closeAdd(){addM.classList.remove('open');if(!openId)$('#scrim').classList.remove('open')}
+$('#addForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const name=String(f.get('name')||'').trim();if(!name)return;
+  addLead({name:name.slice(0,80),phone:String(f.get('phone')||'').slice(0,20),suburb:String(f.get('suburb')||'').slice(0,40)||'Not given',job:f.get('job'),source:f.get('source'),message:String(f.get('message')||'').slice(0,500)});e.target.reset();closeAdd();toast('Lead added')});
+
+/* ---------- toast ---------- */
+let tt;function toast(text,id){$('#toastT').textContent=text;const b=$('#toastB');b.hidden=!id;b.onclick=()=>{$('#toast').classList.remove('show');openLead(id)};$('#toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('show'),5200)}
+
+/* ---------- nav + events ---------- */
+function go(v){view=v;['today','leads','customers','insights'].forEach(k=>$('#v-'+k).hidden=k!==v);document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-current',b.dataset.view===v?'page':'false'));render(v);window.scrollTo({top:0})}
+function render(v){({today:renderToday,leads:renderLeads,customers:renderCustomers,insights:renderInsights})[v]()}
+function renderAll(){render(view);const n=S.filter(l=>l.status==='new').length;document.querySelectorAll('[data-count="new"]').forEach(c=>{c.textContent=n||'';c.hidden=!n})}
+document.addEventListener('click',e=>{
+  const v=e.target.closest('[data-view]');if(v){go(v.dataset.view);return}
+  const c=e.target.closest('[data-contact]');if(c){const l=byId(c.dataset.contact);if(l&&l.status==='new'){l.status='contacted';l.firstContact=Date.now();if(!l.followUp)l.followUp=ymd(Date.now()+DAY);save();setTimeout(()=>{renderAll();if(openId===l.id)openLead(l.id)},300)}return}
+  const o=e.target.closest('[data-open]');if(o&&!e.target.closest('.drawer')){openLead(o.dataset.open);return}
+  const s=e.target.closest('[data-stage-set]');if(s){const l=byId(openId);if(l)setStage(l,s.dataset.stageSet);return}
+  const f=e.target.closest('[data-filter]');if(f){filter=f.dataset.filter;renderLeads();return}
+  if(e.target.closest('[data-add]')){openAdd();return}
+  if(e.target.closest('[data-closedrawer]')||e.target.id==='scrim'){closeDrawer();closeAdd();return}
+  if(e.target.closest('[data-close]')){closeAdd();return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();closeAdd()}if(e.key==='Enter'&&e.target.matches('tr[data-open]'))openLead(e.target.dataset.open)});
+setInterval(()=>{document.querySelectorAll('[data-tick]').forEach(el=>{el.firstChild.textContent=ago(Date.now()-(+el.dataset.tick))});if(view==='today'&&!openId)renderToday()},30000);
+renderAll();
+})();
+</script>
+</body>
+</html>
