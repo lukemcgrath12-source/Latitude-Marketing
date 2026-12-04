@@ -1,0 +1,22 @@
+{
+ "name": "Strictly Bins Leads",
+ "short_name": "Strictly Bins Leads",
+ "start_url": "/strictlybins",
+ "scope": "/strictlybins",
+ "display": "standalone",
+ "background_color": "#FFFFFF",
+ "theme_color": "#062E13",
+ "icons": [
+  {
+   "src": "/strictlybins/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/strictlybins/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

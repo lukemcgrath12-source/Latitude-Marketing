@@ -1,0 +1,22 @@
+{
+ "name": "NEW LIFE AIR Leads",
+ "short_name": "NLA Leads",
+ "start_url": "/nla",
+ "scope": "/nla",
+ "display": "standalone",
+ "background_color": "#FFFFFF",
+ "theme_color": "#0A0A0A",
+ "icons": [
+  {
+   "src": "/nla/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/nla/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

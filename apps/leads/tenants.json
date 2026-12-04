@@ -1,0 +1,67 @@
+{
+ "tenants": [
+  {
+   "id": "nla",
+   "brand": "NEW LIFE AIR",
+   "short": "NLA",
+   "owner": "Sam",
+   "demo": "nla-crm",
+   "origins": [],
+   "intakeKey": "241e982d0dddc50f47871e10"
+  },
+  {
+   "id": "sal",
+   "brand": "SAL Roofing",
+   "short": "SAL",
+   "owner": "Sam",
+   "demo": "sal-roofing-crm",
+   "origins": [
+    "sal-roofing.com.au",
+    "www.sal-roofing.com.au"
+   ],
+   "intakeKey": "7c922535b3fca2411454c7d7"
+  },
+  {
+   "id": "capital",
+   "brand": "Capital Constructor Group",
+   "short": "Capital Constructor",
+   "owner": "Jesse",
+   "demo": "capital-constructor-crm",
+   "origins": [
+    "capitalconstructor.com",
+    "www.capitalconstructor.com"
+   ],
+   "intakeKey": "77b08a8ed0ad3adafa09bde7"
+  },
+  {
+   "id": "bevarna",
+   "brand": "Bevarna Projects",
+   "short": "Bevarna",
+   "owner": "Lewis",
+   "demo": "bevarna-crm",
+   "origins": [],
+   "intakeKey": "ebc26a01b320560695480a28"
+  },
+  {
+   "id": "lps",
+   "brand": "LPS Plumbing Group",
+   "short": "LPS",
+   "owner": "Lewis",
+   "demo": "lps-crm",
+   "origins": [],
+   "intakeKey": "abdfbf66b9051e4589b150c9"
+  },
+  {
+   "id": "strictlybins",
+   "brand": "Strictly Bins",
+   "short": "Strictly Bins",
+   "owner": "Simon",
+   "demo": "strictly-bins-crm",
+   "origins": [
+    "strictlybins.com.au",
+    "www.strictlybins.com.au"
+   ],
+   "intakeKey": "170f11378ea29efa091d02c0"
+  }
+ ]
+}

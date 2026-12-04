@@ -1,0 +1,8 @@
+{
+  "name": "latitude-leads",
+  "private": true,
+  "description": "Lead tracker for Latitude Marketing clients. Each client gets a branded app at /<client>.",
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leads</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{--navy:#0E243F;--blue:#547EBC;--fog:#F3F3F4}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--fog);color:var(--navy);font:16px/1.6 "Avenir Next",Avenir,"Century Gothic",system-ui,sans-serif;padding:24px;box-sizing:border-box}
+main{max-width:420px;text-align:center}
+h1{font-size:28px;margin:0 0 8px;letter-spacing:-.01em}
+p{margin:0 0 12px;color:#4b5b70}
+a{color:var(--blue)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Leads</h1>
+  <p id="msg">Open the link for your business that Latitude Marketing sent you. It looks like this site's address followed by your business name.</p>
+  <p><a href="https://www.latitudemarketing.au">Latitude Marketing</a></p>
+</main>
+<script>
+fetch('/api/auth',{credentials:'same-origin'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.tenant)location.replace('/'+j.tenant)}).catch(()=>{});
+</script>
+</body>
+</html>

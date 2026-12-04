@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leads admin</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{--navy:#0E243F;--blue:#547EBC;--fog:#F3F3F4;--line:#dfe3e8;--muted:#5a6878;--red:#B23A3A;--green:#1D7A52}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fog);color:var(--navy);font:15px/1.6 "Avenir Next",Avenir,"Century Gothic",system-ui,sans-serif}
+header{background:var(--navy);color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:20px;letter-spacing:-.01em}
+header span{font-size:13px;opacity:.8}
+main{max-width:1060px;margin:0 auto;padding:24px 16px 80px;display:grid;gap:18px}
+.card{background:#fff;border-radius:14px;box-shadow:0 1px 2px rgba(14,36,63,.06),0 12px 30px -20px rgba(14,36,63,.35);padding:20px}
+.card h2{margin:0;font-size:19px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.card h2 small{font-size:13px;font-weight:500;color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:14px}
+@media (max-width:860px){.cols{grid-template-columns:1fr}}
+h3{font-size:13px;margin:0 0 8px;color:var(--muted);font-weight:600}
+ul{list-style:none;margin:0 0 10px;padding:0}
+li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+li span{min-width:0;overflow-wrap:anywhere}
+form{display:grid;gap:8px}
+input,textarea{font:inherit;font-size:14px;padding:9px 10px;border:1px solid #cfd6df;border-radius:8px;width:100%}
+textarea{resize:vertical}
+label{font-size:13px;display:grid;gap:4px}
+label.chk{display:flex;gap:8px;align-items:center}label.chk input{width:auto}
+button{font:inherit;font-size:14px;font-weight:600;border:0;border-radius:8px;background:var(--navy);color:#fff;padding:9px 14px;cursor:pointer;justify-self:start}
+button:hover{background:#1a3a5f}button:active{transform:scale(.98)}
+button.x{background:none;color:var(--red);padding:0 4px;font-weight:500}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.out{font-size:13px;overflow-wrap:anywhere;background:var(--fog);border-radius:8px;padding:8px 10px}
+.out[hidden]{display:none}
+code,pre{font-family:ui-monospace,Menlo,monospace;font-size:12px}
+pre{background:var(--fog);border-radius:8px;padding:10px;overflow:auto;margin:0;white-space:pre-wrap;word-break:break-all}
+.muted{color:var(--muted);font-size:13px}
+.warn{background:#FBEFDC;color:#7a4a08;border-radius:10px;padding:10px 14px;font-size:14px}
+</style>
+</head>
+<body>
+<header><h1>Leads admin</h1><span>Latitude Marketing only</span></header>
+<main id="m"><p class="muted">Loading</p></main>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const api=(m,b)=>fetch('/api/admin',{method:m,headers:{'Content-Type':'application/json'},credentials:'same-origin',body:b?JSON.stringify(b):undefined}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'HTTP '+r.status);return j});
+const DEFAULT_REPLY="Hi {first}, thanks for getting in touch with {brand}. We've got your enquiry and {owner} will be in touch shortly.";
+async function load(){
+  const d=await api('GET');const host=location.origin;
+  $('#m').innerHTML=(d.sms?'':'<div class="warn">Texts are off: the Mobile Message keys are not set on this project yet. Leads still save and show in the app.</div>')+d.tenants.map(t=>`
+  <section class="card" data-t="${t.id}">
+    <h2>${esc(t.brand)} <small>${t.leadCount} ${t.leadCount===1?'lead':'leads'} · <a href="/${t.id}" target="_blank" rel="noopener">${host.replace('https://','')}/${t.id}</a></small></h2>
+    <div class="cols">
+      <div>
+        <h3>People who can sign in</h3>
+        <ul>${t.users.length?t.users.map(u=>`<li><span>${esc(u.name)}<br><span class="muted">${esc(u.email)}</span></span><button class="x" data-rm="${esc(u.email)}" type="button" aria-label="Remove ${esc(u.name)}">Remove</button></li>`).join(''):'<li class="muted">Nobody yet</li>'}</ul>
+        <form data-invite><label>Name<input name="name" required maxlength="60" value="${t.users.length?'':esc(t.owner)}"></label><label>Email<input name="email" type="email" required></label><button>Make invite link</button></form>
+        <div class="out" hidden></div>
+        <p class="muted">Links last 7 days. Making a new link for someone who already has access resets their password.</p>
+      </div>
+      <div>
+        <h3>Texts</h3>
+        <form data-settings>
+          <label>Alert these mobiles on every new enquiry<textarea name="alertPhones" rows="2" placeholder="04xx xxx xxx, one per line">${esc((t.settings.alertPhones||[]).join('\n'))}</textarea></label>
+          <label class="chk"><input type="checkbox" name="autoReply" ${t.settings.autoReply?'checked':''}> Text the customer straight back</label>
+          <label>Reply text<textarea name="autoReplyText" rows="4" maxlength="400">${esc(t.settings.autoReplyText||DEFAULT_REPLY)}</textarea></label>
+          <span class="muted">{first} is their first name, {brand} and {owner} fill in automatically. Get the client to approve the wording before turning it on.</span>
+          <button>Save texts</button>
+        </form>
+      </div>
+      <div>
+        <h3>Website form hookup</h3>
+        <p class="muted">Post each enquiry to the intake as well as the current form service.</p>
+        <pre>fetch('${host}/api/intake', {
+  method: 'POST',
+  headers: {'Content-Type': 'application/json'},
+  body: JSON.stringify({
+    key: '${t.intakeKey}',
+    name, phone, email, suburb,
+    job, message
+  })
+})</pre>
+        <p class="muted">Allowed sites: ${t.origins.length?esc(t.origins.join(', ')):'any (lock this down once the domain is live)'}</p>
+      </div>
+    </div>
+  </section>`).join('');
+}
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;const sec=f.closest('[data-t]');const t=sec.dataset.t;const b=f.querySelector('button');b.disabled=true;
+  try{
+    if(f.matches('[data-invite]')){const r=await api('POST',{action:'invite',tenant:t,name:f.name.value,email:f.email.value});const o=sec.querySelector('.out');o.hidden=false;o.innerHTML=`Send this to ${esc(f.name.value)}:<br><b>${esc(r.link)}</b> <button type="button" data-copy="${esc(r.link)}">Copy</button>`}
+    if(f.matches('[data-settings]')){await api('POST',{action:'settings',tenant:t,alertPhones:f.alertPhones.value,autoReply:f.autoReply.checked,autoReplyText:f.autoReplyText.value});b.textContent='Saved';setTimeout(()=>b.textContent='Save texts',1800)}
+  }catch(x){alert(x.message)}finally{b.disabled=false}});
+document.addEventListener('click',async e=>{
+  const c=e.target.closest('[data-copy]');if(c){try{await navigator.clipboard.writeText(c.dataset.copy);c.textContent='Copied'}catch(x){}return}
+  const r=e.target.closest('[data-rm]');if(r){const t=r.closest('[data-t]').dataset.t;if(!confirm('Remove '+r.dataset.rm+'? They will be signed out.'))return;await api('POST',{action:'remove-user',tenant:t,email:r.dataset.rm});load()}
+});
+load().catch(x=>{$('#m').innerHTML='<p>Could not load: '+esc(x.message)+'</p>'});
+</script>
+</body>
+</html>

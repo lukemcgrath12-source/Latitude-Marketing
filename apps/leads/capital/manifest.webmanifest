@@ -1,0 +1,22 @@
+{
+ "name": "Capital Constructor Group Leads",
+ "short_name": "Capital Constructor Leads",
+ "start_url": "/capital",
+ "scope": "/capital",
+ "display": "standalone",
+ "background_color": "#FFFFFF",
+ "theme_color": "#0B0B0F",
+ "icons": [
+  {
+   "src": "/capital/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/capital/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
