@@ -43,7 +43,7 @@
       --cream: #F7F5F1;
       --cream2:#EFEDE8;
       --white: #ffffff;
-      --muted: #6b7f96;
+      --muted: #4d5f75;
       --ease:  cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -559,7 +559,7 @@
     .footer-col a { color: rgba(255,255,255,.38); font-size: .865rem; text-decoration: none; transition: color .2s; }
     .footer-col a:hover { color: var(--white); }
     .footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-    .footer-bottom p { font-size: .72rem; color: rgba(255,255,255,.14); }
+    .footer-bottom p { font-size: .72rem; color: rgba(255,255,255,.45); }
 
     /* ── LEAD POPUP (full-screen split, Takomo-style) ── */
     .lead-popup-backdrop { position: fixed; inset: 0; background: rgba(7,16,28,.65); z-index: 998; opacity: 0; pointer-events: none; transition: opacity .35s var(--ease); }
@@ -801,7 +801,7 @@
     .pj-card:hover .pj-card-img { transform: scale(1.06); }
     .pj-card-shade {
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(14,36,63,0) 0%, rgba(14,36,63,.5) 45%, rgba(14,36,63,.95) 100%);
+      background: linear-gradient(180deg, rgba(14,36,63,.15) 0%, rgba(14,36,63,.6) 40%, rgba(14,36,63,.97) 100%);
     }
     .pj-tag {
       position: absolute; top: 1.5rem; left: 1.5rem; z-index: 2;
@@ -974,6 +974,27 @@
       mask-image: radial-gradient(ellipse at 22% 50%, #000 0%, transparent 70%);
     }
     .sub-hero-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 2; }
+    /* hero phones */
+    .sub-hero-inner > :not(.hero-phones){max-width:58%;}
+    .sub-hero .sub-hero-inner .hero-h1{font-size:clamp(2.2rem,3.4vw,3.6rem);max-width:58%;}
+    @media(max-width:1024px){.sub-hero .sub-hero-inner .hero-h1{font-size:clamp(2rem,8.2vw,3.4rem);max-width:none;}}
+    .sub-hero .sub-hero-inner .hline span{white-space:normal;}
+    .hero-phones{position:absolute;right:0;top:50%;transform:translateY(-44%);width:40%;max-width:470px;height:520px;}
+    .hp{position:absolute;top:50%;width:200px;aspect-ratio:585/1266;border-radius:30px;overflow:hidden;border:7px solid var(--navy);background:var(--navy);box-shadow:0 2px 6px rgba(14,36,63,.12),0 30px 60px -24px rgba(14,36,63,.5);transition:transform .35s cubic-bezier(.34,1.56,.64,1);}
+    .hp img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;}
+    .hp-1{left:0;transform:translateY(-46%) rotate(-7deg);}
+    .hp-2{left:50%;margin-left:-100px;transform:translateY(-54%);z-index:2;}
+    .hp-3{right:0;transform:translateY(-46%) rotate(7deg);}
+    .hp-1:hover{transform:translateY(-50%) rotate(-7deg);} .hp-2:hover{transform:translateY(-58%);} .hp-3:hover{transform:translateY(-50%) rotate(7deg);}
+    .hp:focus-visible{outline:3px solid var(--blue);outline-offset:4px;}
+    @media(max-width:1024px){
+      .sub-hero-inner > :not(.hero-phones){max-width:none;}
+      .hero-phones{position:relative;right:auto;top:auto;transform:none;height:400px;max-width:460px;width:100%;margin:2.5rem auto 0;}
+      .hp{width:150px;border-width:5px;border-radius:24px;} .hp-2{margin-left:-75px;}
+    }
+    @media(max-width:480px){ .hero-phones{height:340px;} .hp{width:122px;} .hp-2{margin-left:-61px;} }
+    .eleven-src{display:block;margin-top:.9rem;font-size:.7rem;color:var(--muted);letter-spacing:.02em;}
+
     .sub-hero .hero-h1 {
       max-width: none; margin-bottom: 1.75rem;
       font-size: clamp(2rem, 5.4vw, 4.9rem);
@@ -1001,7 +1022,7 @@
     }
     .eleven-num {
       font-family: 'Nunito Sans', sans-serif;
-      font-size: clamp(7rem, 15vw, 14rem); font-weight: 900; line-height: .78;
+      font-size: clamp(5.5rem, 11vw, 10.5rem); font-weight: 900; line-height: .78;
       letter-spacing: -.03em; color: var(--navy);
       position: relative; display: inline-block;
     }
@@ -1288,6 +1309,11 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
         <a href="#free-build" class="btn-dark">GET A FREE HOMEPAGE</a>
         <a href="/contact" class="btn-ghost">Book a call</a>
       </div>
+      <div class="hero-phones" aria-label="Tradie websites built by Latitude Marketing">
+        <a class="hp hp-1" href="/work/lps-plumbing-group"><img src="work/img/lps-m1-v2.jpg" alt="LPS Plumbing Group website on a phone" width="585" height="1266"></a>
+        <a class="hp hp-2" href="/work/sal-roofing"><img src="work/img/salroofing-m1.jpg" alt="SAL Roofing website on a phone" width="585" height="1266"></a>
+        <a class="hp hp-3" href="/work/repair-hvac-services"><img src="work/img/hvac-m1.jpg" alt="REPAIR HVAC SERVICES website on a phone" width="585" height="1266"></a>
+      </div>
     </div>
   </section>
 
@@ -1317,14 +1343,15 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
   <section class="eleven-section">
     <div class="section-wrap eleven-grid">
       <div class="reveal">
-        <div class="eleven-num">11</div>
-        <span class="eleven-unit">Seconds to<br>win the job</span>
+        <div class="eleven-num">87%</div>
+        <span class="eleven-unit">of Aussies look you up<br>online before they hire</span>
+        <span class="eleven-src">Source: BrightLocal consumer research</span>
       </div>
       <div class="eleven-text reveal d2">
         <div class="eyebrow">How people actually find a tradie</div>
         <h2 class="display">SOMEONE'S ROOF IS <em>LEAKING</em> RIGHT NOW</h2>
-        <p>They pull out their phone, search, and pick one of the first businesses that looks legitimate. That decision takes about as long as it takes to read this sentence.</p>
-        <p>Your website has to do three things in that window: <strong>load, look like a real business, and make calling you obvious.</strong> Most tradie sites fail at least one of them.</p>
+        <p>They pull out their phone, search, and pick one of the first businesses that looks legitimate. If there is nothing to find, or what they find looks dodgy, they call the next one.</p>
+        <p>Your website has to do three things, fast: <strong>load, look like a real business, and make calling you obvious.</strong> Most tradie sites fail at least one of them.</p>
         <p>That is not a design problem. That is a lost job, and it happens every day you leave it.</p>
       </div>
     </div>
@@ -1352,57 +1379,13 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
   </section>
 
   <!-- ══ THE SYSTEM ══ -->
-  <section class="services-section">
-    <div class="section-wrap">
-      <div class="services-header reveal">
-        <div>
-          <div class="eyebrow">The order matters</div>
-          <h2 class="display">FOUNDATION FIRST, THEN VISIBILITY, THEN SPEND</h2>
-        </div>
-        <a href="/services" class="view-all">View all services</a>
-      </div>
-
-      <div class="svc-stages">
-        <div class="svc-stage reveal">
-          <div class="svc-stage-no">01</div>
-          <div class="svc-stage-name">Foundation</div>
-          <p class="svc-stage-note">Get this right before you spend a dollar on traffic.</p>
-          <ul class="svc-list">
-            <li><a href="/services/website-development">Website Development</a></li>
-            <li><a href="/services/brand-strategy">Brand Strategy</a></li>
-          </ul>
-        </div>
-        <div class="svc-stage reveal d1">
-          <div class="svc-stage-no">02</div>
-          <div class="svc-stage-name">Visibility</div>
-          <p class="svc-stage-note">Turn up when a homeowner actually goes looking for a tradie.</p>
-          <ul class="svc-list">
-            <li><a href="/services/google-business-profile">Google Business Profile</a></li>
-            <li><a href="/services/social-media">Social Media &amp; Content</a></li>
-            <li><a href="/services/ai-search-visibility">AI Search Visibility</a></li>
-          </ul>
-        </div>
-        <div class="svc-stage reveal d2">
-          <div class="svc-stage-no">03</div>
-          <div class="svc-stage-name">Demand</div>
-          <p class="svc-stage-note">Put budget behind it and measure what comes back.</p>
-          <ul class="svc-list">
-            <li><a href="/services/paid-advertising">Paid Advertising</a></li>
-            <li><a href="/services/performance-marketing">Performance Marketing</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ MID CTA ══ -->
   <section class="mid-cta">
     <div class="mid-cta-inner reveal">
       <div class="mid-cta-text">
-        <h3>Not sure which stage you are at?</h3>
-        <p>That is what the first call is for. We will tell you straight, even if the answer is that you are not ready for ads yet.</p>
+        <h3>Need more than a website?</h3>
+        <p>Google Business Profile, social and ads all build on it. Start with the site, add the rest when it makes sense.</p>
       </div>
-      <a href="/contact" class="btn-dark">BOOK A DISCOVERY CALL</a>
+      <a href="/services" class="btn-dark">SEE ALL SERVICES</a>
     </div>
   </section>
 
@@ -1473,26 +1456,26 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
           </div>
         </a>
 
-        <a class="pj-card" href="/work/stateline-contract-shooting">
-          <div class="pj-card-img" style="background-image:url('project-stateline.jpg'); background-position: center;"></div>
+        <a class="pj-card" href="/work/lps-plumbing-group">
+          <div class="pj-card-img" style="background-image:url('project-lps.jpg'); background-position: center;"></div>
           <div class="pj-card-shade"></div>
           <span class="pj-tag">Website Build</span>
           <div class="pj-card-inner">
-            <div class="pj-client">STATELINE CONTRACT SHOOTING</div>
-            <h3 class="pj-title">A licensed feral animal control operator, built to be found across NSW</h3>
-            <p class="pj-desc">Stateline had no website. We built a four page site around Sam's licences, species covered and service area so landowners and councils can check him and call in one step.</p>
+            <div class="pj-client">LPS PLUMBING GROUP</div>
+            <h3 class="pj-title">Built for builders, ready to rank</h3>
+            <p class="pj-desc">A new website for a plumbing group working on high end builds across Sydney and the South Coast, pitched at the builders who hire them.</p>
             <span class="pj-link">View project <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
           </div>
         </a>
 
-        <a class="pj-card" href="/work/sportsgift-trophies">
-          <div class="pj-card-img" style="background-image:url('project-sportsgift.jpg'); background-position: center;"></div>
+        <a class="pj-card" href="/work/capital-constructor-group">
+          <div class="pj-card-img" style="background-image:url('project-capital.jpg'); background-position: center;"></div>
           <div class="pj-card-shade"></div>
-          <span class="pj-tag">Website + Google Business + SEO</span>
+          <span class="pj-tag">Website Build</span>
           <div class="pj-card-inner">
-            <div class="pj-client">SPORTSGIFT TROPHIES</div>
-            <h3 class="pj-title">A complete digital presence for Sydney's trophy specialists</h3>
-            <p class="pj-desc">Built from the ground up: new website, Google Business Profile and local SEO. SportsGift now shows up where their customers are searching.</p>
+            <div class="pj-client">CAPITAL CONSTRUCTOR GROUP</div>
+            <h3 class="pj-title">Roof and gutter work, pitched to the people who sign off</h3>
+            <p class="pj-desc">A redesigned website for a commercial roofing contractor working across Greater Sydney and NSW.</p>
             <span class="pj-link">View project <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
           </div>
         </a>
@@ -1619,12 +1602,12 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
     <div class="cta-inner reveal">
       <div class="cta-text">
         <div class="eyebrow" style="color:rgba(255,255,255,.35)">Ready when you are</div>
-        <h2>HAVE A LOOK AT <em>WHERE YOU STAND</em></h2>
-        <p>Send through your business name and we will come back with what is working, what is not, and what we would fix first. No pitch.</p>
+        <h2>SEE YOUR NEW SITE <em>FIRST</em></h2>
+        <p>Tell us your business and suburb. We will build your new homepage and send you the link to look at on your phone. No cost, no pitch.</p>
       </div>
       <div class="cta-right">
-        <a href="/contact" class="btn-white">BOOK A DISCOVERY CALL</a>
-        <span class="cta-note" style="text-align:center;width:100%;">Free &middot; No obligation &middot; 20 minutes</span>
+        <a href="#free-build" class="btn-white">GET MY FREE HOMEPAGE</a>
+        <span class="cta-note" style="text-align:center;width:100%;">Free &middot; No obligation &middot; Sydney trades</span>
       </div>
     </div>
   </section>
