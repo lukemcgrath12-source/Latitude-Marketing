@@ -1217,6 +1217,7 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
 </script>
 
 
+
 <style>
   .eleven-src{display:block;margin-top:.9rem;font-size:.7rem;color:var(--muted);letter-spacing:.02em;}
   .rel-links{background:var(--cream2);padding:4.5rem 4rem}
@@ -1244,14 +1245,73 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
   .guide .src{font-size:.82rem;color:var(--muted)}
   @media (max-width:640px){.guide{padding:3.5rem 1.5rem 4rem}}
   .gl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;max-width:1200px;margin:0 auto}
-  .gl-grid a{display:flex;flex-direction:column;gap:.6rem;background:#fff;border-radius:18px;padding:2rem;text-decoration:none;color:var(--navy);box-shadow:0 1px 2px rgba(14,36,63,.05),0 14px 30px -20px rgba(14,36,63,.35);transition:transform .25s var(--ease)}
+  .gl-grid a{overflow:hidden;display:flex;flex-direction:column;gap:.6rem;background:#fff;border-radius:18px;padding:2rem;text-decoration:none;color:var(--navy);box-shadow:0 1px 2px rgba(14,36,63,.05),0 14px 30px -20px rgba(14,36,63,.35);transition:transform .25s var(--ease)}
   .gl-grid a:hover{transform:translateY(-3px)}
   .gl-grid a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+  .gl-img{display:block;height:200px;margin:-2rem -2rem .6rem;overflow:hidden;border-radius:18px 18px 0 0}.gl-img img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .9s cubic-bezier(.16,1,.3,1)}.gl-grid a:hover .gl-img img{transform:scale(1.05)}
   .gl-grid .k{font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
   .gl-grid b{font-size:1.35rem;font-weight:800;line-height:1.25}
   .gl-grid span{font-size:.95rem;line-height:1.6;color:var(--muted)}
   .gl-sec{padding:5rem 4rem 6rem}
   @media (max-width:760px){.gl-grid{grid-template-columns:1fr}.gl-sec{padding:3.5rem 1.5rem 4rem}}
+
+  /* hero with visual */
+  .sub-hero.hv{padding-bottom:5rem}
+  .hv-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:center;max-width:1240px}
+  .hv-art{position:relative;height:540px;margin-top:2.5rem}
+  .hv-photo{position:absolute;right:0;top:0;width:82%;height:100%;margin:0;border-radius:28px;overflow:hidden;box-shadow:0 2px 4px rgba(14,36,63,.06),0 30px 60px -24px rgba(14,36,63,.45);transform:rotate(1.5deg)}
+  .hv-photo img{width:100%;height:100%;object-fit:cover;display:block;animation:hvzoom 14s cubic-bezier(.2,.7,.2,1) both}
+  .hv-tint{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,36,63,.55),rgba(14,36,63,0) 55%),linear-gradient(135deg,rgba(84,126,188,.25),rgba(84,126,188,0) 60%);mix-blend-mode:multiply}
+  .hv-phone{position:absolute;left:0;bottom:-28px;width:210px;border-radius:34px;background:var(--navy);padding:9px;box-shadow:0 2px 6px rgba(14,36,63,.2),0 40px 70px -24px rgba(14,36,63,.6);transform:rotate(-5deg);animation:hvphone 1.2s cubic-bezier(.16,1,.3,1) .35s both}
+  .hv-phone img{display:block;width:100%;height:410px;object-fit:cover;object-position:top;border-radius:26px}
+  .hv-chip{position:absolute;right:22px;bottom:24px;display:inline-flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.95);color:var(--navy);font-size:.78rem;font-weight:700;letter-spacing:.03em;padding:.6rem 1rem;border-radius:100px;box-shadow:0 14px 30px -12px rgba(14,36,63,.45);animation:hvchip .9s cubic-bezier(.16,1,.3,1) .9s both}
+  .hv-dot{width:8px;height:8px;border-radius:50%;background:#2fb67c;box-shadow:0 0 0 4px rgba(47,182,124,.2)}
+  @keyframes hvzoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+  @keyframes hvphone{from{opacity:0;transform:translateY(60px) rotate(-5deg)}to{opacity:1;transform:rotate(-5deg)}}
+  @keyframes hvchip{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @media (max-width:960px){.hv-grid{grid-template-columns:1fr;gap:2.5rem}.hv-art{height:420px;max-width:520px}.hv-phone{width:150px;border-radius:26px;padding:7px}.hv-phone img{border-radius:20px;height:290px}}
+  @media (max-width:520px){.hv-art{height:360px}.hv-photo{width:86%}.hv-chip{right:12px;bottom:14px;font-size:.7rem}}
+  /* photo band */
+  .pb{background:var(--cream);padding:6rem 4rem}
+  .pb-head{margin-bottom:2.5rem;max-width:44rem}
+  .pb-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:1.1rem}
+  .pb-fig{position:relative;margin:0;border-radius:22px;overflow:hidden;height:440px;box-shadow:0 1px 2px rgba(14,36,63,.05),0 20px 40px -24px rgba(14,36,63,.45)}
+  .pb-fig:nth-child(2){margin-top:3rem}
+  .pb-fig img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.16,1,.3,1)}
+  .pb-fig:hover img{transform:scale(1.05)}
+  .pb-tint{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6),rgba(0,0,0,0) 50%),rgba(14,36,63,.12);mix-blend-mode:multiply}
+  .pb-fig figcaption{position:absolute;left:1.1rem;bottom:1rem;right:1.1rem;color:#fff;font-size:.82rem;font-weight:700;letter-spacing:.04em}
+  @media (max-width:900px){.pb{padding:4rem 1.5rem}.pb-grid{grid-template-columns:1fr 1fr}.pb-fig{height:300px}.pb-fig:nth-child(2){margin-top:0}.pb-fig:first-child{grid-column:1/-1;height:340px}}
+  /* dark spec */
+  .sd{background:var(--navy);color:#C9D3E3;padding:7rem 4rem;position:relative;overflow:hidden}
+  .sd::before{content:'';position:absolute;inset:0;background:radial-gradient(60% 50% at 15% 20%,rgba(84,126,188,.28),transparent 70%),radial-gradient(40% 40% at 90% 90%,rgba(84,126,188,.18),transparent 70%);pointer-events:none}
+  .sd-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem;align-items:start;position:relative}
+  .sd .display{color:#fff}
+  .sd-left p{margin-top:1.1rem;font-size:1.05rem;line-height:1.7;max-width:28rem}
+  .sd-phone{margin-top:2.5rem;width:250px;border-radius:38px;background:#061424;padding:10px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 80px -20px rgba(0,0,0,.6);transform:rotate(-3deg)}
+  .sd-phone img{display:block;width:100%;height:500px;object-fit:cover;object-position:top;border-radius:29px}
+  .sd-cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .sd-card{display:flex;gap:1rem;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:1.35rem 1.3rem;color:#fff;font-size:.98rem;line-height:1.5;font-weight:600;transition:transform .35s cubic-bezier(.16,1,.3,1),background-color .35s}
+  .sd-card:hover{transform:translateY(-3px);background:rgba(255,255,255,.08)}
+  .sd-ic{flex:0 0 42px;height:42px;border-radius:12px;background:rgba(84,126,188,.22);color:#a9c4ea;display:flex;align-items:center;justify-content:center}
+  @media (max-width:960px){.sd{padding:4.5rem 1.5rem}.sd-grid{grid-template-columns:1fr;gap:2.5rem}.sd-phone{display:none}}
+  @media (max-width:560px){.sd-cards{grid-template-columns:1fr}}
+  /* image link cards */
+  .ri-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+  .ri{position:relative;display:block;height:300px;border-radius:20px;overflow:hidden;color:#fff;text-decoration:none;box-shadow:0 1px 2px rgba(14,36,63,.05),0 18px 36px -22px rgba(14,36,63,.5)}
+  .ri img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.16,1,.3,1)}
+  .ri:hover img{transform:scale(1.06)}
+  .ri:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+  .ri:active{transform:scale(.99)}
+  .ri-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,20,36,.88) 8%,rgba(8,20,36,.15) 62%),rgba(14,36,63,.15);mix-blend-mode:multiply}
+  .ri-txt{position:absolute;left:1.3rem;right:3.4rem;bottom:1.2rem;display:grid;gap:.35rem}
+  .ri-txt b{font-size:1.2rem;font-weight:800;letter-spacing:-.01em}
+  .ri-txt span{font-size:.86rem;line-height:1.5;color:rgba(255,255,255,.82)}
+  .ri-go{position:absolute;right:1.1rem;bottom:1.2rem;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.16,1,.3,1),background-color .35s}
+  .ri:hover .ri-go{transform:translate(2px,-2px);background:var(--blue)}
+  @media (max-width:1000px){.ri-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:560px){.ri-grid{grid-template-columns:1fr}.ri{height:220px}}
+  @media (prefers-reduced-motion:reduce){.hv-photo img,.hv-phone,.hv-chip{animation:none}}
 </style>
 </head>
 <body>
@@ -1666,11 +1726,11 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
     <div class="section-wrap">
       <div class="eyebrow">Other areas we cover</div>
       <h2>WHERE ELSE WE WORK</h2>
-      <div class="rel-grid">
-      <a href="/marketing-st-george"><b>St George</b><span>Hurstville, Kogarah, Rockdale and around.</span></a>
-      <a href="/marketing-agency-sydney"><b>Sydney</b><span>Trades and local businesses right across Sydney.</span></a>
-      <a href="/marketing-wollongong"><b>Wollongong and the Illawarra</b><span>Helensburgh down to Kiama.</span></a>
-      <a href="/guides"><b>Free guides</b><span>Plain answers on Google, websites and getting found.</span></a>
+      <div class="ri-grid">
+      <a href="/marketing-st-george" class="ri"><img src="/assets/trades/sb-team.jpg" alt="" loading="lazy"><span class="ri-shade"></span><span class="ri-txt"><b>St George</b><span>Hurstville, Kogarah, Rockdale and around.</span></span><span class="ri-go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span></a>
+      <a href="/marketing-agency-sydney" class="ri"><img src="/assets/trades/build-3.jpg" alt="" loading="lazy"><span class="ri-shade"></span><span class="ri-txt"><b>Sydney</b><span>Trades and local businesses right across Sydney.</span></span><span class="ri-go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span></a>
+      <a href="/marketing-wollongong" class="ri"><img src="/assets/trades/plumb-1.jpg" alt="" loading="lazy"><span class="ri-shade"></span><span class="ri-txt"><b>Wollongong and the Illawarra</b><span>Helensburgh down to Kiama.</span></span><span class="ri-go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span></a>
+      <a href="/guides" class="ri"><img src="/work/img/hvac-desktop.jpg" alt="" loading="lazy"><span class="ri-shade"></span><span class="ri-txt"><b>Free guides</b><span>Plain answers on Google, websites and getting found.</span></span><span class="ri-go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span></a>
       </div>
     </div>
   </section>

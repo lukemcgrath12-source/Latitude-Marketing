@@ -1,11 +1,19 @@
 from gen import *
 
 AREA_LINKS = [
-    ('/marketing-sutherland-shire', 'Sutherland Shire', 'Home base. Cronulla to Engadine.'),
-    ('/marketing-st-george', 'St George', 'Hurstville, Kogarah, Rockdale and around.'),
-    ('/marketing-agency-sydney', 'Sydney', 'Trades and local businesses right across Sydney.'),
-    ('/marketing-wollongong', 'Wollongong and the Illawarra', 'Helensburgh down to Kiama.'),
+    ('/marketing-sutherland-shire', 'Sutherland Shire', 'Home base. Cronulla to Engadine.', '/project-gymea.jpg'),
+    ('/marketing-st-george', 'St George', 'Hurstville, Kogarah, Rockdale and around.', '/assets/trades/sb-team.jpg'),
+    ('/marketing-agency-sydney', 'Sydney', 'Trades and local businesses right across Sydney.', '/assets/trades/build-3.jpg'),
+    ('/marketing-wollongong', 'Wollongong and the Illawarra', 'Helensburgh down to Kiama.', '/assets/trades/plumb-1.jpg'),
 ]
+VIS = {
+ 'marketing-st-george': dict(hero='/assets/trades/sb-team.jpg', alt='The Strictly Bins crew in St George', phone='/work/img/strictlybins-m1.jpg', client='Strictly Bins',
+   band=[('/assets/trades/sb-team.jpg','Strictly Bins crew','Strictly Bins, St George'),('/assets/trades/air-hero.jpg','Split system by REPAIR HVAC SERVICES','Split install, REPAIR HVAC SERVICES'),('/assets/trades/plumb-1.jpg','Kitchen by LPS Plumbing Group','New build, LPS Plumbing Group')]),
+ 'marketing-agency-sydney': dict(hero='/assets/trades/build-3.jpg', alt='Commercial roof by Capital Constructor Group in Sydney', phone='/work/img/capital-m1.jpg', client='Capital Constructor Group',
+   band=[('/assets/trades/roof-hero.jpg','Colorbond roof by SAL Roofing','Colorbond roof, SAL Roofing'),('/assets/trades/build-1.jpg','Deck by Marschke Brothers Construction','Deck, Marschke Brothers'),('/assets/trades/bro-harbour.jpg','BRO INDUSTRIES harbour job','Harbour job, BRO INDUSTRIES')]),
+ 'marketing-wollongong': dict(hero='/assets/trades/plumb-hero.jpg', alt='Bathroom plumbed by LPS Plumbing Group', phone='/work/img/lps-m1-v2.jpg', client='LPS Plumbing Group',
+   band=[('/assets/trades/plumb-1.jpg','New build kitchen by LPS Plumbing Group','New build, LPS Plumbing Group'),('/assets/trades/plumb-2.jpg','Hot water install by LPS Plumbing Group','Hot water, LPS Plumbing Group'),('/assets/trades/roof-2.jpg','Colorbond roof by SAL Roofing','Colorbond, SAL Roofing')]),
+}
 
 def area_page(slug, place, title, desc, tag, h1, sub, words, why_h2, why_paras, proj, faqs, area_ld):
     path = '/' + slug
@@ -15,7 +23,8 @@ def area_page(slug, place, title, desc, tag, h1, sub, words, why_h2, why_paras, 
                  "audience": {"@type": "BusinessAudience", "name": f"Local businesses in {place}, including trades, retail and service businesses"}}) + \
         crumbs_ld([('Home', '/'), (place, path)]) + faq_ld(faqs)
     others = [l for l in AREA_LINKS if l[0] != path]
-    body = (hero([('Home', '/'), (place, None)], tag, h1, sub)
+    v = VIS[slug]
+    body = (hero_visual([('Home', '/'), (place, None)], tag, h1, sub, v['hero'], v['alt'], v['phone'], v['client'])
             + marquee(words)
             + stat('1', 'Person to deal with,<br>start to finish', '', 'Why local matters', why_h2, why_paras)
             + spec(f'What we set up for {place} businesses', 'BUILT TO BE FOUND LOCALLY', 'Everything here is about turning up when someone nearby goes looking.',
@@ -23,12 +32,13 @@ def area_page(slug, place, title, desc, tag, h1, sub, words, why_h2, why_paras, 
                     'Service pages written around what locals type into Google', 'Reviews flowing from happy customers to your profile',
                     'Social content made from your real work, not stock photos', 'Meta and Google Ads targeted to your service area only',
                     'Tracking so you can see which calls and enquiries came from where', 'Structured for Google and AI search from day one'])
+            + photo_band('Local work we have built for', 'REAL BUSINESSES, REAL JOBS', v['band'])
             + SERVICES_BLOCK
             + midcta('Not sure which stage you are at?', 'That is what the first call is for. We will tell you straight, even if the answer is that you are not ready for ads yet.')
             + projects('Our Work', 'LOCAL BUSINESSES WE WORK WITH', proj)
             + freebuild(f'{slug} free build')
             + faq(faqs)
-            + related('Other areas we cover', 'WHERE WE WORK', others + [('/tradie-websites', 'Tradie websites', 'Plumbers, roofers, aircon and builders.')])
+            + related_img('Other areas we cover', 'WHERE WE WORK', others + [('/tradie-websites', 'Tradie websites', 'Plumbers, roofers, aircon and builders.', '/assets/trades/roof-1.jpg')])
             + cta('HAVE A LOOK AT <em>WHERE YOU STAND</em>', 'Send through your business name and we will come back with what is working, what is not, and what we would fix first. No pitch.'))
     build({'path': path, 'title': title, 'desc': desc, 'schema': schema}, body)
 

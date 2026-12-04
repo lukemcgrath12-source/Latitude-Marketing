@@ -205,14 +205,16 @@ PAGES.append(guide('do-i-need-a-website-if-i-have-instagram',
      ("What if I can't afford a full website yet?", "Start with a solid one page site and a Google Business Profile. You can add service and suburb pages later."),
      ("Will I lose my Instagram followers?", "No. Your website sits alongside Instagram. We link them so new work you post shows up on the site too.")]))
 
+GIMG = {'/guides/get-your-business-on-google-maps': '/assets/trades/roof-hero.jpg', '/guides/why-your-posts-arent-getting-enquiries': '/work/img/hvac-s1.jpg',
+        '/guides/what-a-tradie-website-needs': '/work/img/hvac-desktop.jpg', '/guides/do-i-need-a-website-if-i-have-instagram': '/assets/trades/build-hero.jpg'}
 ALL_GUIDES = [(p[0], g[1], g[2], g[3]) for p, g in zip(PAGES, GUIDES)]
 for path, title, desc, schema, body in PAGES:
-    rel = [(g[0], g[2], g[3]) for g in GUIDES if g[0] != path][:3] + [('/tradie-websites', 'Tradie websites', 'What we build for plumbers, roofers, aircon and builders.')]
-    body = body.replace('%%RELATED%%', related('More guides', 'KEEP READING', rel))
+    rel = [(g[0], g[2], g[3], GIMG[g[0]]) for g in GUIDES if g[0] != path][:3] + [('/tradie-websites', 'Tradie websites', 'What we build for plumbers, roofers, aircon and builders.', '/assets/trades/roof-1.jpg')]
+    body = body.replace('%%RELATED%%', related_img('More guides', 'KEEP READING', rel))
     build({'path': path, 'title': title, 'desc': desc, 'schema': schema}, body)
 
 # guides index
-cards = '\n'.join(f'''      <a href="{p}"><span class="k">{k}</span><b>{t}</b><span>{s}</span></a>''' for p, k, t, s in GUIDES)
+cards = '\n'.join(f'''      <a href="{p}"><span class="gl-img"><img src="{GIMG[p]}" alt="" loading="lazy"></span><span class="k">{k}</span><b>{t}</b><span>{s}</span></a>''' for p, k, t, s in GUIDES)
 idx_schema = ld({"@context": "https://schema.org", "@type": "CollectionPage", "name": "Guides for local businesses", "url": BASE + "/guides",
                  "description": "Plain English guides on websites, Google Maps, social media and getting found, for Sydney trades and local businesses.",
                  "hasPart": [{"@type": "Article", "headline": t, "url": BASE + p} for p, k, t, s in GUIDES]}) + crumbs_ld([('Home', '/'), ('Guides', '/guides')])

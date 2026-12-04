@@ -1,13 +1,25 @@
 from gen import *
 
 TRADE_LINKS = [
-    ('/websites-for-plumbers', 'Plumbers', 'Emergency call outs and builder work, on one site.'),
-    ('/websites-for-roofers', 'Roofers', 'Storm season leads and re-roof quotes.'),
-    ('/websites-for-air-conditioning', 'Air conditioning', 'Installs, repairs and the 38 degree day.'),
-    ('/websites-for-builders', 'Builders', 'Big jobs that get checked before they get called.'),
+    ('/websites-for-plumbers', 'Plumbers', 'Emergency call outs and builder work, on one site.', '/assets/trades/plumb-hero.jpg'),
+    ('/websites-for-roofers', 'Roofers', 'Storm season leads and re-roof quotes.', '/assets/trades/roof-hero.jpg'),
+    ('/websites-for-air-conditioning', 'Air conditioning', 'Installs, repairs and the 38 degree day.', '/assets/trades/air-1.jpg'),
+    ('/websites-for-builders', 'Builders', 'Big jobs that get checked before they get called.', '/assets/trades/build-hero.jpg'),
 ]
+GUIDE_CARD = ('/guides', 'Free guides', 'Plain answers on Google, websites and getting found.', '/work/img/hvac-desktop.jpg')
+
+ICON_FOR = [('call', 'phone'), ('page for', 'pages'), ('Pages for', 'pages'), ('page for each', 'pages'), ('Suburb', 'pin'), ('Licence', 'shield'), ('review', 'star'), ('form', 'upload'),
+            ('Google Business', 'store'), ('Tracking', 'chart'), ('photos', 'camera'), ('Photos', 'camera'), ('galleries', 'camera'), ('Ads', 'ads'), ('ads', 'ads'), ('brands', 'tag'),
+            ('after hours', 'clock'), ('process', 'list'), ('Instagram', 'link'), ('Leak', 'bolt')]
+def pick(t):
+    for k, v in ICON_FOR:
+        if k in t: return v
+    return 'pages'
+
+VIS = {}
 
 def trade_page(slug, name, title, desc, h1, sub, words, st_eyebrow, st_h2, st_paras, sp_eyebrow, sp_h2, sp_p, items, mid, proj_h2, proj, faqs, cta_h2, cta_p):
+    v = VIS[slug]
     path = '/' + slug
     schema = ld({"@context": "https://schema.org", "@type": "Service", "serviceType": "Website design and local marketing",
                  "name": title.split(' | ')[0], "url": BASE + path, "description": desc, "provider": PROVIDER,
@@ -15,17 +27,39 @@ def trade_page(slug, name, title, desc, h1, sub, words, st_eyebrow, st_h2, st_pa
                  "audience": {"@type": "BusinessAudience", "name": name}}) + \
         crumbs_ld([('Home', '/'), ('Tradie Websites', '/tradie-websites'), (name, path)]) + faq_ld(faqs)
     others = [l for l in TRADE_LINKS if l[0] != path]
-    body = (hero([('Home', '/'), ('Tradie Websites', '/tradie-websites'), (name, None)], f'Websites and marketing for {name.lower()}', h1, sub)
+    body = (hero_visual([('Home', '/'), ('Tradie Websites', '/tradie-websites'), (name, None)], f'Websites and marketing for {name.lower()}', h1, sub, v['hero'], v['hero_alt'], v['phone'], v['client'])
             + marquee(words)
             + stat(*STAT87, st_eyebrow, st_h2, st_paras)
-            + spec(sp_eyebrow, sp_h2, sp_p, items)
+            + photo_band('Real jobs from our clients', v['band_h2'], v['band'])
+            + spec_dark(sp_eyebrow, sp_h2, sp_p, [(pick(t), t) for t in items], v['phone2'], v['client'])
             + midcta(*mid)
             + projects('Proof, not promises', proj_h2, proj)
             + freebuild(f'{slug} free build')
             + faq(faqs)
-            + related('Other trades', 'WE BUILD FOR', others + [('/guides', 'Free guides', 'Plain answers on Google, websites and getting found.')])
+            + related_img('Other trades', 'WE ALSO BUILD FOR', others + [GUIDE_CARD])
             + cta(cta_h2, cta_p))
     build({'path': path, 'title': title, 'desc': desc, 'schema': schema}, body)
+
+VIS['websites-for-plumbers'] = dict(client='LPS Plumbing Group', hero='/assets/trades/plumb-hero.jpg', hero_alt='Walk in shower plumbed by LPS Plumbing Group',
+    phone='/work/img/lps-m1-v2.jpg', phone2='/work/img/lps-m2-v2.jpg', band_h2='THE WORK SELLS THE NEXT JOB',
+    band=[('/assets/trades/plumb-1.jpg', 'New build kitchen plumbing by LPS Plumbing Group', 'New build kitchen, LPS Plumbing Group'),
+          ('/assets/trades/plumb-2.jpg', 'Heat pump hot water install by LPS Plumbing Group', 'Hot water install, LPS Plumbing Group'),
+          ('/assets/trades/bro-harbour.jpg', 'BRO INDUSTRIES on a harbour job in Sydney', 'Harbour job, BRO INDUSTRIES')])
+VIS['websites-for-roofers'] = dict(client='SAL Roofing', hero='/assets/trades/roof-hero.jpg', hero_alt='Aerial view of a Colorbond roof by SAL Roofing',
+    phone='/work/img/salroofing-m1.jpg', phone2='/work/img/salroofing-m2.jpg', band_h2='ROOFS SELL ROOFS',
+    band=[('/assets/trades/roof-2.jpg', 'Colorbond roofing by SAL Roofing', 'Colorbond re-roof, SAL Roofing'),
+          ('/assets/trades/roof-1.jpg', 'Capital Constructor Group crew re-sheeting a roof', 'Re-sheet, Capital Constructor Group'),
+          ('/assets/trades/roof-3.jpg', 'Roof and gutter junction by Capital Constructor Group', 'Roof junction, Capital Constructor Group')])
+VIS['websites-for-air-conditioning'] = dict(client='REPAIR HVAC SERVICES', hero='/assets/trades/air-hero.jpg', hero_alt='Wall mounted split system installed by REPAIR HVAC SERVICES',
+    phone='/work/img/hvac-m1.jpg?v=2', phone2='/work/img/hvac-m2.jpg?v=2', band_h2='SHOW THE INSTALL, NOT A STOCK UNIT',
+    band=[('/assets/trades/air-1.jpg', 'Mitsubishi Electric outdoor unit installed by REPAIR HVAC SERVICES', 'Outdoor unit, REPAIR HVAC SERVICES'),
+          ('/assets/trades/air-3.jpg', 'Split system installed by NEW LIFE AIR in Sutherland', 'Split system, NEW LIFE AIR'),
+          ('/assets/trades/air-2.jpg', 'Commercial air conditioning by NEW LIFE AIR', 'Commercial job, NEW LIFE AIR')])
+VIS['websites-for-builders'] = dict(client='Marschke Brothers Construction', hero='/assets/trades/build-hero.jpg', hero_alt='Pergola built by Marschke Brothers Construction',
+    phone='/work/img/marschke-m1.jpg', phone2='/work/img/marschke-m2.jpg', band_h2='YOUR PROJECTS DO THE SELLING',
+    band=[('/assets/trades/build-1.jpg', 'Deck built by Marschke Brothers Construction', 'Deck, Marschke Brothers Construction'),
+          ('/assets/trades/build-2.jpg', 'Kitchen by Marschke Brothers Construction', 'Kitchen, Marschke Brothers Construction'),
+          ('/assets/trades/build-3.jpg', 'Commercial roofing by Capital Constructor Group', 'Commercial roof, Capital Constructor Group')])
 
 trade_page('websites-for-plumbers', 'Plumbers',
     'Websites for Plumbers Sydney | Latitude Marketing',
