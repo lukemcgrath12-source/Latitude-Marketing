@@ -91,5 +91,11 @@
       "destination": "/?utm_source=email&utm_medium=signature&utm_campaign=signature",
       "permanent": false
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/crm/data",
+      "destination": "/api/crm"
+    }
   ]
 }

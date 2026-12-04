@@ -92,6 +92,7 @@ module.exports = async (req, res) => {
     await applyOps(ops);
     return res.status(200).json({ ok: true, written: ops.length });
   } catch (e) {
+    console.error('crm api error', req.method, req.query && req.query.c, e && (e.stack || e.message || e));
     return res.status(500).json({ error: (e && e.message) || 'Storage error' });
   }
 };
