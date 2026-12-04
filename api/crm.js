@@ -2,23 +2,27 @@
 // Each collection is one private JSON file in this project's Vercel Blob store.
 // Locked by middleware.js (CRM_PASSWORD) before a request ever reaches this function.
 const { put, get } = require('@vercel/blob');
+const crypto = require('crypto');
+// The store is a public Blob store, so files sit under a secret folder name derived from the store's own token.
+// The name is never sent to the browser; without it the files can't be found.
+const SECRET = crypto.createHash('sha256').update('latitude-crm:' + (process.env.BLOB_READ_WRITE_TOKEN || '')).digest('hex').slice(0, 40);
 // Updates queued from the repo (crm/updates.json, behind the CRM password). Each batch is applied once, the next time the CRM loads.
 let UPDATES = [];
 try { UPDATES = require('../crm/updates.json'); } catch (e) { UPDATES = []; }
 
 const COLS = ['clients', 'tasks', 'pipeline', 'outreach', 'content', 'brands', 'campaigns', 'log', 'meta'];
-const path = c => `crm/${c}.json`;
+const path = c => `crm-${SECRET}/${c}.json`;
 const okId = id => typeof id === 'string' && /^[A-Za-z0-9_\-.~:@+]{1,200}$/.test(id);
 
 async function read(c) {
   try {
-    const r = await get(path(c), { access: 'private', useCache: false });
+    const r = await get(path(c), { access: 'public', useCache: false });
     if (!r || r.statusCode !== 200) return {};
     const t = await new Response(r.stream).text();
     const j = JSON.parse(t || '{}');
     return j && typeof j === 'object' ? j : {};
   } catch (e) {
-    if (/not.?found|404/i.test(String(e && (e.message || e.name)))) return {};
+    if (/not.?found|404/i.test(String(e && (e.name + ' ' + e.message)))) return {};
     throw e;
   }
 }
@@ -29,7 +33,7 @@ async function write(c, docs) {
     ids.slice(0, Math.max(0, ids.length - 500)).forEach(id => delete docs[id]);
   }
   await put(path(c), JSON.stringify(docs), {
-    access: 'private', addRandomSuffix: false, allowOverwrite: true,
+    access: 'public', addRandomSuffix: false, allowOverwrite: true,
     contentType: 'application/json', cacheControlMaxAge: 60,
   });
 }
