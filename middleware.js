@@ -1,9 +1,7 @@
-// Password gate for latitudemarketing.au/crm.
+// Password gate for latitudemarketing.au/crm and its storage API (/api/crm).
 // The password lives in the Vercel environment variable CRM_PASSWORD (never in this repo).
 // If the variable is missing, the page stays locked.
-export const config = { matcher: ['/crm', '/crm/:path*'] };
-
-const CRM_URL = 'https://claude.ai/artifact/FdGJeWRWM8mk55D1KJu9pp';
+export const config = { matcher: ['/crm', '/crm/:path*', '/api/crm'] };
 
 function locked() {
   return new Response('Password required', {
@@ -35,8 +33,6 @@ export default function middleware(request) {
   const password = decoded.slice(decoded.indexOf(':') + 1);
   if (!same(password, expected)) return locked();
 
-  return new Response(null, {
-    status: 302,
-    headers: { Location: CRM_URL, 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' },
-  });
+  // Password OK: let the request through to the CRM page or its storage API.
+  return undefined;
 }
