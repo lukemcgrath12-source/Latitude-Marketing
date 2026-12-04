@@ -38,7 +38,7 @@
     :root {
       --navy: #0E243F; --blue: #547EBC; --blue-l: #7aa4d4;
       --cream: #F7F5F1; --cream2: #EFEDE8; --white: #ffffff;
-      --muted: #6b7f96; --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --muted: #4d5f75; --ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
     html { scroll-behavior: smooth; }
     body { font-family: 'Nunito Sans', sans-serif; background: var(--cream); color: var(--navy); overflow-x: hidden; letter-spacing: .02em; }
@@ -186,7 +186,7 @@
     .cert-row { margin-top: 2rem; padding-top: 1.6rem; border-top: 1px solid rgba(14,36,63,.08); }
     .cert-label { font-size: .67rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
     .cert-badges { display: flex; flex-wrap: wrap; gap: 1.4rem; align-items: center; }
-    .cert-badges a { display: block; line-height: 0; opacity: .82; transition: opacity .3s var(--ease), transform .3s var(--ease); }
+    .cert-badges a, .cert-badges span { display: block; line-height: 0; opacity: .9; transition: opacity .3s var(--ease), transform .3s var(--ease); }
     .cert-badges a:hover { opacity: 1; transform: translateY(-2px); }
     .cert-badges img { width: 62px; height: 62px; display: block; }
     @media (max-width: 600px) {
@@ -217,7 +217,7 @@
     .value-card:hover { background: var(--white); }
     .value-num {
       font-family: 'Nunito Sans', sans-serif;
-      font-size: 3.5rem; font-weight: 900; color: rgba(14,36,63,.05);
+      font-size: 4.5rem; font-weight: 900; color: rgba(14,36,63,.05);
       line-height: 1; margin-bottom: 1.25rem; letter-spacing: .01em;
     }
     .value-card h3 { font-family: 'Nunito Sans', sans-serif; font-size: 1rem; font-weight: 800; color: var(--navy); margin-bottom: .7rem; letter-spacing: .06em; text-transform: uppercase; }
@@ -453,6 +453,29 @@
       .call-fab:active { transform:scale(.96); }
       .call-fab:focus-visible { outline:2px solid #547EBC; outline-offset:3px; }
     }
+
+    /* PROOF */
+    .proof-ab { padding: 5rem 4rem 6rem; background: var(--cream); }
+    .ab-logos { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; align-items: center; padding-bottom: 4rem; margin-bottom: 4.5rem; border-bottom: 1px solid rgba(14,36,63,.08); }
+    .ab-logos img { width: 100%; max-width: 150px; height: auto; margin: 0 auto; opacity: .7; filter: grayscale(1); transition: opacity .3s, filter .3s; }
+    .ab-logos img:hover { opacity: 1; filter: none; }
+    .ab-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .ab-quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .ab-q { background: var(--white); border-radius: 18px; padding: 2rem; display: flex; flex-direction: column; box-shadow: 0 1px 2px rgba(14,36,63,.04), 0 18px 40px -26px rgba(14,36,63,.35); transition: transform .4s var(--ease); }
+    .ab-q:hover { transform: translateY(-4px); }
+    .ab-stars { color: #F5B301; letter-spacing: 3px; font-size: .9rem; margin-bottom: 1rem; }
+    .ab-q blockquote { font-size: 1rem; line-height: 1.7; color: var(--navy); flex: 1; }
+    .ab-q figcaption { display: flex; align-items: center; gap: .8rem; margin-top: 1.6rem; padding-top: 1.25rem; border-top: 1px solid rgba(14,36,63,.08); }
+    .ab-av { width: 40px; height: 40px; border-radius: 50%; background: var(--navy); color: #fff; font-size: .75rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex: none; }
+    .ab-q figcaption b { display: block; font-size: .9rem; }
+    .ab-q figcaption small { display: block; font-size: .75rem; color: var(--muted); }
+    .ab-q figcaption a { margin-left: auto; display: inline-flex; align-items: center; gap: .35rem; font-size: .75rem; font-weight: 700; color: var(--blue); text-decoration: none; white-space: nowrap; }
+    .ab-q figcaption a:hover { color: var(--navy); }
+    .ab-q figcaption a:focus-visible, .btn-dark:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+    @media (max-width: 1024px) { .ab-quotes { grid-template-columns: 1fr; } .ab-logos { grid-template-columns: repeat(3, 1fr); row-gap: 2rem; } }
+    @media (max-width: 768px) { .proof-ab { padding: 4rem 1.5rem; } }
+    .founder-text p { color: #4d5f75; }
+    .page-hero p { color: rgba(255,255,255,.72); }
   </style>
   <script type="application/ld+json">
   {
@@ -588,7 +611,7 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
     <div class="page-hero-inner">
       <div class="eyebrow">About Latitude</div>
       <h1>REAL EXPERIENCE. REAL RESULTS.</h1>
-      <p>A decade of marketing at the highest level of Australian sport and media. now working for local businesses in the Sutherland Shire and across Sydney.</p>
+      <p>A decade of marketing at the highest level of Australian sport and media, now working for local businesses in the Sutherland Shire and across Sydney.</p>
     </div>
   </section>
 
@@ -621,7 +644,7 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
         <div class="cred-list">
           <div class="cred-item">
             <span>Cronulla-Sutherland Sharks</span>
-            <span>Group Marketing, NRL</span>
+            <span>Group Marketing Executive, NRL</span>
           </div>
           <div class="cred-item">
             <span>Australian Turf Club</span>
@@ -632,26 +655,22 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
             <span>Digital Marketing</span>
           </div>
           <div class="cred-item">
+            <span>University of Wollongong</span>
+            <span>Bachelor of Commerce, Marketing &amp; PR</span>
+          </div>
+          <div class="cred-item">
             <span>Google Ads Certified</span>
             <span>Search, Performance, Display &amp; Creative</span>
           </div>
         </div>
 
         <div class="cert-row">
-          <div class="cert-label">Google Ads Certified &mdash; 2026</div>
+          <div class="cert-label">Google Ads certified, 2026</div>
           <div class="cert-badges">
-            <a href="REPLACE_SEARCH_CREDENTIAL_URL" target="_blank" rel="noopener" title="Verify: Google Ads Search Professional Certification">
-              <img src="assets/cert-google-ads-search.png" alt="Google Ads Search Professional Certification" loading="lazy" width="62" height="62">
-            </a>
-            <a href="REPLACE_PERFORMANCE_CREDENTIAL_URL" target="_blank" rel="noopener" title="Verify: AI-Powered Performance Ads Certification">
-              <img src="assets/cert-google-ads-performance.png" alt="Google Ads AI-Powered Performance Ads Certification" loading="lazy" width="62" height="62">
-            </a>
-            <a href="REPLACE_DISPLAY_CREDENTIAL_URL" target="_blank" rel="noopener" title="Verify: Google Ads Display Certification">
-              <img src="assets/cert-google-ads-display.png" alt="Google Ads Display Certification" loading="lazy" width="62" height="62">
-            </a>
-            <a href="REPLACE_CREATIVE_CREDENTIAL_URL" target="_blank" rel="noopener" title="Verify: Google Ads Creative Certification">
-              <img src="assets/cert-google-ads-creative.png" alt="Google Ads Creative Certification" loading="lazy" width="62" height="62">
-            </a>
+            <span title="Google Ads Search Professional Certification"><img src="assets/cert-google-ads-search.png" alt="Google Ads Search Professional Certification" loading="lazy" width="62" height="62"></span>
+            <span title="AI-Powered Performance Ads Certification"><img src="assets/cert-google-ads-performance.png" alt="Google Ads AI-Powered Performance Ads Certification" loading="lazy" width="62" height="62"></span>
+            <span title="Google Ads Display Certification"><img src="assets/cert-google-ads-display.png" alt="Google Ads Display Certification" loading="lazy" width="62" height="62"></span>
+            <span title="Google Ads Creative Certification"><img src="assets/cert-google-ads-creative.png" alt="Google Ads Creative Certification" loading="lazy" width="62" height="62"></span>
           </div>
         </div>
       </div>
@@ -659,14 +678,18 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
     </div>
   </section>
 
-  <!-- MID-PAGE CTA: AFTER FOUNDER -->
-  <section class="mid-cta">
-    <div class="mid-cta-inner reveal">
-      <div class="mid-cta-text">
-        <h3>Like what you just read?</h3>
-        <p>That's what a call with Luke actually feels like. No handoffs, no scripts.</p>
+  <!-- PROOF: CLIENTS + REVIEWS -->
+  <section class="proof-ab">
+    <div class="section-wrap">
+      <div class="ab-logos reveal" aria-label="Clients"><img src="client-sal-roofing.png" alt="SAL Roofing" width="160" height="80" loading="lazy" /><img src="client-repair-hvac.png" alt="REPAIR HVAC SERVICES" width="160" height="80" loading="lazy" /><img src="client-new-life-air.png" alt="NEW LIFE AIR" width="160" height="80" loading="lazy" /><img src="client-gymea-lily.png" alt="The Gymea Lily" width="160" height="80" loading="lazy" /><img src="client-bro-industries.png" alt="BRO INDUSTRIES" width="160" height="80" loading="lazy" /><img src="client-sportsgift-trophies.png" alt="SportsGift Trophies" width="160" height="80" loading="lazy" /></div>
+      <div class="ab-head reveal">
+        <div>
+          <div class="section-eyebrow">Client results</div>
+          <h2 class="display">DON'T TAKE OUR WORD FOR IT</h2>
+        </div>
+        <a href="/work" class="btn-dark">SEE ALL OUR WORK</a>
       </div>
-      <a href="/contact" class="btn-dark">BOOK A DISCOVERY CALL</a>
+      <div class="ab-quotes"><figure class="ab-q reveal"><blockquote>"Working directly with Luke makes all the difference. No waiting on account managers. He understands our business and the results speak for themselves."</blockquote><figcaption><span class="ab-av">SL</span><span><b>Sam Longmuir</b><small>SAL Roofing</small></span><a href="/work/sal-roofing">See the work <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></figcaption></figure><figure class="ab-q reveal d1"><blockquote>"Luke built us from nothing. New website, Google Ads, the whole lot. We were a brand new business with no online presence and within three months we had a steady flow of enquiries coming through."</blockquote><figcaption><span class="ab-av">ZK</span><span><b>Zac Kennedy</b><small>REPAIR HVAC SERVICES</small></span><a href="/work/repair-hvac-services">See the work <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></figcaption></figure><figure class="ab-q reveal d2"><blockquote>"Latitude built us a website and set up our Google Ads from scratch. The phone started ringing within the first week. Luke knows what he's doing and delivers real results."</blockquote><figcaption><span class="ab-av">SC</span><span><b>Sam Cox</b><small>NEW LIFE AIR</small></span><a href="/work/new-life-air">See the work <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></figcaption></figure></div>
     </div>
   </section>
 
@@ -681,7 +704,7 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
         <div class="value-card reveal">
           <div class="value-num">01</div>
           <h3>VISIBILITY OVER VANITY</h3>
-          <p>Likes and followers don't pay the bills. We focus on what drives actual enquiries. traffic, conversions, and calls. Everything is measured against that.</p>
+          <p>Likes and followers don't pay the bills. We focus on what drives actual enquiries: traffic, conversions and calls. Everything is measured against that.</p>
         </div>
         <div class="value-card reveal d1">
           <div class="value-num">02</div>
@@ -691,7 +714,7 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
         <div class="value-card reveal d2">
           <div class="value-num">03</div>
           <h3>DIRECT ACCESS, ALWAYS</h3>
-          <p>You work with Luke. not a junior, not an offshore team. You have his number. When something needs to move fast, it moves fast.</p>
+          <p>You work with Luke, not a junior or an offshore team. You have his number. When something needs to move fast, it moves fast.</p>
         </div>
         <div class="value-card reveal">
           <div class="value-num">04</div>
@@ -706,7 +729,7 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
         <div class="value-card reveal d2">
           <div class="value-num">06</div>
           <h3>BUILD TO COMPOUND</h3>
-          <p>Every website, campaign, and content piece is built to get better over time. not just perform for a week. We build systems that compound as your business grows.</p>
+          <p>Every website, campaign, and content piece is built to get better over time, not just perform for a week. We build systems that compound as your business grows.</p>
         </div>
       </div>
     </div>
@@ -739,7 +762,7 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
             <div class="approach-num">03</div>
             <div class="approach-content">
               <h3>WE REPORT ON WHAT MATTERS</h3>
-              <p>Monthly reporting covers enquiries, calls, traffic, and conversions. not vanity metrics. You always know exactly what your investment is doing.</p>
+              <p>Monthly reporting covers enquiries, calls, traffic, and conversions, not vanity metrics. You always know exactly what your investment is doing.</p>
             </div>
           </div>
           <div class="approach-item">
