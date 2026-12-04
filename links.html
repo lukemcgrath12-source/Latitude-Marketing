@@ -64,6 +64,30 @@
     .foot{text-align:center;color:var(--mut);font-size:13px;margin-top:26px}
     .foot a{font-weight:700;color:var(--navy)}
     @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+    /* entrance */
+    .top{animation:rise .9s var(--ease) both}
+    .mono{animation:pop 1s .15s var(--ease) both}
+    .top:before{animation:drift 9s ease-in-out infinite alternate}
+    .links .lk,.work a,h2,.foot{opacity:0;animation:up .7s var(--ease) forwards}
+    .links .lk:nth-child(1){animation-delay:.25s}.links .lk:nth-child(2){animation-delay:.32s}.links .lk:nth-child(3){animation-delay:.39s}
+    .links .lk:nth-child(4){animation-delay:.46s}.links .lk:nth-child(5){animation-delay:.53s}.links .lk:nth-child(6){animation-delay:.6s}
+    h2{animation-delay:.68s}.work a:nth-child(1){animation-delay:.74s}.work a:nth-child(2){animation-delay:.8s}.work a:nth-child(3){animation-delay:.86s}.work a:nth-child(4){animation-delay:.92s}.foot{animation-delay:1s}
+    @keyframes rise{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+    @keyframes pop{0%{opacity:0;transform:scale(.6) rotate(-25deg)}100%{opacity:1;transform:none}}
+    @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+    @keyframes drift{to{transform:translate(-18%,22%) scale(1.15)}}
+    /* attention: gift wiggle + call shimmer */
+    .lk.xmas .ic svg{animation:wiggle 3.2s 1.4s ease-in-out infinite;transform-origin:50% 60%}
+    @keyframes wiggle{0%,82%,100%{transform:rotate(0)}86%{transform:rotate(-12deg)}90%{transform:rotate(10deg)}94%{transform:rotate(-6deg)}97%{transform:rotate(3deg)}}
+    .lk.hot{position:relative;overflow:hidden}
+    .lk.hot:after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0));transform:skewX(-18deg);animation:shine 4s 1.6s ease-in-out infinite;pointer-events:none}
+    @keyframes shine{0%{left:-60%}35%,100%{left:130%}}
+    .lk .ar{transition:transform .35s var(--ease)}
+    .lk:hover .ar{transform:translateX(4px)}
+    .lk:hover .ic{transform:scale(1.06)}
+    .ic{transition:transform .35s var(--ease)}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important}.links .lk,.work a,h2,.foot{opacity:1}}
+
   </style>
 </head>
 <body>
