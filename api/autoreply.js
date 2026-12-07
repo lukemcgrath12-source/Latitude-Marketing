@@ -54,8 +54,10 @@ latitudemarketing.au`;
         text, html,
       }),
     });
+    if (!r.ok) { const t = await r.text(); console.error('resend', r.status, t.slice(0, 300), 'key set:', !!process.env.RESEND_API_KEY); }
     return res.status(r.ok ? 200 : 502).end();
-  } catch (_) {
+  } catch (e) {
+    console.error('autoreply', e && e.message);
     return res.status(502).end();
   }
 };
