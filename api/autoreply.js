@@ -56,44 +56,67 @@ module.exports = async (req, res) => {
   if (b._gotcha) return res.status(204).end();
 
   const email = String(b.email || '').trim().slice(0, 200);
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(204).end();
+  const phone = String(b.phone || '').trim().slice(0, 40);
+  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if (!validEmail && !phone) return res.status(204).end();
   const first = String(b.name || '').trim().split(/\s+/)[0].replace(/[<>&"]/g, '').slice(0, 40);
 
+  const key = (email || phone).toLowerCase();
   const now = Date.now();
-  if (recent.has(email) && now - recent.get(email) < 6 * 3600e3) return res.status(204).end();
-  recent.set(email, now);
+  if (recent.has(key) && now - recent.get(key) < 10 * 60e3) return res.status(204).end();
+  const repliedRecently = recent.has(key) && now - recent.get(key) < 6 * 3600e3;
+  recent.set(key, now);
   if (recent.size > 500) recent.clear();
 
-  const hi = first ? `Hi ${first},` : 'Hi there,';
-  const text = `${hi}
+  const send = (payload) => fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  }).then(async (r) => { if (!r.ok) console.error('resend', r.status, (await r.text()).slice(0, 300)); return r.ok; });
 
-Thanks for getting in touch with Latitude. I've got your message and will be in touch within 24 hours.
-
-If you'd rather talk now, grab a time that suits you here: https://calendar.app.google/sny8ZdgEvymqWDHA6
-
-Luke McGrath
-Latitude Marketing
-latitudemarketing.au`;
-  const html = buildHtml(first);
-
+  const jobs = [send(leadAlert(b, email, phone))];
+  if (validEmail && !repliedRecently) {
+    const hi = first ? `Hi ${first},` : 'Hi there,';
+    jobs.push(send({
+      from: 'Luke McGrath <luke@latitudemarketing.au>',
+      reply_to: 'info@latitudemarketing.au',
+      to: [email],
+      subject: first ? `Thanks ${first}, got your message` : 'Thanks, got your message',
+      html: buildHtml(first),
+      text: `${hi}\n\nThanks for getting in touch with Latitude. I've got your message and will be in touch within 24 hours.\n\nIf you'd rather talk now, grab a time that suits you here: https://calendar.app.google/sny8ZdgEvymqWDHA6\n\nLuke McGrath\nLatitude Marketing\nlatitudemarketing.au`,
+    }));
+  }
   try {
-    const r = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        from: 'Luke McGrath <luke@latitudemarketing.au>',
-        reply_to: 'info@latitudemarketing.au',
-        to: [email],
-        subject: first ? `Thanks ${first}, got your message` : 'Thanks, got your message',
-        text, html,
-      }),
-    });
-    if (!r.ok) { const t = await r.text(); console.error('resend', r.status, t.slice(0, 300), 'key set:', !!process.env.RESEND_API_KEY); }
-    return res.status(r.ok ? 200 : 502).end();
+    const out = await Promise.all(jobs);
+    return res.status(out.every(Boolean) ? 200 : 502).end();
   } catch (e) {
     console.error('autoreply', e && e.message);
     return res.status(502).end();
   }
 };
+
+const esc = (v) => String(v || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const LABELS = { name: 'Name', business: 'Business', phone: 'Phone', email: 'Email', service: 'Service', trade: 'Trade', suburb: 'Suburb', website: 'Website', current_site: 'Current site', offer: 'Offer', source: 'Source', message: 'Message' };
+
+function leadAlert(b, email, phone) {
+  const who = [b.name, b.business].filter(Boolean).map((x) => String(x).slice(0, 60)).join(', ') || email || phone;
+  const tel = phone.replace(/[^\d+]/g, '');
+  const rows = Object.keys(b).filter((k) => k[0] !== '_' && b[k]).map((k) =>
+    `<tr><td style="padding:8px 12px 8px 0;font:600 13px Arial;color:#5b6577;vertical-align:top;white-space:nowrap;">${esc(LABELS[k] || k)}</td><td style="padding:8px 0;font:15px/1.5 Arial;color:#0E243F;">${esc(b[k]).replace(/\n/g, '<br>')}</td></tr>`).join('');
+  const btn = (href, label, bg) => `<a href="${href}" style="display:inline-block;margin:0 8px 8px 0;padding:13px 22px;border-radius:10px;background:${bg};color:#fff;font:700 15px Arial;text-decoration:none;">${label}</a>`;
+  const html = `<div style="background:#F3F3F4;padding:20px 12px;"><div style="max-width:560px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;">
+<div style="background:#0E243F;padding:18px 24px;color:#fff;font:700 13px Arial;letter-spacing:.14em;">NEW LEAD · CALL WITHIN 5 MINUTES</div>
+<div style="padding:22px 24px;"><div style="font:700 24px/1.25 Georgia,serif;color:#0E243F;margin-bottom:6px;">${esc(who)}</div>
+<div style="font:13px Arial;color:#8a93a3;margin-bottom:18px;">From latitudemarketing.au${esc(b._page || '')}</div>
+${tel ? btn('tel:' + tel, 'Call ' + esc(phone), '#0E243F') : ''}${tel ? btn('sms:' + tel, 'Text', '#547EBC') : ''}${email ? btn('mailto:' + esc(email), 'Email', '#547EBC') : ''}
+<table style="margin-top:14px;border-collapse:collapse;width:100%;">${rows}</table></div></div></div>`;
+  return {
+    from: 'Latitude Leads <leads@latitudemarketing.au>',
+    to: ['info@latitudemarketing.au'],
+    reply_to: email || undefined,
+    subject: `New lead: ${who}`.slice(0, 120),
+    html,
+  };
+}
 
 module.exports.buildHtml = buildHtml;
