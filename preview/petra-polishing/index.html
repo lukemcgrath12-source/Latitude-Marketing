@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petra Polishing | Concrete Benchtop Polishing, Cronulla</title>
+<meta name="description" content="Polishing, sealing and repairs for concrete benchtops, outdoor BBQs and custom concrete surfaces. Based in Cronulla, servicing Sydney. Call 0459 232 444.">
+<style>
+@font-face{font-family:C;font-weight:500;src:url(fonts/cormorant-garamond-latin-500-normal.woff2)}
+@font-face{font-family:C;font-weight:600;src:url(fonts/cormorant-garamond-latin-600-normal.woff2)}
+@font-face{font-family:C;font-weight:500;font-style:italic;src:url(fonts/cormorant-garamond-latin-500-italic.woff2)}
+@font-face{font-family:M;font-weight:400;src:url(fonts/manrope-latin-400-normal.woff2)}
+@font-face{font-family:M;font-weight:500;src:url(fonts/manrope-latin-500-normal.woff2)}
+@font-face{font-family:M;font-weight:600;src:url(fonts/manrope-latin-600-normal.woff2)}
+@font-face{font-family:M;font-weight:700;src:url(fonts/manrope-latin-700-normal.woff2)}
+:root{--ink:#0F0E0D;--coal:#191715;--coal2:#221F1C;--stone:#E3DFD8;--stone2:#D6D1C8;--paper:#F4F2EE;--gold:#B8955A;--gold-l:#D9C08F;--txt:#1C1A17;--mut:#6C6860;--ln:rgba(28,26,23,.12);--dln:rgba(244,242,238,.12);--e:cubic-bezier(.2,.7,.2,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:M,Arial,sans-serif;color:var(--txt);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden;font-size:16px;line-height:1.7}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.w{max-width:1240px;margin:0 auto;padding:0 48px}
+h1,h2,h3{font-family:C;font-weight:500;letter-spacing:-.01em;line-height:1.02}
+h2{font-size:58px}
+h2 em,h1 em{font-style:italic;color:var(--gold)}
+.lede{font-size:18px;color:var(--mut);max-width:540px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:18px 28px;font:600 13px M;letter-spacing:.14em;text-transform:uppercase;border-radius:2px;transition:background .25s var(--e),color .25s var(--e),transform .25s var(--e)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:2px solid var(--gold-l);outline-offset:3px}
+.btn-g{background:var(--gold);color:var(--ink)}
+.btn-g:hover{background:var(--gold-l)}
+.btn-o{border:1px solid rgba(244,242,238,.3);color:var(--paper)}
+.btn-o:hover{background:rgba(244,242,238,.08)}
+.btn-d{background:var(--ink);color:var(--paper)}
+.btn-d:hover{background:var(--coal2)}
+
+/* header */
+header{position:absolute;top:0;left:0;right:0;z-index:20}
+.hd{display:flex;align-items:center;justify-content:space-between;height:96px}
+.hd img{height:58px;width:auto}
+.hd nav{display:flex;gap:38px;font:500 13px M;letter-spacing:.08em;color:rgba(244,242,238,.72)}
+.hd nav a:hover{color:var(--paper)}
+.hd .ph{font:600 14px M;letter-spacing:.06em;color:var(--paper);border-bottom:1px solid var(--gold);padding-bottom:3px}
+
+/* hero */
+.hero{background:var(--ink);color:var(--paper);padding:150px 0 110px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 30%,rgba(184,149,90,.14),transparent 60%)}
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:center;position:relative}
+.loc{font:500 13px M;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-l);margin-bottom:28px}
+.hero h1{font-size:84px}
+.hero .lede{color:rgba(244,242,238,.7);margin:30px 0 42px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.hi{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.7)}
+.hi img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hi .tag{position:absolute;left:20px;bottom:20px;background:rgba(15,14,13,.78);backdrop-filter:blur(8px);color:var(--paper);font:500 13px M;padding:10px 16px;border-radius:2px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:90px;border-top:1px solid var(--dln);position:relative}
+.facts div{padding:26px 0 0}
+.facts b{display:block;font:500 30px C;color:var(--paper)}
+.facts span{font-size:14px;color:rgba(244,242,238,.58)}
+
+/* services */
+.sv{padding:130px 0;background:var(--paper)}
+.svh{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:end;margin-bottom:70px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ln)}
+.it{padding:38px 34px 42px 0;border-bottom:1px solid var(--ln)}
+.it:not(:nth-child(3n+1)){padding-left:34px;border-left:1px solid var(--ln)}
+.it h3{font-size:31px;margin-bottom:12px}
+.it p{font-size:15px;color:var(--mut)}
+
+/* work */
+.wk{background:var(--stone);padding:130px 0}
+.wkg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:60px}
+.wkg figure{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:3/4}
+.wkg img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--e)}
+.wkg figure:hover img{transform:scale(1.03)}
+.wkg figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 20px 18px;background:linear-gradient(transparent,rgba(15,14,13,.72));color:var(--paper);font:500 14px M}
+
+/* quote band */
+.qb{background:var(--coal);color:var(--paper);padding:110px 0}
+.qbg{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.qb .lede{color:rgba(244,242,238,.66);margin-top:24px}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;padding:22px 0;border-bottom:1px solid var(--dln)}
+.steps li:first-child{border-top:1px solid var(--dln)}
+.steps li:before{content:counter(s,decimal-leading-zero);font:500 22px C;color:var(--gold)}
+.steps b{display:block;font:600 16px M;margin-bottom:4px}
+.steps span{font-size:14px;color:rgba(244,242,238,.6)}
+
+/* contact */
+.ct{padding:130px 0;background:var(--paper)}
+.ctg{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px}
+.lines{margin-top:40px;border-top:1px solid var(--ln)}
+.lines a,.lines div{display:flex;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.lines span{color:var(--mut)}
+.lines b{font-weight:600}
+.lines a:hover b{color:var(--gold)}
+form{background:#fff;padding:44px;border:1px solid var(--ln);border-radius:4px;box-shadow:0 30px 70px -40px rgba(28,26,23,.25)}
+form h3{font-size:34px;margin-bottom:6px}
+form p{font-size:14px;color:var(--mut);margin-bottom:26px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font:600 11px M;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:18px 0 8px}
+input,select,textarea{width:100%;font:400 15px M;padding:14px 0;border:0;border-bottom:1px solid var(--stone2);background:transparent;color:var(--txt);outline:none;border-radius:0}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+textarea{min-height:90px;resize:vertical}
+.up{margin-top:22px;border:1px dashed var(--stone2);padding:18px;text-align:center;font-size:14px;color:var(--mut);border-radius:2px}
+form .btn{width:100%;margin-top:26px}
+
+footer{background:var(--ink);color:rgba(244,242,238,.6);padding:70px 0 40px;font-size:14px}
+.ft{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;padding-bottom:40px;border-bottom:1px solid var(--dln)}
+.ft img{height:70px;width:auto}
+.ft div{line-height:2}
+.ft b{color:var(--paper);font-weight:600}
+.fb{display:flex;justify-content:space-between;padding-top:26px;font-size:13px}
+
+.cb{display:none}
+@media(max-width:900px){
+ .w{padding:0 22px}
+ .hd{height:84px}.hd img{height:56px}.hd nav{display:none}
+ .hero{padding:110px 0 70px}
+ .hg,.svh,.qbg,.ctg{grid-template-columns:1fr;gap:40px}
+ .hero h1{font-size:46px;text-wrap:balance}
+ h2{font-size:42px}
+ .facts{grid-template-columns:1fr 1fr 1fr;margin-top:56px}
+ .facts b{font-size:22px}.facts span{font-size:12px;line-height:1.4;display:block}
+ .sv,.wk,.ct{padding:84px 0}.qb{padding:80px 0}
+ .svh{margin-bottom:40px}
+ .grid{grid-template-columns:1fr}
+ .it,.it:not(:nth-child(3n+1)){padding:28px 0;border-left:0}
+ .wkg{grid-template-columns:1fr 1fr}.wkg figure:first-child{grid-column:span 2;aspect-ratio:4/5}
+ form{padding:28px 22px}.row{grid-template-columns:1fr}
+ .ft{flex-direction:column}.fb{flex-direction:column;gap:8px}
+ footer{padding-bottom:110px}
+ .cb{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:10px;right:10px;bottom:10px;z-index:50}
+ .cb a{padding:16px;text-align:center;font:600 13px M;letter-spacing:.1em;text-transform:uppercase;border-radius:2px}
+ .cb a:first-child{background:var(--gold);color:var(--ink)}
+ .cb a:last-child{background:var(--ink);color:var(--paper);border:1px solid rgba(244,242,238,.2)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header><div class="w hd">
+ <a href="#" aria-label="Petra Polishing home"><img src="img/logo.png" alt="Petra Polishing"></a>
+ <nav><a href="#services">Services</a><a href="#work">Our work</a><a href="#quote">Get a quote</a></nav>
+ <a class="ph" href="tel:0459232444">0459 232 444</a>
+</div></header>
+
+<section class="hero"><div class="w">
+ <div class="hg">
+  <div>
+   <div class="loc">Concrete polishing, Cronulla</div>
+   <h1>Concrete benchtops, brought <em>back to life.</em></h1>
+   <p class="lede">Polishing, sealing and repairs for concrete benchtops, outdoor BBQs and custom concrete surfaces. Based in Cronulla, working across Sydney.</p>
+   <div class="cta"><a class="btn btn-g" href="tel:0459232444">Call 0459 232 444</a><a class="btn btn-o" href="#quote">Send photos for a quote</a></div>
+  </div>
+  <div class="hi"><img src="img/benchtop-island.jpg" alt="Polished concrete kitchen island benchtop"><span class="tag">Kitchen island, polished and sealed</span></div>
+ </div>
+ <div class="facts">
+  <div><b>Cronulla based</b><span>Servicing Sydney and surrounds</span></div>
+  <div><b>Benchtops and BBQs</b><span>Indoor and outdoor concrete</span></div>
+  <div><b>Built to last</b><span>Sealed and weather proofed</span></div>
+ </div>
+</div></section>
+
+<section class="sv" id="services"><div class="w">
+ <div class="svh">
+  <h2>Everything your concrete needs, <em>done by hand.</em></h2>
+  <p class="lede">From a dull kitchen bench to a weathered outdoor BBQ, we refinish, protect and repair concrete so it looks the way it did the day it was poured.</p>
+ </div>
+ <div class="grid">
+  <div class="it"><h3>Polishing</h3><p>Concrete benchtops and kitchens brought back to a smooth, even finish.</p></div>
+  <div class="it"><h3>Sealing</h3><p>Sealed against stains, spills and everyday wear, so the finish holds.</p></div>
+  <div class="it"><h3>Weather proofing</h3><p>Outdoor BBQs and surfaces protected from sun, rain and salt air.</p></div>
+  <div class="it"><h3>Restoration</h3><p>Tired, stained or faded concrete refinished and restored.</p></div>
+  <div class="it"><h3>Cracks and chips</h3><p>Repairs to cracks, chips and edges, blended back into the surface.</p></div>
+  <div class="it"><h3>Custom surfaces</h3><p>Polishing for custom concrete pieces and outdoor kitchens.</p></div>
+ </div>
+</div></section>
+
+<section class="wk" id="work"><div class="w">
+ <h2>Recent <em>work.</em></h2>
+ <div class="wkg">
+  <figure><img src="img/benchtop-wipe.jpg" alt="Concrete kitchen benchtop after polishing"><figcaption>Kitchen benchtop, Sydney</figcaption></figure>
+  <figure><img src="img/polishing.jpg" alt="Polishing a concrete benchtop by hand"><figcaption>Hand polished, start to finish</figcaption></figure>
+  <figure><img src="img/benchtop-finish.jpg" alt="Finished polished concrete benchtop"><figcaption>The finished surface</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="qb"><div class="w qbg">
+ <div>
+  <h2>Send us a photo. <em>We'll do the rest.</em></h2>
+  <p class="lede">No need to book a visit to find out what it'll cost. A couple of photos is usually enough to quote.</p>
+ </div>
+ <ol class="steps">
+  <li><div><b>Send a few photos</b><span>Of the benchtop, BBQ or surface and any damage.</span></div></li>
+  <li><div><b>Get a clear quote</b><span>We'll tell you what it needs and what it costs.</span></div></li>
+  <li><div><b>We polish and seal</b><span>Finished, sealed and ready to use.</span></div></li>
+ </ol>
+</div></section>
+
+<section class="ct" id="quote"><div class="w ctg">
+ <div>
+  <h2>Get a <em>quote.</em></h2>
+  <p class="lede" style="margin-top:22px">Call, message or send the form. We'll get back to you quickly.</p>
+  <div class="lines">
+   <a href="tel:0459232444"><span>Call</span><b>0459 232 444</b></a>
+   <a href="https://www.instagram.com/petra_polishing/"><span>Instagram</span><b>@petra_polishing</b></a>
+   <div><span>Based in</span><b>Cronulla, Sydney NSW</b></div>
+  </div>
+ </div>
+ <form onsubmit="return false">
+  <h3>Request a quote</h3><p>Tell us what needs doing and add a photo or two.</p>
+  <div class="row"><div><label>Name</label><input placeholder="Your name"></div><div><label>Phone</label><input placeholder="04xx xxx xxx"></div></div>
+  <div class="row"><div><label>Suburb</label><input placeholder="e.g. Cronulla"></div><div><label>What is it?</label><select><option>Kitchen benchtop</option><option>Outdoor BBQ</option><option>Custom surface</option><option>Repair</option></select></div></div>
+  <label>Details</label><textarea placeholder="Size, condition, anything we should know"></textarea>
+  <div class="up">Add photos</div>
+  <button class="btn btn-d" type="submit">Send for a quote</button>
+ </form>
+</div></section>
+
+<footer><div class="w">
+ <div class="ft">
+  <img src="img/logo.png" alt="Petra Polishing">
+  <div><b>Petra Polishing</b><br>Concrete benchtops, BBQs and custom surfaces<br>Cronulla, servicing Sydney</div>
+  <div><a href="tel:0459232444"><b>0459 232 444</b></a><br><a href="https://www.instagram.com/petra_polishing/">@petra_polishing</a></div>
+ </div>
+ <div class="fb"><span>Quality finishes. Attention to detail. Built to last.</span><span>Concept by Latitude Marketing</span></div>
+</div></footer>
+
+<div class="cb"><a href="tel:0459232444">Call</a><a href="#quote">Get a quote</a></div>
+</body></html>
