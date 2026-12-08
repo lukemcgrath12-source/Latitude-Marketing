@@ -1,227 +1,1052 @@
-<!doctype html>
-<html lang="en-AU"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+<html lang="en-AU">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Petra Polishing | Concrete Benchtop Polishing, Cronulla</title>
 <meta name="description" content="Polishing, sealing and repairs for concrete benchtops, outdoor BBQs and custom concrete surfaces. Based in Cronulla, servicing Sydney. Call 0459 232 444.">
+
+
+<meta name="theme-color" content="#1A1816">
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"></noscript>
+
+
 <style>
-@font-face{font-family:C;font-weight:500;src:url(/preview/petra-polishing/fonts/cormorant-garamond-latin-500-normal.woff2)}
-@font-face{font-family:C;font-weight:600;src:url(/preview/petra-polishing/fonts/cormorant-garamond-latin-600-normal.woff2)}
-@font-face{font-family:C;font-weight:500;font-style:italic;src:url(/preview/petra-polishing/fonts/cormorant-garamond-latin-500-italic.woff2)}
-@font-face{font-family:M;font-weight:400;src:url(/preview/petra-polishing/fonts/manrope-latin-400-normal.woff2)}
-@font-face{font-family:M;font-weight:500;src:url(/preview/petra-polishing/fonts/manrope-latin-500-normal.woff2)}
-@font-face{font-family:M;font-weight:600;src:url(/preview/petra-polishing/fonts/manrope-latin-600-normal.woff2)}
-@font-face{font-family:M;font-weight:700;src:url(/preview/petra-polishing/fonts/manrope-latin-700-normal.woff2)}
-:root{--ink:#0F0E0D;--coal:#191715;--coal2:#221F1C;--stone:#E3DFD8;--stone2:#D6D1C8;--paper:#F4F2EE;--gold:#B8955A;--gold-l:#D9C08F;--txt:#1C1A17;--mut:#6C6860;--ln:rgba(28,26,23,.12);--dln:rgba(244,242,238,.12);--e:cubic-bezier(.2,.7,.2,1)}
+/* =========================================================
+   LPS v3: calm, rounded, panel-based layout (Forma-inspired,
+   built from scratch in the LPS palette)
+   ========================================================= */
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:M,Arial,sans-serif;color:var(--txt);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden;font-size:16px;line-height:1.7}
-a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
-.w{max-width:1240px;margin:0 auto;padding:0 48px}
-h1,h2,h3{font-family:C;font-weight:500;letter-spacing:-.01em;line-height:1.02}
-h2{font-size:58px}
-h2 em,h1 em{font-style:italic;color:var(--gold)}
-.lede{font-size:18px;color:var(--mut);max-width:540px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:18px 28px;font:600 13px M;letter-spacing:.14em;text-transform:uppercase;border-radius:2px;transition:background .25s var(--e),color .25s var(--e),transform .25s var(--e)}
-.btn:hover{transform:translateY(-2px)}
-.btn:focus-visible{outline:2px solid var(--gold-l);outline-offset:3px}
-.btn-g{background:var(--gold);color:var(--ink)}
-.btn-g:hover{background:var(--gold-l)}
-.btn-o{border:1px solid rgba(244,242,238,.3);color:var(--paper)}
-.btn-o:hover{background:rgba(244,242,238,.08)}
-.btn-d{background:var(--ink);color:var(--paper)}
-.btn-d:hover{background:var(--coal2)}
-
-/* header */
-header{position:absolute;top:0;left:0;right:0;z-index:20}
-.hd{display:flex;align-items:center;justify-content:space-between;height:96px}
-.hd img{height:58px;width:auto}
-.hd nav{display:flex;gap:38px;font:500 13px M;letter-spacing:.08em;color:rgba(244,242,238,.72)}
-.hd nav a:hover{color:var(--paper)}
-.hd .ph{font:600 14px M;letter-spacing:.06em;color:var(--paper);border-bottom:1px solid var(--gold);padding-bottom:3px}
-
-/* hero */
-.hero{background:var(--ink);color:var(--paper);padding:150px 0 110px;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 30%,rgba(184,149,90,.14),transparent 60%)}
-.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:center;position:relative}
-.loc{font:500 13px M;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-l);margin-bottom:28px}
-.hero h1{font-size:84px}
-.hero .lede{color:rgba(244,242,238,.7);margin:30px 0 42px}
-.cta{display:flex;gap:14px;flex-wrap:wrap}
-.hi{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.7)}
-.hi img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.hi .tag{position:absolute;left:20px;bottom:20px;background:rgba(15,14,13,.78);backdrop-filter:blur(8px);color:var(--paper);font:500 13px M;padding:10px 16px;border-radius:2px}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:90px;border-top:1px solid var(--dln);position:relative}
-.facts div{padding:26px 0 0}
-.facts b{display:block;font:500 30px C;color:var(--paper)}
-.facts span{font-size:14px;color:rgba(244,242,238,.58)}
-
-/* services */
-.sv{padding:130px 0;background:var(--paper)}
-.svh{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:end;margin-bottom:70px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ln)}
-.it{padding:38px 34px 42px 0;border-bottom:1px solid var(--ln)}
-.it:not(:nth-child(3n+1)){padding-left:34px;border-left:1px solid var(--ln)}
-.it h3{font-size:31px;margin-bottom:12px}
-.it p{font-size:15px;color:var(--mut)}
-
-/* work */
-.wk{background:var(--stone);padding:130px 0}
-.wkg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:60px}
-.wkg figure{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:3/4}
-.wkg img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--e)}
-.wkg figure:hover img{transform:scale(1.03)}
-.wkg figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 20px 18px;background:linear-gradient(transparent,rgba(15,14,13,.72));color:var(--paper);font:500 14px M}
-
-/* quote band */
-.qb{background:var(--coal);color:var(--paper);padding:110px 0}
-.qbg{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
-.qb .lede{color:rgba(244,242,238,.66);margin-top:24px}
-.steps{list-style:none;counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;padding:22px 0;border-bottom:1px solid var(--dln)}
-.steps li:first-child{border-top:1px solid var(--dln)}
-.steps li:before{content:counter(s,decimal-leading-zero);font:500 22px C;color:var(--gold)}
-.steps b{display:block;font:600 16px M;margin-bottom:4px}
-.steps span{font-size:14px;color:rgba(244,242,238,.6)}
-
-/* contact */
-.ct{padding:130px 0;background:var(--paper)}
-.ctg{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px}
-.lines{margin-top:40px;border-top:1px solid var(--ln)}
-.lines a,.lines div{display:flex;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--ln);font-size:15px}
-.lines span{color:var(--mut)}
-.lines b{font-weight:600}
-.lines a:hover b{color:var(--gold)}
-form{background:#fff;padding:44px;border:1px solid var(--ln);border-radius:4px;box-shadow:0 30px 70px -40px rgba(28,26,23,.25)}
-form h3{font-size:34px;margin-bottom:6px}
-form p{font-size:14px;color:var(--mut);margin-bottom:26px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-label{display:block;font:600 11px M;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:18px 0 8px}
-input,select,textarea{width:100%;font:400 15px M;padding:14px 0;border:0;border-bottom:1px solid var(--stone2);background:transparent;color:var(--txt);outline:none;border-radius:0}
-input:focus,select:focus,textarea:focus{border-color:var(--gold)}
-textarea{min-height:90px;resize:vertical}
-.up{margin-top:22px;border:1px dashed var(--stone2);padding:18px;text-align:center;font-size:14px;color:var(--mut);border-radius:2px}
-form .btn{width:100%;margin-top:26px}
-
-footer{background:var(--ink);color:rgba(244,242,238,.6);padding:70px 0 40px;font-size:14px}
-.ft{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;padding-bottom:40px;border-bottom:1px solid var(--dln)}
-.ft img{height:70px;width:auto}
-.ft div{line-height:2}
-.ft b{color:var(--paper);font-weight:600}
-.fb{display:flex;justify-content:space-between;padding-top:26px;font-size:13px}
-
-.cb{display:none}
-@media(max-width:900px){
- .w{padding:0 22px}
- .hd{height:84px}.hd img{height:56px}.hd nav{display:none}
- .hero{padding:110px 0 70px}
- .hg,.svh,.qbg,.ctg{grid-template-columns:1fr;gap:40px}
- .hero h1{font-size:46px;text-wrap:balance}
- h2{font-size:42px}
- .facts{grid-template-columns:1fr 1fr 1fr;margin-top:56px}
- .facts b{font-size:22px}.facts span{font-size:12px;line-height:1.4;display:block}
- .sv,.wk,.ct{padding:84px 0}.qb{padding:80px 0}
- .svh{margin-bottom:40px}
- .grid{grid-template-columns:1fr}
- .it,.it:not(:nth-child(3n+1)){padding:28px 0;border-left:0}
- .wkg{grid-template-columns:1fr 1fr}.wkg figure:first-child{grid-column:span 2;aspect-ratio:4/5}
- form{padding:28px 22px}.row{grid-template-columns:1fr}
- .ft{flex-direction:column}.fb{flex-direction:column;gap:8px}
- footer{padding-bottom:110px}
- .cb{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:10px;right:10px;bottom:10px;z-index:50}
- .cb a{padding:16px;text-align:center;font:600 13px M;letter-spacing:.1em;text-transform:uppercase;border-radius:2px}
- .cb a:first-child{background:var(--gold);color:var(--ink)}
- .cb a:last-child{background:var(--ink);color:var(--paper);border:1px solid rgba(244,242,238,.2)}
+:root{
+  --teal:#1A1816;--teal-2:#2A2622;--sea:#B8955A;--sea-dk:#9A7A42;--mint:#D9C08F;--mint-2:#F3EEE4;
+  --panel:#F3F0EB;--panel-2:#E7E2D9;--white:#fff;
+  --ink:#151412;--mid:#615C55;--faint:#9A948B;--line:#E0DAD0;
+  --sans:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --r-lg:28px;--r-md:20px;--r-sm:14px;
+  --spring:cubic-bezier(.22,1,.36,1);
+  --gut:12px;
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head>
+@media(min-width:900px){:root{--gut:16px}}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:var(--sans);color:var(--ink);background:#fff;line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--mint);color:var(--teal)}
+:focus-visible{outline:2px solid var(--sea);outline-offset:3px;border-radius:6px}
+
+.wrap{max-width:1440px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gut)}
+.inner{max-width:1376px;margin:0 auto}
+.pad{padding-left:20px;padding-right:20px}
+@media(min-width:700px){.pad{padding-left:16px;padding-right:16px}}
+
+/* ---------- TYPE ---------- */
+h1,h2,h3,h4{font-weight:600;letter-spacing:-.045em;line-height:1.02;color:var(--ink)}
+h1 em,h2 em,h3 em{font-style:normal}
+.dot{color:var(--sea)}
+.h-xl{font-size:clamp(42px,6.2vw,92px);letter-spacing:-.055em;line-height:.96}
+.h-lg{font-size:clamp(34px,4.6vw,66px);letter-spacing:-.05em}
+.h-md{font-size:clamp(26px,2.6vw,38px)}
+.lead{font-size:clamp(16px,1.25vw,19px);color:var(--mid);line-height:1.65;max-width:48ch}
+.muted{color:var(--mid)}
+.k{font-size:12.5px;color:var(--faint);letter-spacing:0}
+
+/* ---------- BUTTONS ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:14px;padding:14px 22px;font-weight:600;font-size:15px;letter-spacing:-.01em;line-height:1;transition:transform .5s var(--spring),background-color .3s ease,opacity .3s ease;white-space:nowrap}
+.btn svg{width:16px;height:16px;flex-shrink:0;transition:transform .5s var(--spring)}
+.btn:hover{transform:translateY(-2px)}
+.btn:hover svg{transform:translate(2px,-2px)}
+.btn:active{transform:scale(.97)}
+.btn-sea{background:var(--sea-dk);color:#fff}.btn-sea:hover{background:var(--sea)}
+.btn-teal{background:var(--teal);color:#fff}.btn-teal:hover{background:var(--teal-2)}
+.btn-white{background:#fff;color:var(--teal)}.btn-white:hover{background:var(--mint-2)}
+.btn-ghost{background:transparent;color:var(--teal);box-shadow:inset 0 0 0 1px rgba(21,20,18,.22)}.btn-ghost:hover{background:rgba(21,20,18,.05)}
+.btn-ghost-w{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}.btn-ghost-w:hover{background:rgba(255,255,255,.08)}
+.ulink{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--ink);transition:opacity .3s ease}
+.ulink span{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1.5px no-repeat;padding-bottom:2px;transition:background-size .5s var(--spring)}
+.ulink svg{width:15px;height:15px;transition:transform .5s var(--spring)}
+.ulink:hover span{background-size:40% 1.5px}
+.ulink:hover svg{transform:translateX(4px)}
+.ulink:active{opacity:.7}
+.center{text-align:center}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ---------- NAV ---------- */
+.navwrap{position:fixed;top:10px;left:0;right:0;z-index:60;padding:0 var(--gut);transition:transform .6s var(--spring)}
+.navwrap.hide{transform:translateY(-130%)}
+.navbar{max-width:1376px;margin:0 auto;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:20px;padding:8px 8px 8px 8px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 1px 0 rgba(21,20,18,.05),0 10px 30px -12px rgba(21,20,18,.18)}
+.nav-logo{display:flex;align-items:center;background:var(--teal);border-radius:13px;padding:10px 14px;transition:transform .5s var(--spring)}
+.nav-logo:hover{transform:scale(1.03)}.nav-logo:active{transform:scale(.97)}
+.nav-logo img{height:24px;width:auto}
+.nav-links{display:none;gap:30px;font-size:14.5px;font-weight:500}
+.nav-links a{position:relative;padding:6px 0;transition:color .3s ease}
+.nav-links a:after{content:'';position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--sea);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--spring)}
+.nav-links a:hover{color:var(--sea-dk)}.nav-links a:hover:after,.nav-links a.on:after{transform:scaleX(1)}
+.nav-right{display:none;align-items:center;gap:10px}
+.nav-pill{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border-radius:999px;padding:9px 14px;font-size:13px;font-weight:500;color:var(--teal);transition:background-color .3s ease}
+.nav-pill:hover{background:var(--panel-2)}
+.nav-pill i{width:7px;height:7px;border-radius:50%;background:var(--sea);box-shadow:0 0 0 0 rgba(184,149,90,.5);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(184,149,90,0)}100%{box-shadow:0 0 0 0 rgba(184,149,90,0)}}
+.menu-btn{display:inline-flex;align-items:center;gap:10px;background:var(--panel);border-radius:13px;padding:12px 16px;font-size:14px;font-weight:600;color:var(--teal)}
+.menu-btn span{width:16px;height:2px;background:currentColor;position:relative}
+.menu-btn span:before{content:'';position:absolute;left:0;right:0;top:-5px;height:2px;background:currentColor}
+@media(min-width:1060px){.nav-links,.nav-right{display:flex}.menu-btn{display:none}}
+
+.sheet-layer{position:fixed;inset:0;z-index:80;pointer-events:none}
+.sheet-bd{position:absolute;inset:0;background:rgba(21,20,18,.35);opacity:0;transition:opacity .4s ease}
+.sheet{position:absolute;top:10px;right:10px;left:10px;background:#fff;border-radius:22px;padding:18px;transform:translateY(-110%);transition:transform .6s var(--spring);box-shadow:0 30px 60px -20px rgba(21,20,18,.35)}
+.sheet-layer.open{pointer-events:auto}.sheet-layer.open .sheet-bd{opacity:1}.sheet-layer.open .sheet{transform:none}
+.sheet-top{display:flex;justify-content:space-between;align-items:center}
+.sheet-close{width:44px;height:44px;border-radius:12px;background:var(--panel);font-size:24px;color:var(--teal)}
+.sheet-nav{display:flex;flex-direction:column;margin:16px 0}
+.sheet-nav a{display:flex;justify-content:space-between;align-items:baseline;padding:13px 4px;border-bottom:1px solid var(--line);font-size:24px;font-weight:600;letter-spacing:-.04em;color:var(--teal)}
+.sheet-nav a i{font-style:normal;font-size:12px;color:var(--faint);letter-spacing:0}
+.sheet-nav a:active{color:var(--sea)}
+.sheet-foot .btn{width:100%;justify-content:center}
+
+/* ---------- OPENING SCREEN ---------- */
+.hold{position:fixed;inset:0;z-index:9999;background:var(--teal);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform 1s cubic-bezier(.76,0,.24,1)}
+.hold.exit{transform:translateY(-100%)}
+.hold-logo{width:min(60vw,340px);opacity:0;transform:translateY(12px);animation:hLogo .9s var(--spring) .1s forwards}
+.hold-line{width:min(60vw,340px);height:2px;background:rgba(255,255,255,.12);margin-top:28px;overflow:hidden}
+.hold-line i{display:block;height:100%;background:var(--mint);transform:scaleX(0);transform-origin:left;animation:hLine 1s cubic-bezier(.65,0,.35,1) .45s forwards}
+@keyframes hLogo{to{opacity:1;transform:none}}
+@keyframes hLine{to{transform:scaleX(1)}}
+
+/* ---------- SECTIONS ---------- */
+.sec{padding:96px 0}
+@media(min-width:900px){.sec{padding:140px 0}}
+.sec-tight{padding:64px 0}
+.sec-head{display:grid;gap:18px;margin-bottom:44px;align-items:end}
+@media(min-width:900px){.sec-head{grid-template-columns:1.3fr .7fr;gap:60px;margin-bottom:60px}.sec-head .lead{justify-self:end;font-size:16px}}
+.panel{background:var(--panel);border-radius:var(--r-lg)}
+
+/* ---------- HERO (home + inner) ---------- */
+.hero{padding-top:88px}
+@media(min-width:900px){.hero{padding-top:96px}}
+.hero-grid{display:grid;gap:var(--gut)}
+@media(min-width:960px){.hero-grid{grid-template-columns:1.06fr 1fr;min-height:calc(100svh - 112px)}.hero-grid.short{min-height:min(640px,calc(100svh - 112px))}}
+.hero-media{position:relative;border-radius:var(--r-lg);overflow:hidden;background:var(--panel-2);min-height:360px}
+.hero-media video,.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-media:after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(21,20,18,.35),transparent 45%);pointer-events:none}
+.hero-tag{position:absolute;left:18px;bottom:18px;z-index:2;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-radius:14px;padding:10px 14px;font-size:13px;color:var(--teal)}
+.hero-tag b{font-weight:700}
+.hero-tag i{width:8px;height:8px;border-radius:50%;background:var(--sea);animation:pulse 2.2s infinite}
+.hero-panel{background:var(--panel);border-radius:var(--r-lg);padding:40px 24px 30px;display:flex;flex-direction:column;justify-content:center}
+@media(min-width:960px){.hero-panel{padding:64px 60px 44px}}
+.hero-panel .lead{margin-top:24px}
+.hero-panel .cta-row{margin-top:32px}
+.hero-foot{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13.5px;font-weight:500}
+.hero-foot a{transition:color .3s ease}.hero-foot a:hover{color:var(--sea-dk)}
+.hero-foot span{color:var(--faint);font-weight:400}
+.crumb{display:flex;gap:8px;font-size:13px;color:var(--faint);margin-bottom:26px}
+.crumb a{transition:color .3s ease}.crumb a:hover{color:var(--sea-dk)}
+.hero-solo .hero-panel{min-height:auto;padding-top:56px;padding-bottom:56px}
+
+/* ---------- SERVICE CARDS ---------- */
+.scards{display:grid;gap:var(--gut)}
+@media(min-width:760px){.scards{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.scards{grid-template-columns:repeat(12,1fr)}.scards .sc{grid-column:span 4}.scards .sc:nth-child(n+4){grid-column:span 3;min-height:480px}}
+.sc{position:relative;border-radius:var(--r-lg);overflow:hidden;min-height:460px;display:flex;flex-direction:column;justify-content:space-between;padding:26px;color:#fff;isolation:isolate;transition:transform .6s var(--spring)}
+@media(min-width:1100px){.sc{min-height:520px}}
+
+.sc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--spring)}
+
+.sc:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(12,11,10,.88) 0%,rgba(12,11,10,.45) 32%,rgba(12,11,10,0) 58%),linear-gradient(to bottom,rgba(12,11,10,.35),rgba(12,11,10,0) 22%)}
+.sc-n{display:flex;align-items:center;gap:14px;font-size:12.5px;opacity:.9}
+.sc-n:after{content:'';height:1px;width:46%;background:currentColor;opacity:.45}
+.sc h3{color:inherit;font-size:clamp(28px,2.4vw,36px);margin-bottom:12px}
+.sc p{font-size:15px;line-height:1.6;opacity:.86;max-width:34ch}
+.sc-l{display:inline-block;margin-top:16px;font-size:14px;font-weight:600}
+.sc-go{position:absolute;right:0;bottom:0;width:74px;height:74px;background:#fff;border-top-left-radius:24px;display:flex;align-items:center;justify-content:center}
+.sc-go span{width:46px;height:46px;border-radius:50%;background:var(--sea-dk);display:flex;align-items:center;justify-content:center;transition:transform .5s var(--spring)}
+.sc-go svg{width:16px;height:16px;stroke:#fff}
+
+.sc.feat{background:var(--sea);color:var(--teal)}
+.sc.feat:before{display:none}
+.sc.feat>img{position:absolute;inset:auto 0 0 18%;width:82%;height:52%;border-top-left-radius:22px;z-index:0}
+.sc.feat .sc-top{position:relative;z-index:1}
+.sc.feat h3{margin-top:30px}
+.sc.feat p{opacity:.85}
+.sc-body{position:relative;z-index:1;padding-right:54px}
+
+/* ---------- FEATURED WORK ---------- */
+.fw{position:relative;border-radius:var(--r-lg);overflow:hidden;min-height:680px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:28px 22px 22px;isolation:isolate}
+@media(min-width:900px){.fw{min-height:760px;padding:52px 48px 40px}}
+.fw-img{position:absolute;inset:0;z-index:-2}
+.fw-img video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity 1s ease,transform 2s var(--spring)}
+.fw-img video.on{opacity:1;transform:none}
+.fw:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(12,11,10,.5),rgba(12,11,10,0) 30%,rgba(12,11,10,0) 50%,rgba(12,11,10,.82))}
+.fw-top{display:grid;gap:14px}
+@media(min-width:900px){.fw-top{grid-template-columns:1fr 1fr;align-items:start}.fw-top p{justify-self:end;text-align:right;max-width:44ch}}
+.fw h2{color:#fff}
+.fw-top p{font-size:15px;opacity:.88}
+.fw-cur h3{color:#fff;font-size:clamp(26px,2.8vw,40px)}
+.fw-cur p{font-size:15px;opacity:.85;max-width:46ch;margin-top:8px;min-height:3.2em}
+.fw-tabs{display:grid;gap:0;margin-top:30px}
+@media(min-width:700px){.fw-tabs{grid-template-columns:repeat(4,1fr);gap:22px}}
+.fw-tab{text-align:left;color:#fff;padding:14px 0 6px;border-top:1px solid rgba(255,255,255,.3);position:relative;transition:opacity .3s ease}
+.fw-tab:before{content:'';position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--mint);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--spring)}
+.fw-tab.on:before{transform:scaleX(1)}
+.fw-tab small{display:block;font-size:12px;opacity:.7}
+.fw-tab b{display:block;font-weight:500;font-size:15.5px;margin-top:2px}
+.fw-tab:not(.on){opacity:.7}.fw-tab:hover{opacity:1}
+.fw-tab svg{position:absolute;right:0;top:16px;width:16px;height:16px;stroke:#fff;transition:transform .5s var(--spring)}
+.fw-tab:hover svg{transform:translate(2px,-2px)}
+.after-link{margin-top:28px;text-align:center}
+
+/* ---------- COLLAB (mosaic + points) ---------- */
+.collab{display:grid;gap:44px}
+@media(min-width:1000px){.collab{grid-template-columns:.85fr 1fr;gap:80px;align-items:center}}
+.mosaic{display:grid;grid-template-columns:1.25fr 1fr;gap:var(--gut)}
+.mosaic div{display:grid;gap:var(--gut);align-content:start}
+.mosaic div:last-child{margin-top:48px}
+.mosaic img{width:100%;border-radius:var(--r-md);object-fit:cover}
+.mosaic div:first-child img:first-child{aspect-ratio:1/.97}.mosaic div:first-child img:last-child{aspect-ratio:1/1.05}
+.mosaic div:last-child img{aspect-ratio:.82/1}
+.points{display:grid;gap:0;margin-top:40px}
+@media(min-width:640px){.points{grid-template-columns:1fr 1fr;column-gap:26px}}
+.pt{border-top:1px solid var(--line);padding:22px 0 26px}
+.pt span{font-size:12px;font-weight:600;color:var(--sea-dk)}
+.pt h3{font-size:clamp(22px,2vw,30px);margin:8px 0 8px}
+.pt p{font-size:15px;color:var(--mid);line-height:1.6}.builders{margin-top:28px;border-top:1px solid var(--line);padding-top:22px}.builders span{display:block;font-size:12px;font-weight:600;color:var(--sea-dk);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}.builders ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0}.builders li{font-size:14px;font-weight:500;color:var(--teal);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+
+/* ---------- PROCESS ---------- */
+.steps{display:grid;gap:0}
+@media(min-width:700px){.steps{grid-template-columns:repeat(2,1fr);column-gap:22px}}
+@media(min-width:1100px){.steps{grid-template-columns:repeat(var(--n,4),1fr)}}
+.step{border-top:1px solid var(--line);padding:18px 0 34px}
+.step b{display:block;font-weight:500;font-size:clamp(40px,3.6vw,56px);letter-spacing:-.05em;line-height:1;color:var(--sea)}
+.step h3{font-size:clamp(22px,2vw,30px);margin:18px 0 10px}
+.step p{font-size:15px;color:var(--mid);line-height:1.6;max-width:32ch}
+
+/* ---------- REVIEWS ---------- */
+.rev{display:grid;gap:var(--gut)}
+@media(min-width:960px){.rev{grid-template-columns:1fr 1fr}}
+.rev-img{border-radius:var(--r-lg);overflow:hidden;min-height:340px;position:relative}
+.rev-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rev-q{background:var(--mint-2);border-radius:var(--r-lg);padding:36px 28px;display:flex;flex-direction:column;justify-content:center}
+@media(min-width:960px){.rev-q{padding:48px 46px}}
+.rev-q .qm{font-size:64px;line-height:.6;color:var(--sea);font-weight:700;height:30px}
+.rev-q blockquote{font-size:clamp(18px,1.6vw,23px);line-height:1.55;color:var(--ink);letter-spacing:-.01em;margin:20px 0 26px}
+.rev-q figcaption b{display:block;font-weight:600}
+.rev-q figcaption span{font-size:13px;color:var(--faint)}
+.rev-slide{display:none}.rev-slide.on{display:block}
+.rev-nav{display:flex;gap:8px;justify-content:center;margin-top:18px}
+.rev-nav button{width:46px;height:46px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);font-size:18px;color:var(--teal);transition:background-color .3s ease,transform .4s var(--spring)}
+.rev-nav button:hover{background:var(--panel)}.rev-nav button:active{transform:scale(.94)}
+
+/* ---------- AREAS + MAP ---------- */
+.areas{display:grid;gap:30px;padding:32px 22px}
+@media(min-width:960px){.areas{grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center;padding:52px 56px}}
+.areas .lead{margin:20px 0 26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips a,.chips span{display:inline-flex;align-items:center;background:#fff;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:500;color:var(--teal);transition:background-color .3s ease,transform .4s var(--spring)}
+.chips a:hover{background:var(--mint-2);transform:translateY(-2px)}.chips a:active{transform:scale(.96)}
+.chips.on-white a,.chips.on-white span{background:var(--panel)}
+.map{border-radius:var(--r-md);overflow:hidden;min-height:340px;height:100%;background:var(--panel-2);box-shadow:inset 0 0 0 1px rgba(21,20,18,.08)}
+@media(min-width:960px){.map{min-height:440px}}
+.map .leaflet-container{font-family:var(--sans)}
+.pin{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--teal);box-shadow:0 6px 16px -4px rgba(21,20,18,.5);display:flex;align-items:center;justify-content:center}
+.pin:after{content:'';width:10px;height:10px;border-radius:50%;background:var(--mint)}
+.leaflet-tooltip.pin-tip{background:var(--teal);color:#fff;border:0;border-radius:10px;font-weight:600;font-size:13px;padding:6px 10px;box-shadow:none}
+.leaflet-tooltip.pin-tip:before{display:none}
+
+/* ---------- CREDS ---------- */
+.creds{display:grid;gap:0}
+@media(min-width:700px){.creds{grid-template-columns:repeat(2,1fr);column-gap:22px}}
+@media(min-width:1100px){.creds{grid-template-columns:repeat(4,1fr)}}
+.cr{border-top:1px solid var(--line);padding:20px 0 30px}
+.cr span{font-size:12.5px;color:var(--faint)}
+.cr b{display:block;font-weight:600;font-size:clamp(22px,2vw,28px);letter-spacing:-.04em;margin:6px 0 10px;color:var(--teal)}
+.cr a{font-size:14px;font-weight:600;color:var(--sea-dk);transition:opacity .3s ease}.cr a:hover{opacity:.7}
+.cr p{font-size:14px;color:var(--mid)}
+
+/* ---------- FAQ ---------- */
+.faqg{display:grid;gap:36px}
+@media(min-width:960px){.faqg{grid-template-columns:.75fr 1fr;gap:60px}}
+.faqg .lead{margin:20px 0 26px}
+.faq{border-top:1px solid var(--line)}
+.fq{border-bottom:1px solid var(--line)}
+.fq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;padding:22px 2px;font-size:clamp(16px,1.3vw,18.5px);font-weight:500;letter-spacing:-.01em;color:var(--ink);transition:color .3s ease}
+.fq-q:after{content:'+';font-size:26px;font-weight:300;color:var(--sea);line-height:1;transition:transform .5s var(--spring)}
+.fq-q:hover,.fq.open .fq-q{color:var(--sea-dk)}
+.fq.open .fq-q:after{transform:rotate(45deg)}
+.fq-a{max-height:0;overflow:hidden;transition:max-height .5s var(--spring)}
+.fq-a p{padding:0 40px 24px 2px;color:var(--mid);font-size:15.5px;line-height:1.7}
+.fq-a a{color:var(--sea-dk);font-weight:600}
+
+/* ---------- CONTACT ---------- */
+.contact{display:grid;gap:var(--gut)}
+@media(min-width:960px){.contact{grid-template-columns:1fr 1fr}}
+.c-img{position:relative;border-radius:var(--r-lg);overflow:hidden;min-height:460px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:30px 26px;isolation:isolate}
+@media(min-width:960px){.c-img{padding:44px 40px}}
+.c-img>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.c-img:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(14,13,12,.9),rgba(14,13,12,.15) 70%)}
+.c-img h2{color:#fff}
+.c-img p{opacity:.88;margin-top:16px;max-width:40ch;font-size:16px}
+.c-list{display:grid;gap:2px;margin-top:26px;font-size:14.5px}
+.c-list a,.c-list div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid rgba(255,255,255,.2);transition:opacity .3s ease}
+.c-list a:hover{opacity:.75}
+.c-list span{opacity:.7}
+.c-form{background:var(--panel);border-radius:var(--r-lg);padding:34px 24px}
+@media(min-width:960px){.c-form{padding:46px 44px}}
+.c-form h2{font-size:clamp(28px,2.8vw,40px)}
+.c-form .sub{color:var(--mid);font-size:15px;margin-top:10px}
+.qf-g{display:grid;gap:4px 24px;margin-top:26px}
+@media(min-width:640px){.qf-g{grid-template-columns:1fr 1fr}.qf-w{grid-column:1/-1}}
+.qf-f{display:block}
+.qf-f span{display:block;font-size:12.5px;color:var(--faint);padding-top:14px}
+.qf-f em{font-style:normal;opacity:.8}
+.qf-f input,.qf-f select,.qf-f textarea{width:100%;background:transparent;border:0;border-bottom:1px solid #D8D1C5;padding:8px 0 12px;font:inherit;font-size:16px;color:var(--ink);border-radius:0;outline:0;transition:border-color .3s ease;-webkit-appearance:none;appearance:none}
+.qf-f select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230B384D' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") right 4px center no-repeat}
+.qf-f textarea{resize:vertical;min-height:84px}
+.qf-f input:focus,.qf-f select:focus,.qf-f textarea:focus{border-bottom-color:var(--sea)}
+.qf-n{font-size:12.5px;color:var(--faint);margin-top:18px}
+.qf-n a{text-decoration:underline}
+.qf-btn{margin-top:22px}
+#formStatus{display:none;padding:14px 16px;border-radius:12px;margin-top:14px;font-size:14.5px}
+
+/* ---------- INSTAGRAM ---------- */
+.igg{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gut)}
+@media(min-width:900px){.igg{grid-template-columns:repeat(4,1fr)}}
+.igp{border-radius:var(--r-md);overflow:hidden;aspect-ratio:1;display:block}
+.igp img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--spring)}
+.igp:hover img{transform:scale(1.05)}
+
+/* ---------- SPLIT ROW (service / area detail) ---------- */
+.split{display:grid;gap:36px}
+@media(min-width:960px){.split{grid-template-columns:1fr 1fr;gap:70px;align-items:center}.split.flip>:first-child{order:2}}
+.split-img{border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/4.6;max-height:720px}
+.split-img img{width:100%;height:100%;object-fit:cover}
+.ticks{list-style:none;margin-top:26px;border-top:1px solid var(--line)}
+.ticks li{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.ticks li:before{content:'';width:18px;height:18px;flex-shrink:0;margin-top:4px;border-radius:6px;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='8' fill='none' stroke='%230B384D' stroke-width='1.8'%3E%3Cpath d='M1 4l3 3 5-6'/%3E%3C/svg%3E") center no-repeat}
+.split .lead{margin-top:18px;max-width:none}
+.split .btn{margin-top:26px}
+.blocks{display:grid;gap:110px}
+.lbl{display:block;font-size:13px;color:var(--faint);margin-bottom:12px}
+
+/* ---------- PROJECT GRID ---------- */
+.pgrid{display:grid;gap:var(--gut)}
+@media(min-width:760px){.pgrid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.pgrid{grid-template-columns:repeat(3,1fr)}}
+.pc{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/5;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;isolation:isolate}
+.pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--spring)}
+.pc:hover img{transform:scale(1.05)}
+.pc:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(14,13,12,.88),rgba(14,13,12,0) 60%)}
+.pc small{font-size:12.5px;opacity:.75}
+.pc h3{color:#fff;font-size:24px;margin:4px 0 8px}
+.pc p{font-size:14.5px;opacity:.85;line-height:1.55}
+
+/* ---------- ROLES / CARDS ---------- */
+.cards2{display:grid;gap:var(--gut)}
+@media(min-width:800px){.cards2{grid-template-columns:1fr 1fr}}
+.card{background:var(--panel);border-radius:var(--r-lg);padding:30px 26px}
+@media(min-width:900px){.card{padding:40px}}
+.card small{display:inline-block;background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--sea-dk)}
+.card h3{font-size:clamp(28px,2.6vw,38px);margin:18px 0 12px}
+.card p{color:var(--mid)}
+
+/* ---------- FEATURE BAND (sea) ---------- */
+.band{background:var(--sea);border-radius:var(--r-lg);padding:36px 26px;display:grid;gap:24px;color:var(--teal)}
+@media(min-width:900px){.band{grid-template-columns:1fr auto;align-items:center;padding:52px 56px}}
+.band h2{color:var(--teal)}
+.band p{margin-top:10px;max-width:56ch;color:rgba(21,20,18,.82)}
+.band .btn-teal{justify-self:start}
+
+/* ---------- EMERGENCY HERO ---------- */
+.em-panel{background:var(--teal);color:#fff}
+.em-panel h1{color:#fff}
+.em-panel .lead{color:rgba(255,255,255,.8)}
+.em-live{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border-radius:999px;padding:8px 14px;font-size:13px;margin-bottom:24px;align-self:flex-start}
+.em-live i{width:8px;height:8px;border-radius:50%;background:var(--mint);animation:pulse 2.2s infinite}
+.em-call{display:inline-flex;align-items:center;gap:12px;background:var(--mint);color:var(--teal);border-radius:16px;padding:18px 24px;font-size:clamp(20px,2vw,26px);font-weight:700;letter-spacing:-.03em;margin-top:30px;align-self:flex-start;transition:transform .5s var(--spring)}
+.em-call:hover{transform:translateY(-2px)}.em-call:active{transform:scale(.97)}
+.em-call svg{width:22px;height:22px;stroke:var(--teal)}
+.em-alt{display:flex;gap:18px;margin-top:16px;font-size:14.5px;font-weight:500}
+.em-alt a{text-decoration:underline;text-underline-offset:4px;opacity:.85}.em-alt a:hover{opacity:1}
+.em-tip{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);font-size:14.5px;color:rgba(255,255,255,.8)}
+.em-tip b{color:#fff}
+
+/* ---------- CHECKLIST ---------- */
+.cklist{list-style:none;border-top:1px solid var(--line);margin-top:30px}
+.cklist li{padding:18px 0;border-bottom:1px solid var(--line);color:var(--mid);font-size:15px}
+.cklist b{display:block;color:var(--ink);font-weight:600;font-size:18px;letter-spacing:-.02em}
+
+/* ---------- PROSE ---------- */
+.prose{max-width:760px}
+.prose h2{font-size:26px;margin:42px 0 12px}
+.prose p,.prose li{color:var(--mid);margin-bottom:12px}
+.prose ul{padding-left:20px}
+.prose a{color:var(--sea-dk);text-decoration:underline}
+
+/* ---------- FOOTER ---------- */
+.ft{background:var(--teal);color:#fff;margin-top:96px;padding:64px 0 28px}
+@media(min-width:900px){.ft{margin-top:140px;padding-top:80px}}
+.ft-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.14)}
+.ft-top h2{color:#fff;font-weight:500;font-size:clamp(28px,3vw,44px);letter-spacing:-.045em;max-width:20ch}
+.ft-top .ulink{color:#fff;font-weight:500}
+.ft-mid{display:grid;gap:34px;padding:40px 0;grid-template-columns:1fr 1fr}
+@media(min-width:900px){.ft-mid{grid-template-columns:1.4fr repeat(4,1fr)}}
+.ft-brand{grid-column:1/-1}
+@media(min-width:900px){.ft-brand{grid-column:auto}}
+.ft-brand img{height:34px;width:auto}
+.ft-brand p{color:rgba(255,255,255,.65);font-size:14.5px;margin-top:16px;max-width:32ch}
+.ft-col h5{font-size:12.5px;font-weight:500;color:rgba(255,255,255,.5);margin-bottom:12px}
+.ft-col a{display:block;font-size:14.5px;padding:4px 0;color:rgba(255,255,255,.88);transition:color .3s ease}
+.ft-col a:hover{color:var(--mint)}
+.ft-btm{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);font-size:12.5px;color:rgba(255,255,255,.55)}
+.ft-btm a{text-decoration:underline;text-underline-offset:3px;transition:color .3s ease}.ft-btm a:hover{color:#fff}
+
+/* ---------- MOBILE CALL BAR ---------- */
+.callbar{position:fixed;left:10px;right:10px;bottom:10px;z-index:55;display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:6px;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-radius:18px;padding:6px;box-shadow:0 16px 40px -14px rgba(21,20,18,.45);transform:translateY(140%);transition:transform .6s var(--spring)}
+.callbar.show{transform:none}
+.callbar a{display:flex;align-items:center;justify-content:center;border-radius:13px;padding:13px 0;font-size:14.5px;font-weight:600;transition:transform .4s var(--spring)}
+.callbar a:active{transform:scale(.96)}
+.cb-call{background:var(--panel);color:var(--teal)}
+.cb-quote{background:var(--sea-dk);color:#fff}
+@media(min-width:1060px){.callbar{display:none}}
+
+/* ---------- REVEALS ---------- */
+.js-motion .rv{opacity:0;transform:translateY(26px)}
+.ln-wrap{display:block;overflow:hidden;padding-bottom:.16em;margin-bottom:-.16em}
+.ln-in{display:block}
+
+
+/* ---------- v3 additions ---------- */
+.px{}
+.gstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gut);margin-top:56px}
+.gstrip figure{border-radius:var(--r-md);overflow:hidden;aspect-ratio:4/5}
+.gstrip img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--spring)}
+.gstrip figure:hover img{transform:scale(1.04)}
+@media(max-width:640px){.gstrip{grid-template-columns:1fr 1fr}.gstrip figure:nth-child(3){display:none}}
+.rev-img img{opacity:0;transition:opacity .8s ease}
+.rev-img img.on{opacity:1}
+.rev-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.g-score{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:9px 14px;font-size:13.5px;color:var(--teal);transition:transform .4s var(--spring)}
+.g-score:hover{transform:translateY(-2px)}
+.g-score b{font-weight:700;font-size:16px}
+.g-score svg{width:20px;height:20px}
+.stars{color:#E5A823;letter-spacing:2px;font-size:14px}
+.rev-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.rev-nav{margin-top:0}
+#revCount{font-size:13px;color:var(--faint);min-width:44px;text-align:center}
+.rev-av{width:42px;height:42px;border-radius:50%;background:var(--teal);color:var(--mint);display:inline-flex;align-items:center;justify-content:center;font-weight:600;margin-right:12px}
+.rev-who{display:flex;align-items:center}
+.guide-grid{display:grid;gap:44px}
+@media(min-width:1000px){.guide-grid{grid-template-columns:1fr 380px;gap:80px;align-items:start}.guide-grid aside{position:sticky;top:110px}}
+.guide-grid aside .split-img{aspect-ratio:4/5}
+.gcard{display:block;border-radius:var(--r-lg);overflow:hidden;background:var(--panel);transition:transform .6s var(--spring)}
+.gcard:hover{transform:translateY(-4px)}
+.gcard>div:first-child{aspect-ratio:16/11;overflow:hidden}
+.gcard img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--spring)}
+.gcard:hover img{transform:scale(1.05)}
+.gcard>div:last-child{padding:24px 24px 28px}
+.gcard small{font-size:12.5px;color:var(--sea-dk);font-weight:600}
+.gcard h3{font-size:24px;margin:8px 0 10px}
+.gcard p{font-size:14.5px;color:var(--mid);line-height:1.6}
+.rev.solo{grid-template-columns:1fr}
+.rev.solo .rev-q{max-width:980px;margin:0 auto;width:100%}
+.pin.here{background:var(--sea)}
+.mosaic img{height:auto}
+.rev-who>span:last-child{display:flex;flex-direction:column;line-height:1.3}
+.rev-who b{font-size:15px}
+.split-img{width:100%;justify-self:stretch}
+.map .leaflet-tile-pane{filter:grayscale(1) sepia(.15) hue-rotate(110deg) saturate(.6) brightness(1.04) contrast(.92)}
+
+/* ---------- v3.1 polish: video, stats, image reveals ---------- */
+.sc-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;transition:opacity .6s ease}
+.sc.playing .sc-vid{opacity:1}
+.sc>img,.sc-vid{will-change:transform}
+.c-img>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero-media video{object-position:center}
+.stats{padding:var(--gut) 0 0}
+.stats-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--gut)}
+@media(min-width:900px){.stats-row{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--panel);border-radius:var(--r-md);padding:24px 22px 22px}
+.stat b{display:block;font-weight:600;font-size:clamp(36px,3.6vw,54px);letter-spacing:-.05em;line-height:1;color:var(--teal)}
+.stat>span{display:block;margin-top:10px;font-size:14px;color:var(--mid);line-height:1.45}
+.stat:nth-child(2){background:var(--teal)}.stat:nth-child(2) b{color:var(--mint)}.stat:nth-child(2)>span{color:rgba(255,255,255,.75)}
+.ri{overflow:hidden}
+.ri img,.ri video{transform-origin:50% 50%}
+.hero-media video,.hero-media img{transform-origin:50% 60%}
+.vid-btn{position:absolute;right:18px;bottom:18px;z-index:3;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--teal);display:flex;align-items:center;justify-content:center;transition:transform .4s var(--spring)}
+.vid-btn:hover{transform:scale(1.06)}.vid-btn:active{transform:scale(.94)}
+.vid-btn svg{width:14px;height:14px;fill:currentColor}
+@media(max-width:520px){.hero-tag{right:70px;font-size:12px}}
+
+/* ---------- LOADING SCREEN ---------- */
+html.ld-on,html.ld-on body{overflow:hidden}
+.ld{position:fixed;inset:0;z-index:10000;background:#0E0D0C;color:#fff;transition:transform 1.05s cubic-bezier(.76,0,.24,1)}
+.ld.out{transform:translateY(-100%)}
+.ld-win{position:absolute;inset:0;clip-path:inset(calc(50% - min(19vh,170px)) calc(50% - min(15vh,136px)) round 22px);transition:clip-path 1s cubic-bezier(.76,0,.24,1);overflow:hidden}
+.ld-win video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 1.4s cubic-bezier(.22,1,.36,1)}
+.ld-win:after{content:'';position:absolute;inset:0;background:rgba(14,13,12,.15)}
+.ld.grow .ld-win{clip-path:inset(0 0 0 0 round 0)}
+.ld.grow .ld-win video{transform:scale(1)}
+.ld-top{position:absolute;left:28px;right:28px;top:26px;display:flex;justify-content:space-between;align-items:center;transition:opacity .5s ease}
+.ld-top span{font-size:12.5px;color:rgba(255,255,255,.6)}
+.ld-logo{height:30px;width:auto;opacity:0;animation:ldIn .9s cubic-bezier(.22,1,.36,1) .1s forwards}
+.ld-bot{position:absolute;left:28px;right:28px;bottom:34px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;transition:opacity .5s ease}
+.ld-bot b{font-weight:600;font-size:clamp(64px,11vw,160px);letter-spacing:-.06em;line-height:.8;color:var(--mint);font-variant-numeric:tabular-nums}
+.ld-bot p{font-size:14px;line-height:1.6;color:rgba(255,255,255,.7);text-align:right;max-width:30ch}
+.ld-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.08)}
+.ld-bar i{display:block;height:100%;background:var(--mint);transform:scaleX(0);transform-origin:left}
+.ld.grow .ld-top,.ld.grow .ld-bot,.ld.grow .ld-bar{opacity:0}
+.ld-mini{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:var(--teal);transition:transform .85s cubic-bezier(.76,0,.24,1)}
+.ld-mini .ld-logo{height:40px}
+.ld-mini .ld-bar{position:relative;width:min(50vw,220px);height:2px;border-radius:2px;overflow:hidden}
+.ld-mini .ld-bar i{animation:ldBar .6s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes ldIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes ldBar{to{transform:scaleX(1)}}
+@media(max-width:640px){.ld-bot{flex-direction:column;align-items:flex-start}.ld-bot p{text-align:left}.ld-top span{display:none}}
+.lq{font-size:clamp(19px,1.7vw,24px);line-height:1.5;letter-spacing:-.015em;color:var(--ink);margin:22px 0 18px;padding-left:20px;border-left:3px solid var(--sea)}
+.split.lewis .split-img img{object-position:50% 22%}
+.hero-media img[src*="lewis"]{object-position:50% 20%}
+.sc.em-card{background:var(--teal);color:#fff}
+.sc.em-card:before{display:none}
+.sc.em-card .em-live{margin-bottom:22px}
+.sc.em-card .em-ph{display:block;margin-top:18px;font-size:clamp(22px,2vw,28px);font-weight:600;letter-spacing:-.03em;color:var(--mint)}
+/* floating call pill on urgent pages (desktop) */
+.callpill{display:none}
+@media(min-width:1060px){
+body.urgent .callpill{position:fixed;right:22px;bottom:22px;z-index:55;display:flex;align-items:center;gap:12px;background:var(--teal);color:#fff;border-radius:18px;padding:12px 14px 12px 16px;box-shadow:0 18px 40px -14px rgba(21,20,18,.55);transition:transform .5s var(--spring)}
+body.urgent .callpill:hover{transform:translateY(-3px)}body.urgent .callpill:active{transform:scale(.97)}
+.callpill i{width:9px;height:9px;border-radius:50%;background:var(--mint);animation:pulse 2.2s infinite}
+.callpill span{display:flex;flex-direction:column;font-weight:700;font-size:17px;letter-spacing:-.02em;line-height:1.15}
+.callpill small{font-weight:400;font-size:11.5px;color:rgba(255,255,255,.7);letter-spacing:0}
+.callpill svg{width:18px;height:18px;stroke:var(--mint)}
+}
+
+/* card hover only on devices that can hover (no stuck states on phones) */
+@media(hover:hover){.sc:hover{transform:translateY(-4px)}.sc:hover>img{transform:scale(1.05)}.sc:hover .sc-go span{transform:scale(1.08)}.sc:hover .sc-go svg{transform:translate(2px,-2px)}}
+.sc-go svg{transition:transform .5s var(--spring)}
+.sc:active .sc-go span{transform:scale(.94)}
+/* emergency card: no empty space on phones */
+.sc.em-card{min-height:0;justify-content:flex-start;gap:26px}
+@media(min-width:1100px){.sc.em-card{min-height:480px;justify-content:space-between}}
+/* feature card image sits clear of the corner button on phones */
+@media(max-width:759px){.sc.feat{min-height:520px}.sc.feat>img{inset:auto 0 0 0;width:100%;height:46%;border-radius:22px 22px 0 0}}
+/* loader: sharp still with a slow push in */
+.ld-win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.18);animation:ldZoom 2.8s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes ldZoom{to{transform:scale(1.02)}}
+/* loader window: the whole photo shows in the small frame, then the frame grows to fill the screen */
+.ld-win{inset:auto;left:50%;top:50%;width:min(30vh,272px);height:min(38vh,340px);transform:translate(-50%,-50%);border-radius:22px;clip-path:none;transition:width 1s cubic-bezier(.76,0,.24,1),height 1s cubic-bezier(.76,0,.24,1),border-radius 1s cubic-bezier(.76,0,.24,1)}
+.ld.grow .ld-win{clip-path:none;width:100vw;height:100vh;height:100dvh;border-radius:0}
+.ld-win img{transform:scale(1.08);animation:ldZoom 2.6s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes ldZoom{to{transform:scale(1)}}
+/* feature card on phones: text then photo, no gap */
+@media(max-width:759px){
+.sc.feat{min-height:0;justify-content:flex-start}
+.sc.feat>img{position:relative;inset:auto;display:block;max-width:none;width:calc(100% + 52px);height:260px;margin:26px -26px -26px;border-radius:22px 22px 0 0;z-index:0}
+}
+/* featured work on phones: tidy, no overlap */
+@media(max-width:699px){
+.fw{min-height:620px;padding:24px 18px 16px}
+.fw-top p{display:none}
+.fw-cur p{min-height:0;font-size:14px}
+.fw-tabs{grid-template-columns:1fr 1fr;column-gap:14px;margin-top:18px}
+.fw-tab{padding:10px 0 8px}
+.fw-tab b{font-size:13.5px;line-height:1.3;padding-right:18px}
+.fw-tab svg{top:12px;width:13px;height:13px}
+}
+.fw-tab{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start}
+
+</style>
+<style>
+.nav-logo img{height:40px!important;width:auto!important}
+.ld-top .ld-logo{height:64px;width:auto}
+.ft-brand img{height:78px!important;width:auto!important}
+.sheet-top .nav-logo img{height:34px!important}
+.area-img{border-radius:var(--r-md);overflow:hidden;height:460px;background:#1A1816}
+.area-img img{width:100%;height:100%;object-fit:cover}
+.sc.dark{background:var(--teal)}
+.sc.dark h3{color:#fff}
+.fq-a p{color:var(--mid)}
+@media(min-width:900px){.scards .sc,.scards .sc:nth-child(n+4){grid-column:span 4;min-height:500px}}
+</style>
+</head>
 <body>
-<header><div class="w hd">
- <a href="#" aria-label="Petra Polishing home"><img src="/preview/petra-polishing/img/logo.png" alt="Petra Polishing"></a>
- <nav><a href="#services">Services</a><a href="#work">Our work</a><a href="#quote">Get a quote</a></nav>
- <a class="ph" href="tel:0459232444">0459 232 444</a>
-</div></header>
+<div class="ld" id="ld" aria-hidden="true">
+  <div class="ld-win"><img src="/preview/petra-polishing/img/benchtop-island.jpg" alt="" fetchpriority="high" decoding="async"></div>
+  <div class="ld-top"><img class="ld-logo" src="/preview/petra-polishing/img/logo.png" alt=""><span>Cronulla, Sydney</span></div>
+  <div class="ld-bot"><b><span id="ldN">000</span></b><p>Polished concrete benchtops,<br>BBQs and custom surfaces.</p></div>
+  <div class="ld-bar"><i id="ldB"></i></div>
+</div>
+<script>(function(){var d=document.getElementById('ld'),n=document.getElementById('ldN'),b=document.getElementById('ldB'),t0=performance.now(),T=1700;
+document.documentElement.classList.add('ld-on');window.LPS_LD=2.55;
+function f(t){var k=Math.min(1,(t-t0)/T),e=1-Math.pow(1-k,3),x=Math.round(e*100);n.textContent=(x<10?'00':x<100?'0':'')+x;b.style.transform='scaleX('+e+')';if(k<1)requestAnimationFrame(f);else{d.classList.add('grow');setTimeout(function(){d.classList.add('out');document.documentElement.classList.remove('ld-on')},800);setTimeout(function(){d.remove()},1900)}}
+requestAnimationFrame(f)})();</script>
+<div class="navwrap" id="navwrap">
+  <nav class="navbar" aria-label="Main">
+    <a href="#" class="nav-logo" aria-label="Petra Polishing home"><img src="/preview/petra-polishing/img/logo.png" alt="Petra Polishing"></a>
+    <div class="nav-links"><a href="#services">Services</a><a href="#work">Our work</a><a href="#process">How it works</a><a href="#faq">FAQ</a></div>
+    <div class="nav-right">
+      <a class="nav-pill" href="tel:0459232444"><i></i>0459 232 444</a>
+      <a href="#quote" class="btn btn-sea">Get a quote<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">Menu <span></span></button>
+  </nav>
+</div>
+<div class="sheet-layer" id="sheetLayer">
+  <div class="sheet-bd" id="sheetBd"></div>
+  <aside class="sheet" role="dialog" aria-label="Menu">
+    <div class="sheet-top"><span class="nav-logo"><img src="/preview/petra-polishing/img/logo.png" alt="Petra Polishing"></span><button class="sheet-close" id="sheetClose" aria-label="Close menu">&times;</button></div>
+    <nav class="sheet-nav"><a href="#services">Services <i>01</i></a><a href="#work">Our work <i>02</i></a><a href="#process">How it works <i>03</i></a><a href="#faq">FAQ <i>04</i></a><a href="#quote">Get a quote <i>05</i></a></nav>
+    <div class="sheet-foot"><a href="tel:0459232444" class="btn btn-teal">Call 0459 232 444<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></div>
+  </aside>
+</div>
 
-<section class="hero"><div class="w">
- <div class="hg">
-  <div>
-   <div class="loc">Concrete polishing, Cronulla</div>
-   <h1>Concrete benchtops, brought <em>back to life.</em></h1>
-   <p class="lede">Polishing, sealing and repairs for concrete benchtops, outdoor BBQs and custom concrete surfaces. Based in Cronulla, working across Sydney.</p>
-   <div class="cta"><a class="btn btn-g" href="tel:0459232444">Call 0459 232 444</a><a class="btn btn-o" href="#quote">Send photos for a quote</a></div>
+<header class="hero"><div class="wrap"><div class="inner hero-grid">
+  <div class="hero-media">
+    <video autoplay muted loop playsinline preload="auto" poster="/preview/petra-polishing/video/hero.jpg" aria-label="Concrete benchtop polishing by Petra Polishing"><source src="/preview/petra-polishing/video/hero.mp4" type="video/mp4"></video>
+    <div class="hero-tag"><i></i><b>Cronulla</b> based, servicing Sydney</div>
+    <button class="vid-btn" aria-label="Pause video"><svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
   </div>
-  <div class="hi"><img src="/preview/petra-polishing/img/benchtop-island.jpg" alt="Polished concrete kitchen island benchtop"><span class="tag">Kitchen island, polished and sealed</span></div>
- </div>
- <div class="facts">
-  <div><b>Cronulla based</b><span>Servicing Sydney and surrounds</span></div>
-  <div><b>Benchtops and BBQs</b><span>Indoor and outdoor concrete</span></div>
-  <div><b>Built to last</b><span>Sealed and weather proofed</span></div>
- </div>
-</div></section>
-
-<section class="sv" id="services"><div class="w">
- <div class="svh">
-  <h2>Everything your concrete needs, <em>done by hand.</em></h2>
-  <p class="lede">From a dull kitchen bench to a weathered outdoor BBQ, we refinish, protect and repair concrete so it looks the way it did the day it was poured.</p>
- </div>
- <div class="grid">
-  <div class="it"><h3>Polishing</h3><p>Concrete benchtops and kitchens brought back to a smooth, even finish.</p></div>
-  <div class="it"><h3>Sealing</h3><p>Sealed against stains, spills and everyday wear, so the finish holds.</p></div>
-  <div class="it"><h3>Weather proofing</h3><p>Outdoor BBQs and surfaces protected from sun, rain and salt air.</p></div>
-  <div class="it"><h3>Restoration</h3><p>Tired, stained or faded concrete refinished and restored.</p></div>
-  <div class="it"><h3>Cracks and chips</h3><p>Repairs to cracks, chips and edges, blended back into the surface.</p></div>
-  <div class="it"><h3>Custom surfaces</h3><p>Polishing for custom concrete pieces and outdoor kitchens.</p></div>
- </div>
-</div></section>
-
-<section class="wk" id="work"><div class="w">
- <h2>Recent <em>work.</em></h2>
- <div class="wkg">
-  <figure><img src="/preview/petra-polishing/img/benchtop-wipe.jpg" alt="Concrete kitchen benchtop after polishing"><figcaption>Kitchen benchtop, Sydney</figcaption></figure>
-  <figure><img src="/preview/petra-polishing/img/polishing.jpg" alt="Polishing a concrete benchtop by hand"><figcaption>Hand polished, start to finish</figcaption></figure>
-  <figure><img src="/preview/petra-polishing/img/benchtop-finish.jpg" alt="Finished polished concrete benchtop"><figcaption>The finished surface</figcaption></figure>
- </div>
-</div></section>
-
-<section class="qb"><div class="w qbg">
- <div>
-  <h2>Send us a photo. <em>We'll do the rest.</em></h2>
-  <p class="lede">No need to book a visit to find out what it'll cost. A couple of photos is usually enough to quote.</p>
- </div>
- <ol class="steps">
-  <li><div><b>Send a few photos</b><span>Of the benchtop, BBQ or surface and any damage.</span></div></li>
-  <li><div><b>Get a clear quote</b><span>We'll tell you what it needs and what it costs.</span></div></li>
-  <li><div><b>We polish and seal</b><span>Finished, sealed and ready to use.</span></div></li>
- </ol>
-</div></section>
-
-<section class="ct" id="quote"><div class="w ctg">
- <div>
-  <h2>Get a <em>quote.</em></h2>
-  <p class="lede" style="margin-top:22px">Call, message or send the form. We'll get back to you quickly.</p>
-  <div class="lines">
-   <a href="tel:0459232444"><span>Call</span><b>0459 232 444</b></a>
-   <a href="https://www.instagram.com/petra_polishing/"><span>Instagram</span><b>@petra_polishing</b></a>
-   <div><span>Based in</span><b>Cronulla, Sydney NSW</b></div>
+  <div class="hero-panel">
+    <h1 class="h-xl" data-lines="now">Concrete benchtops, brought back to life<span class="dot">.</span></h1>
+    <p class="lead rv">Polishing, sealing and repairs for concrete benchtops, outdoor BBQs and custom concrete surfaces. Based in Cronulla, working across Sydney.</p>
+    <div class="cta-row rv"><a href="#quote" class="btn btn-sea">Send us a photo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="tel:0459232444" class="btn btn-ghost">0459 232 444<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></div>
+    <div class="hero-foot rv"><a href="#services">Polishing</a><a href="#services">Sealing</a><a href="#services">Weather proofing</a><a href="#services">Restoration</a><a href="#services">Cracks and chips</a><a href="#services">Outdoor BBQs</a></div>
   </div>
- </div>
- <form onsubmit="return false">
-  <h3>Request a quote</h3><p>Tell us what needs doing and add a photo or two.</p>
-  <div class="row"><div><label>Name</label><input placeholder="Your name"></div><div><label>Phone</label><input placeholder="04xx xxx xxx"></div></div>
-  <div class="row"><div><label>Suburb</label><input placeholder="e.g. Cronulla"></div><div><label>What is it?</label><select><option>Kitchen benchtop</option><option>Outdoor BBQ</option><option>Custom surface</option><option>Repair</option></select></div></div>
-  <label>Details</label><textarea placeholder="Size, condition, anything we should know"></textarea>
-  <div class="up">Add photos</div>
-  <button class="btn btn-d" type="submit">Send for a quote</button>
- </form>
-</div></section>
+</div></div></header>
+<section class="stats"><div class="wrap"><div class="inner stats-row">
+  <div class="stat rv"><b><span data-count="6">6</span></b><span>Concrete services, polishing to repairs</span></div>
+  <div class="stat rv"><b>Local</b><span>Based in Cronulla, working across Sydney</span></div>
+  <div class="stat rv"><b>Indoor</b><span>Benchtops, kitchens and islands</span></div>
+  <div class="stat rv"><b>Outdoor</b><span>BBQs sealed and weather proofed</span></div>
+</div></div></section>
+<section class="sec" id="services"><div class="wrap"><div class="inner"><h2 class="h-lg center" data-lines style="margin-bottom:56px">Everything your concrete needs, done properly<span class="dot">.</span></h2><div class="scards"><a class="sc rv" href="#quote"><img src="/preview/petra-polishing/img/benchtop-island.jpg" alt="Polished concrete kitchen island" loading="lazy"><div class="sc-n">01</div><div class="sc-body"><h3>Polishing</h3><p>Concrete benchtops and kitchens brought back to a smooth, even finish.</p><span class="sc-l">Get a quote</span></div><span class="sc-go"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span></a><a class="sc rv" href="#quote"><img src="/preview/petra-polishing/img/benchtop-finish.jpg" alt="Sealed concrete benchtop" loading="lazy"><div class="sc-n">02</div><div class="sc-body"><h3>Sealing</h3><p>Sealed against stains, spills and everyday wear, so the finish holds.</p><span class="sc-l">Get a quote</span></div><span class="sc-go"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span></a><a class="sc rv" href="#quote"><img src="/preview/petra-polishing/img/polishing.jpg" alt="Polishing a concrete benchtop by hand" loading="lazy"><div class="sc-n">03</div><div class="sc-body"><h3>Restoration</h3><p>Tired, stained or faded concrete refinished and restored.</p><span class="sc-l">Get a quote</span></div><span class="sc-go"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span></a><a class="sc dark rv" href="#quote"><div class="sc-n">04</div><div class="sc-body"><h3>Outdoor BBQs</h3><p>Outdoor BBQs and kitchens polished, sealed and weather proofed against sun, rain and salt air.</p><span class="sc-l">Get a quote</span></div><span class="sc-go"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span></a><a class="sc rv" href="#quote"><img src="/preview/petra-polishing/img/benchtop-wipe.jpg" alt="Concrete benchtop edge" loading="lazy"><div class="sc-n">05</div><div class="sc-body"><h3>Cracks and chips</h3><p>Cracks, chips and edges repaired and blended back into the surface.</p><span class="sc-l">Get a quote</span></div><span class="sc-go"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span></a><a class="sc dark rv" href="#quote"><div class="sc-n">06</div><div class="sc-body"><h3>Custom surfaces</h3><p>Polishing and sealing for custom concrete pieces, made to last.</p><span class="sc-l">Get a quote</span></div><span class="sc-go"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span></a></div></div></div></section>
+<section class="sec" id="work"><div class="wrap"><div class="inner"><div class="collab">
+    <div class="mosaic rv"><div><img src="/preview/petra-polishing/img/benchtop-island.jpg" alt="Polished concrete island benchtop" loading="lazy"><img src="/preview/petra-polishing/img/polishing.jpg" alt="Hand polishing concrete" loading="lazy"></div><div><img src="/preview/petra-polishing/img/benchtop-wipe.jpg" alt="Concrete kitchen benchtop" loading="lazy"><img src="/preview/petra-polishing/img/benchtop-finish.jpg" alt="Finished concrete surface" loading="lazy"></div></div>
+    <div><h2 class="h-lg" data-lines>Quality finishes. Built to last<span class="dot">.</span></h2><div class="points"><div class="pt rv"><span>01</span><h3>Finished by hand</h3><p>Every benchtop is polished by hand, with the attention to detail concrete needs.</p></div><div class="pt rv"><span>02</span><h3>Sealed to last</h3><p>Sealed and weather proofed, so the finish holds up to kitchens, spills and weather.</p></div><div class="pt rv"><span>03</span><h3>Repairs that disappear</h3><p>Cracks and chips repaired and blended back into the surface.</p></div><div class="pt rv"><span>04</span><h3>Quoted from photos</h3><p>Send a few photos and get a clear price, without waiting for a site visit.</p></div></div></div>
+  </div></div></div></section>
+<section class="sec" id="process"><div class="wrap"><div class="inner"><div class="sec-head"><h2 class="h-lg" data-lines>From dull to like new<span class="dot">.</span></h2><p class="lead rv">Every job follows the same simple path, whether it is one benchtop or a full outdoor kitchen.</p></div><div class="steps"><div class="step rv"><b>01</b><h3>Send a few photos</h3><p>Of the benchtop, BBQ or surface, and any cracks or chips.</p></div><div class="step rv"><b>02</b><h3>Get a clear quote</h3><p>We tell you what it needs and what it will cost.</p></div><div class="step rv"><b>03</b><h3>Polish and repair</h3><p>Surfaces refinished, damage repaired and blended in.</p></div><div class="step rv"><b>04</b><h3>Sealed and protected</h3><p>Sealed and weather proofed, ready to use.</p></div></div><div class="after-link rv"><a class="ulink" href="#quote"><span>Send us your photos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div></section>
+<section class="sec"><div class="wrap"><div class="inner"><div class="panel areas">
+    <div><h2 class="h-lg" data-lines>Local to Cronulla<span class="dot">.</span></h2><p class="lead rv">Based in Cronulla and working right across Sydney and surrounding areas.</p><div class="chips rv"><a href="#quote">Cronulla</a><a href="#quote">Sutherland Shire</a><a href="#quote">Greater Sydney</a></div><div class="rv" style="margin-top:26px"><a href="#quote" class="btn btn-sea">Check if we cover you<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+    <div class="area-img rv"><img src="/preview/petra-polishing/img/benchtop-finish.jpg" alt="Polished concrete surface" loading="lazy"></div>
+  </div></div></div></section>
+<section class="sec" id="faq"><div class="wrap"><div class="inner"><div class="faqg">
+    <div><h2 class="h-lg" data-lines>Good to know before you call<span class="dot">.</span></h2><p class="lead rv">Straight answers to what people ask us most.</p><div class="rv"><a class="ulink" href="#quote"><span>Go to the quote form</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div>
+    <div class="faq rv"><div class="fq"><button class="fq-q" aria-expanded="false">What can you polish?</button><div class="fq-a"><p>Concrete benchtops, kitchens, outdoor BBQs and custom concrete surfaces, inside and out.</p></div></div><div class="fq"><button class="fq-q" aria-expanded="false">Can you fix cracks and chips?</button><div class="fq-a"><p>Yes. We repair cracks, chips and damaged edges, then blend them back into the surface.</p></div></div><div class="fq"><button class="fq-q" aria-expanded="false">Do you seal outdoor concrete?</button><div class="fq-a"><p>Yes. Outdoor BBQs and kitchens are sealed and weather proofed so they stand up to the elements.</p></div></div><div class="fq"><button class="fq-q" aria-expanded="false">Where are you based?</button><div class="fq-a"><p>We are based in Cronulla and work across Sydney and surrounding areas.</p></div></div><div class="fq"><button class="fq-q" aria-expanded="false">How do I get a quote?</button><div class="fq-a"><p>Send a few photos through the form or by direct message, or call <a href="tel:0459232444">0459 232 444</a>. We will come back with a clear price.</p></div></div></div>
+  </div></div></div></section>
+<section class="sec" id="quote"><div class="wrap"><div class="inner contact">
+  <div class="c-img"><img src="/preview/petra-polishing/img/benchtop-island.jpg" alt=""><h2 class="h-lg">Tell us what needs polishing<span class="dot">.</span></h2><p>Send a few photos of your benchtop, BBQ or surface and we will come back with a clear quote.</p><div class="c-list">
+      <a href="tel:0459232444"><span>Call</span><b>0459 232 444</b></a>
+      <a href="sms:+61459232444"><span>Text</span><b>Send a text</b></a>
+      <a href="https://www.instagram.com/petra_polishing/" target="_blank" rel="noopener"><span>Instagram</span><b>@petra_polishing</b></a>
+      <div><span>Based in</span><b>Cronulla, Sydney NSW</b></div>
+    </div></div>
+  <form class="c-form rv" id="quoteForm" onsubmit="event.preventDefault()">
+    <h2>Request a quote<span class="dot">.</span></h2>
+    <p class="sub">Add a photo or two and we will be in touch.</p>
+    <div class="qf-g">
+      <label class="qf-f"><span>Name *</span><input type="text" name="name" autocomplete="name"></label>
+      <label class="qf-f"><span>Phone *</span><input type="tel" name="phone" autocomplete="tel"></label>
+      <label class="qf-f qf-w"><span>Email *</span><input type="email" name="email" autocomplete="email"></label>
+      <label class="qf-f"><span>What is it? *</span><select name="job_type"><option value="">Select</option><option>Kitchen benchtop</option><option>Outdoor BBQ</option><option>Custom surface</option><option>Crack or chip repair</option><option>Other</option></select></label>
+      <label class="qf-f"><span>Suburb *</span><input type="text" name="suburb"></label>
+      <label class="qf-f qf-w"><span>Photos <em>(optional)</em></span><input type="file" name="photos" multiple accept="image/*"></label>
+      <label class="qf-f qf-w"><span>About the job</span><textarea name="message" rows="3" placeholder="Size, condition, anything we should know"></textarea></label>
+    </div>
+    <button type="submit" class="btn btn-sea qf-btn">Send enquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <div id="formStatus" role="status"></div>
+  </form>
+</div></div></section>
+<footer class="ft">
+  <div class="wrap"><div class="inner">
+    <div class="ft-top"><h2>Quality finishes. Attention to detail. Built to last.</h2><a class="ulink" href="#quote"><span>Send us a photo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+    <div class="ft-mid">
+      <div class="ft-brand"><img src="/preview/petra-polishing/img/logo.png" alt="Petra Polishing"><p>Polished concrete benchtops, outdoor BBQs and custom concrete surfaces. Based in Cronulla, servicing Sydney.</p></div>
+      <div class="ft-col"><h5>Explore</h5><a href="#services">Services</a><a href="#work">Our work</a><a href="#process">How it works</a><a href="#faq">FAQ</a><a href="#quote">Get a quote</a></div>
+      <div class="ft-col"><h5>Services</h5><a href="#services">Polishing</a><a href="#services">Sealing</a><a href="#services">Weather proofing</a><a href="#services">Restoration</a><a href="#services">Cracks and chips</a></div>
+      <div class="ft-col"><h5>Contact</h5><a href="tel:0459232444">0459 232 444</a><a href="https://www.instagram.com/petra_polishing/" target="_blank" rel="noopener">Instagram</a></div>
+    </div>
+    <div class="ft-btm">
+      <span>&copy; <span id="yr">2026</span> Petra Polishing</span>
+      <span>Concept by Latitude Marketing</span>
+    </div>
+  </div></div>
+</footer>
+<a class="callpill" href="tel:0459232444" aria-label="Call 0459 232 444"><i></i><span><small>Call for a quote</small>0459 232 444</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+<div class="callbar" id="callbar"><a href="tel:0459232444" class="cb-call">Call</a><a href="sms:+61459232444" class="cb-call">Text</a><a href="#quote" class="cb-quote">Get a quote</a></div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script><script>/* LPS Plumbing Group site behaviour */
 
-<footer><div class="w">
- <div class="ft">
-  <img src="/preview/petra-polishing/img/logo.png" alt="Petra Polishing">
-  <div><b>Petra Polishing</b><br>Concrete benchtops, BBQs and custom surfaces<br>Cronulla, servicing Sydney</div>
-  <div><a href="tel:0459232444"><b>0459 232 444</b></a><br><a href="https://www.instagram.com/petra_polishing/">@petra_polishing</a></div>
- </div>
- <div class="fb"><span>Quality finishes. Attention to detail. Built to last.</span><span>Concept by Latitude Marketing</span></div>
-</div></footer>
+/* HOLD SCREEN */
+window.addEventListener('load', function () {
+  setTimeout(function () {
+    var h = document.getElementById('hold');
+    if (h) h.classList.add('exit');
+  }, 1150);
+});
 
-<div class="cb"><a href="tel:0459232444">Call</a><a href="#quote">Get a quote</a></div>
-</body></html>
+/* NAV: shadow, hide-on-scroll, mobile call bar */
+(function () {
+  var nav = document.getElementById('navwrap'),
+      bar = document.getElementById('callbar'),
+      last = 0;
+  if (!nav) return;
+  window.addEventListener('scroll', function () {
+    var y = window.pageYOffset;
+    nav.classList.toggle('scrolled', y > 20);
+    if (y > last && y > 420) { nav.classList.add('hide'); } else { nav.classList.remove('hide'); }
+    if (bar) bar.classList.toggle('show', y > 560);
+    last = y;
+  }, { passive: true });
+})();
+
+/* MOBILE SHEET */
+(function () {
+  var layer = document.getElementById('sheetLayer'),
+      open  = document.getElementById('menuBtn'),
+      close = document.getElementById('sheetClose'),
+      bd    = document.getElementById('sheetBd');
+  if (!layer || !open) return;
+  function set(o) {
+    layer.classList.toggle('open', o);
+    document.body.style.overflow = o ? 'hidden' : '';
+  }
+  open.addEventListener('click', function () { set(true); });
+  if (close) close.addEventListener('click', function () { set(false); });
+  if (bd) bd.addEventListener('click', function () { set(false); });
+  layer.querySelectorAll('.sheet-nav a').forEach(function (a) {
+    a.addEventListener('click', function () { set(false); });
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+})();
+
+/* FAQ ACCORDION */
+document.querySelectorAll('.fq-q').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var fq = btn.parentElement,
+        a = fq.querySelector('.fq-a'),
+        isOpen = fq.classList.contains('open');
+    document.querySelectorAll('.fq.open').forEach(function (o) {
+      o.classList.remove('open');
+      o.querySelector('.fq-a').style.maxHeight = null;
+      o.querySelector('.fq-q').setAttribute('aria-expanded', 'false');
+    });
+    if (!isOpen) {
+      fq.classList.add('open');
+      a.style.maxHeight = a.scrollHeight + 'px';
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  });
+});
+
+/* SCROLL REVEAL */
+(function () {
+  var els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (e) { e.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en, i) {
+      if (en.isIntersecting) {
+        var el = en.target;
+        setTimeout(function () { el.classList.add('in'); }, (i % 4) * 70);
+        io.unobserve(el);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function (e) { io.observe(e); });
+})();
+
+/* FOOTER YEAR */
+(function () {
+  var y = document.getElementById('yr');
+  if (y) y.textContent = new Date().getFullYear();
+})();
+
+/* LEAD SOURCE: remembers where the visitor first came from (Google Ads, organic, social) and adds it to every enquiry */
+(function(){try{var q=new URLSearchParams(location.search),k='lps_src',s=JSON.parse(localStorage.getItem(k)||'null');
+var paid=q.get('gclid')||q.get('gbraid')||q.get('wbraid')||q.get('utm_source');
+if(!s||paid){var r=document.referrer,ref='';try{ref=r?new URL(r).hostname:''}catch(e){}
+if(ref.indexOf('lpsplumbinggroup')>-1&&s&&!paid)return;
+s={source:q.get('utm_source')||(q.get('gclid')||q.get('gbraid')||q.get('wbraid')?'google':(ref||'direct')),medium:q.get('utm_medium')||(q.get('gclid')||q.get('gbraid')||q.get('wbraid')?'cpc':(ref?'referral':'none')),campaign:q.get('utm_campaign')||'',term:q.get('utm_term')||'',gclid:q.get('gclid')||'',landing:location.pathname,first_seen:new Date().toISOString().slice(0,16)};
+localStorage.setItem(k,JSON.stringify(s));}}catch(e){}})();
+function lpsSrc(fd){try{var s=JSON.parse(localStorage.getItem('lps_src')||'null');if(s){fd.append('lead_source',s.source+' / '+s.medium+(s.campaign?' / '+s.campaign:'')+(s.term?' / '+s.term:''));fd.append('landing_page',s.landing);if(s.gclid)fd.append('gclid',s.gclid);}}catch(e){}return fd;}
+
+/* QUOTE FORM — fires GA4 generate_lead on success */
+async function handleSubmit(event) {
+  event.preventDefault();
+  var form = event.target,
+      status = document.getElementById('formStatus'),
+      btn = form.querySelector('button[type="submit"]'),
+      roll = btn ? btn.querySelector('.roll i') : null;
+  if (btn) btn.disabled = true;
+  if (roll) roll.style.opacity = '.6';
+  try {
+    var r = await fetch(form.action, {
+      method: 'POST',
+      body: lpsSrc(new FormData(form)),
+      headers: { 'Accept': 'application/json' }
+    });
+    if (r.ok) {
+      if (typeof gtag === 'function') gtag('event', 'conversion', { 'send_to': 'AW-18599969909/hWiiCL2jtsEdEPWIlKVF' });
+      if (typeof fbq === 'function') fbq('track', 'Lead');
+      if (typeof gtag === 'function') {
+        var jt = form.querySelector('[name="job_type"]');
+        gtag('event', 'generate_lead', {
+          'form_name': form.dataset.form || (form.querySelector('[name="form"]') ? form.querySelector('[name="form"]').value : 'quote_request'),
+          'job_type': jt ? jt.value : '',
+          'page_path': location.pathname
+        });
+      }
+      form.reset();
+      if (/quote/.test(form.dataset.form || '')) { setTimeout(function () { location.href = '/thank-you'; }, 700); }
+      status.style.display = 'block';
+      status.style.background = 'rgba(184,149,90,.16)'; status.style.marginTop='14px'; status.style.borderRadius='12px';
+      status.style.color = 'var(--text)';
+      status.textContent = "Thanks, your enquiry's in. We will be in touch shortly.";
+    } else {
+      throw new Error('fail');
+    }
+  } catch (err) {
+    status.style.display = 'block';
+    status.style.background = 'rgba(220,53,69,.1)';
+    status.style.color = '#b02a37';
+    status.innerHTML = 'Something went wrong. Call us on <a href="tel:0459232444" style="color:#b02a37;font-weight:600;">0459 232 444</a>.';
+  } finally {
+    if (btn) btn.disabled = false;
+    if (roll) roll.style.opacity = '1';
+  }
+}
+
+
+/* click to call + email tracking */
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href^="tel:"],a[href^="mailto:"],a[href^="sms:"],a[href*="wa.me"]'):null;if(!a||typeof gtag!=='function')return;var h=a.getAttribute('href');var ev=h.indexOf('tel:')===0?'click_to_call':h.indexOf('sms:')===0?'click_to_text':h.indexOf('wa.me')>-1?'click_to_whatsapp':'email_click';gtag('event',ev,{page_path:location.pathname});if(ev==='click_to_call')gtag('event','conversion',{send_to:'AW-18599969909/Ybq9CPKw_sMdEPWIlKVF'});if(typeof fbq==='function'&&ev!=='email_click')fbq('track','Contact');},true);
+
+/* SLIDERS: arrows + drag (recent work, reviews) */
+document.querySelectorAll('[data-slider]').forEach(function (wrap) {
+  var track = wrap.querySelector('.slider-track'), prev = wrap.querySelector('.sl-prev'), next = wrap.querySelector('.sl-next');
+  if (!track) return;
+  var step = function () { var c = track.children[0]; return c ? c.getBoundingClientRect().width + 20 : 400; };
+  if (prev) prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
+  if (next) next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+  var sync = function () {
+    if (prev) prev.disabled = track.scrollLeft < 8;
+    if (next) next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8;
+  };
+  track.addEventListener('scroll', sync, { passive: true }); window.addEventListener('resize', sync); sync();
+  var down = false, sx = 0, sl = 0, moved = false;
+  track.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = track.scrollLeft; track.classList.add('drag'); });
+  window.addEventListener('pointermove', function (e) { if (!down) return; var dx = e.clientX - sx; if (Math.abs(dx) > 4) moved = true; track.scrollLeft = sl - dx; });
+  window.addEventListener('pointerup', function () { if (!down) return; down = false; track.classList.remove('drag'); });
+  track.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+});
+/* FEATURED WORK TABS */
+(function () {
+  var fw = document.getElementById('fw');
+  if (!fw) return;
+  var imgs = fw.querySelectorAll('.fw-img video'), tabs = fw.querySelectorAll('.fw-tab'),
+      t = document.getElementById('fwT'), d = document.getElementById('fwD'), cur = 0, timer;
+  function go(i) {
+    cur = i;
+    imgs.forEach(function (im, k) { im.classList.toggle('on', k === i); if (k === i) { window.lpsPlay && window.lpsPlay(im); } else { im.pause(); } });
+    tabs.forEach(function (b, k) { b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+    t.textContent = tabs[i].dataset.t; d.textContent = tabs[i].dataset.d;
+  }
+  function auto() { clearInterval(timer); timer = setInterval(function () { go((cur + 1) % tabs.length); }, 6000); }
+  tabs.forEach(function (b, k) { b.addEventListener('click', function () { go(k); auto(); }); });
+  auto();
+})();
+
+
+/* AREA MAP */
+window.addEventListener('load', function () {
+  var el = document.getElementById('map');
+  if (!el || !window.L) return;
+  var pts = JSON.parse(el.dataset.pts);
+  var m = L.map(el, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap contributors', maxZoom: 18 }).addTo(m);
+  
+  var b = [];
+  pts.forEach(function (p) {
+    var mk = L.marker(p.ll, { icon: L.divIcon({ className: '', html: '<div class="pin' + (p.h ? ' here' : '') + '"></div>', iconSize: [30, 30], iconAnchor: [15, 30] }), title: p.n }).addTo(m);
+    mk.bindTooltip(p.n, { permanent: !!p.h, direction: 'top', offset: [0, -30], className: 'pin-tip' });
+    mk.on('click', function () { location.href = p.u; });
+    b.push(p.ll);
+  });
+  m.fitBounds(b, { padding: [50, 50] });
+});
+
+/* REVIEWS: one at a time */
+(function () {
+  var s = document.querySelectorAll('.rev-slide'), i = 0, imgs = document.querySelectorAll('.rev-img img');
+  if (s.length < 2) return;
+  var c = document.getElementById('revCount');
+  function show(n) {
+    s[i].classList.remove('on'); if (imgs[i % imgs.length]) imgs[i % imgs.length].classList.remove('on');
+    i = (n + s.length) % s.length;
+    s[i].classList.add('on'); if (imgs[i % imgs.length]) imgs[i % imgs.length].classList.add('on');
+    if (c) c.textContent = (i + 1) + ' / ' + s.length;
+  }
+  document.querySelectorAll('[data-rev]').forEach(function (b) {
+    b.addEventListener('click', function () { show(i + (+b.dataset.rev)); });
+  });
+})();
+
+
+/* VIDEO: load when near view, play only while visible, hover play on service cards */
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function load(v) {
+    if (v.dataset.loaded) return;
+    var s = v.querySelector('source[data-src]');
+    if (s && !s.getAttribute('src')) { s.src = s.dataset.src; v.load(); }
+    v.dataset.loaded = '1';
+  }
+  window.lpsPlay = function (v) { load(v); v.muted = true; v.setAttribute('muted', ''); var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+  var auto = Array.prototype.slice.call(document.querySelectorAll('video[autoplay]'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (v.closest('.fw-img') && !v.classList.contains('on')) return;
+        if (v.dataset.paused) return;
+        if (e.isIntersecting) window.lpsPlay(v); else v.pause();
+      });
+    }, { rootMargin: '200px 0px' });
+    auto.forEach(function (v) { io.observe(v); });
+  }
+  /* phones in low power mode block autoplay until the first tap or scroll: start visible videos then */
+  function kick() {
+    auto.forEach(function (v) { if (v.dataset.paused || (v.closest('.fw-img') && !v.classList.contains('on'))) return; var r = v.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) window.lpsPlay(v); });
+  }
+  ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(function (ev) { window.addEventListener(ev, kick, { passive: true, once: true }); });
+  window.addEventListener('pageshow', kick);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) kick(); });
+  setTimeout(kick, 300);
+  document.querySelectorAll('.sc').forEach(function (c) {
+    var v = c.querySelector('.sc-vid');
+    if (!v || !window.matchMedia('(hover: hover)').matches) return;
+    c.addEventListener('mouseenter', function () { c.classList.add('playing'); window.lpsPlay(v); });
+    c.addEventListener('mouseleave', function () { c.classList.remove('playing'); v.pause(); });
+  });
+  document.querySelectorAll('.vid-btn').forEach(function (b) {
+    var v = b.parentElement.querySelector('video');
+    b.addEventListener('click', function () {
+      if (v.paused) { delete v.dataset.paused; window.lpsPlay(v); b.setAttribute('aria-label', 'Pause video'); b.innerHTML = '<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'; }
+      else { v.pause(); v.dataset.paused = '1'; b.setAttribute('aria-label', 'Play video'); b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg>'; }
+    });
+  });
+})();
+
+
+/* URGENT PAGES: call options always in view */
+(function () {
+  if (/\/(emergency|guides|plumber-)/.test(location.pathname)) {
+    document.body.classList.add('urgent');
+    var bar = document.getElementById('callbar');
+    if (bar) { bar.classList.add('show'); window.addEventListener('scroll', function () { bar.classList.add('show'); }, { passive: true }); }
+  }
+})();
+
+/* GA4 EVENTS: form starts and video plays (no personal details sent) */
+(function () {
+  document.querySelectorAll('form').forEach(function (f) {
+    var done = false;
+    f.addEventListener('focusin', function () {
+      if (done || typeof gtag !== 'function') return; done = true;
+      gtag('event', 'form_start', { form_name: f.dataset.form || f.id || 'form', page_path: location.pathname });
+    });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="/quote"], .btn');
+    if (!a || typeof gtag !== 'function') return;
+    gtag('event', 'cta_click', { link_text: (a.textContent || '').trim().slice(0, 40), link_url: a.getAttribute('href') || '', page_path: location.pathname });
+  }, true);
+})();
+</script><script>/* LPS v3 motion: Lenis smooth scroll + calm GSAP reveals */
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!window.gsap || !window.ScrollTrigger) { return; }
+  gsap.registerPlugin(ScrollTrigger);
+  document.documentElement.classList.add('js-motion');
+  var base = (window.LPS_LD || 0) + 0.1;
+
+  var lenis = window.Lenis ? new Lenis({ lerp: 0.09, smoothWheel: true }) : null;
+  if (lenis) {
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click', function(e){ var h = a.getAttribute('href'); if (h.length < 2) return; var t = document.querySelector(h); if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -90 }); } });
+    });
+  }
+
+  /* headings: words rise into place */
+  document.querySelectorAll('[data-lines]').forEach(function(el){
+    var nodes = Array.prototype.slice.call(el.childNodes), out = [];
+    nodes.forEach(function(n){
+      if (n.nodeType === 3) { n.textContent.split(/(\s+)/).forEach(function(w){ if (!w) return; out.push(/^\s+$/.test(w) ? w : '<span class="ln-wrap" style="display:inline-block"><span class="ln-in">'+w+'</span></span>'); }); }
+      else out.push('<span class="ln-wrap" style="display:inline-block"><span class="ln-in">'+n.outerHTML+'</span></span>');
+    });
+    el.innerHTML = out.join('');
+    var now = el.dataset.lines === 'now' || !!el.closest('.hero');
+    gsap.from(el.querySelectorAll('.ln-in'), { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: 0.035,
+      delay: now ? base : 0, scrollTrigger: now ? null : { trigger: el, start: 'top 88%' } });
+  });
+
+  /* grouped items rise in with a stagger */
+  var GROUP = '.sc, .step, .pt, .cr, .stat, .pc, .fq, .gcard, .card, .igp';
+  ScrollTrigger.batch(GROUP, { start: 'top 92%', once: true,
+    onEnter: function(b){ gsap.fromTo(b, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.09, overwrite: true }); } });
+
+  /* generic reveals */
+  var heroI = 0;
+  gsap.utils.toArray('.rv').forEach(function(el){
+    if (el.matches(GROUP) && !el.closest('.hero')) { gsap.set(el, { opacity: 0, y: 40 }); return; }
+    var inHero = !!el.closest('.hero');
+    gsap.to(el, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', delay: inHero ? base + 0.35 + (heroI++) * 0.08 : 0,
+      scrollTrigger: inHero ? null : { trigger: el, start: 'top 90%' } });
+  });
+
+  /* hero media settles in */
+  document.querySelectorAll('.hero-media').forEach(function(m){
+    gsap.from(m, { clipPath: 'inset(8% 8% 8% 8% round 28px)', duration: 1.5, ease: 'expo.out', delay: base });
+    var v = m.querySelector('img,video');
+    if (v) gsap.to(v, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: m, start: 'top top', end: 'bottom top', scrub: true } });
+  });
+
+  /* images: open from a soft inset and settle from a zoom */
+  var REVEAL = '.split-img, .gstrip figure, .mosaic img, .c-img, .gcard>div:first-child, .rev-img';
+  gsap.utils.toArray(REVEAL).forEach(function(el){
+    var r = getComputedStyle(el).borderRadius || '24px';
+    var st = { trigger: el, start: 'top 90%', once: true };
+    gsap.fromTo(el, { clipPath: 'inset(12% 8% 12% 8% round ' + r + ')' }, { clipPath: 'inset(0% 0% 0% 0% round ' + r + ')', duration: 1.5, ease: 'expo.out', scrollTrigger: st });
+    var m = el.matches('img') ? null : el.querySelector('img,video');
+    if (m) gsap.fromTo(m, { scale: 1.22 }, { scale: 1.04, duration: 2, ease: 'expo.out', scrollTrigger: st });
+  });
+  /* gentle parallax inside large images */
+  gsap.utils.toArray('.split-img img, .c-img>img, .c-img>video, .sc>img').forEach(function(m){
+    gsap.fromTo(m, { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: m.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+
+  /* count up */
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var end = +el.dataset.count, o = { v: 0 };
+    gsap.to(o, { v: end, duration: 1.8, ease: 'power2.out', delay: el.closest('.stats') ? base + 0.4 : 0, scrollTrigger: { trigger: el, start: 'top 95%', once: true }, onUpdate: function(){ el.textContent = Math.round(o.v); } });
+  });
+
+  /* featured work zooms gently while in view */
+  var fw = document.querySelector('.fw-img');
+  if (fw) gsap.fromTo(fw, { scale: 1.08 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: fw.parentElement, start: 'top bottom', end: 'center center', scrub: true } });
+
+  window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
+})();
+</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script><script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
