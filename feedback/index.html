@@ -116,7 +116,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);background:#fff
   var n=q.get('name'),b=q.get('business'),p=q.get('project');
   if(n){f.name.value=n;document.getElementById('hi').textContent='Thanks '+n.split(' ')[0]+', it was great working with you';}
   if(b)f.business.value=b;
-  if(p)document.getElementById('proj').textContent='('+p.split(',').map(function(s){return s.trim().toLowerCase();}).join(', ')+')';
+  if(p)document.getElementById('proj').textContent='('+p.split(',').map(function(s){return s.trim();}).join(', ')+')';
   document.getElementById('gbtn').addEventListener('click',function(){
     if(typeof gtag==='function')gtag('event','review_click',{business:b||''});
     try{var d=new FormData();d.append('form','review_click');d.append('name',n||'');d.append('business',b||'');d.append('_subject','Review link clicked: '+(b||n||'unknown'));navigator.sendBeacon&&navigator.sendBeacon('https://formspree.io/f/mjglroqj',d);}catch(e){}
