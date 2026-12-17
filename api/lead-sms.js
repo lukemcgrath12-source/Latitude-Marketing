@@ -12,9 +12,10 @@ const ALLOWED_HOSTS = ['latitudemarketing.au', 'www.latitudemarketing.au'];
 const CONFIRM = {
   concept: (n, b) => `Hi ${n}, Luke from Latitude Marketing here. Got your request for a free homepage concept for ${b}. I'll be in touch within one business day. Any questions, just reply to this text. Luke`,
   build: (n, b) => `Hi ${n}, Luke from Latitude Marketing here. Got your free homepage build request for ${b}. I'll be in touch within one business day to get it started. Any questions, just reply to this text. Luke`,
+  order: (n, b, x) => `Hi ${n}, Luke from Latitude Marketing here. Got your order for ${x || 'your plan'} for ${b}. I'll confirm the details and send your invoice within one business day. Any questions, just reply to this text. Luke`,
   bf: (n, b) => `Hi ${n}, Luke from Latitude Marketing here. Your Black Friday spot for ${b} is locked in: half price first month on SEO and Google Ads. I'll be in touch within one business day to get started. Any questions, just reply to this text. Luke`,
 };
-const LABEL = { concept: 'Free concept request', build: 'Free homepage build request', bf: 'Black Friday spot claimed' };
+const LABEL = { order: 'NEW ORDER', concept: 'Free concept request', build: 'Free homepage build request', bf: 'Black Friday spot claimed' };
 const recent = new Map(); // phone -> last sent time (per instance, best effort)
 const WINDOW_MS = 24 * 60 * 60 * 1000;
 
@@ -55,6 +56,7 @@ module.exports = async (req, res) => {
   const name = clean(body.name, 30).split(' ')[0];
   const business = clean(body.business, 60);
   const site = clean(body.current_site, 80);
+  const plan = clean(body.plan, 60);
   const to = mobile(body.phone);
 
   const now = Date.now();
@@ -67,7 +69,7 @@ module.exports = async (req, res) => {
       to,
       sender,
       custom_ref: type + '-confirm',
-      message: CONFIRM[type](name, business || 'your business'),
+      message: CONFIRM[type](name, business || 'your business', plan),
     });
   }
 
@@ -77,7 +79,7 @@ module.exports = async (req, res) => {
       to: alertTo,
       sender,
       custom_ref: 'contact-alert',
-      message: `New lead: ${name || '?'} from ${business || '?'}. ${body.phone ? clean(body.phone, 20) : ''}${site ? ' | ' + site : ''}. ${LABEL[type]}.`,
+      message: `New lead: ${name || '?'} from ${business || '?'}. ${body.phone ? clean(body.phone, 20) : ''}${site ? ' | ' + site : ''}${plan ? ' | ' + plan : ''}. ${LABEL[type]}.`,
     });
   }
 

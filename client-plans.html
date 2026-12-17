@@ -918,9 +918,134 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
   <script defer src="/_vercel/insights/script.js"></script>
 <script src="/assets/lm-convert.js" defer></script>
   <a class="call-fab" href="tel:+61435547317" aria-label="Call Luke on 0435 547 317"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call Luke</a>
+<style>
+  .os-back{position:fixed;inset:0;z-index:2000;background:rgba(14,36,63,.55);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .3s var(--ease)}
+  .os-back.open{opacity:1;pointer-events:auto}
+  .os{position:fixed;z-index:2001;left:50%;bottom:0;width:min(560px,100%);max-height:92vh;overflow-y:auto;background:var(--white);border-radius:24px 24px 0 0;padding:2rem 2rem 2.25rem;box-shadow:0 -2px 8px rgba(14,36,63,.08),0 -30px 80px -20px rgba(14,36,63,.45);transform:translate(-50%,105%);transition:transform .45s cubic-bezier(.34,1.3,.64,1)}
+  @media(min-width:700px){.os{bottom:auto;top:50%;border-radius:24px;transform:translate(-50%,-44%) scale(.96);opacity:0;pointer-events:none;transition:transform .4s cubic-bezier(.34,1.3,.64,1),opacity .25s}}
+  .os.open{transform:translate(-50%,0)}
+  @media(min-width:700px){.os.open{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}}
+  .os-x{position:absolute;top:1rem;right:1rem;width:40px;height:40px;border-radius:50%;border:1px solid rgba(14,36,63,.12);background:var(--white);color:var(--navy);font-size:1.3rem;line-height:1;cursor:pointer;transition:transform .2s}
+  .os-x:hover{transform:rotate(90deg)}.os-x:active{opacity:.7}.os-x:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .os-sum{background:var(--cream);border-radius:16px;padding:1.1rem 1.25rem;margin:1rem 0 1.5rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+  .os-sum b{display:block;color:var(--navy);font-size:1.05rem}.os-sum small{color:var(--muted);font-size:.8rem}
+  .os-sum .os-p{font-size:1.5rem;font-weight:800;color:var(--navy);white-space:nowrap}.os-sum .os-p span{font-size:.75rem;font-weight:600;color:var(--muted)}
+  .os h2{font-size:1.45rem;color:var(--navy);margin:0;letter-spacing:-.02em;padding-right:3rem}
+  .os label{display:block;font-size:.78rem;font-weight:700;color:var(--navy);margin:0 0 .35rem}
+  .os input,.os textarea{width:100%;box-sizing:border-box;padding:.85rem 1rem;border:1px solid rgba(14,36,63,.15);border-radius:10px;font:inherit;font-size:16px;color:var(--navy);background:var(--white);margin-bottom:1rem}
+  .os input:focus,.os textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(84,126,188,.18)}
+  .os-row{display:grid;grid-template-columns:1fr 1fr;gap:0 .9rem}
+  @media(max-width:520px){.os-row{grid-template-columns:1fr}.os{padding:1.75rem 1.25rem 2rem}}
+  .os-start{display:flex;gap:.5rem;margin-bottom:1rem}
+  .os-start label{flex:1;margin:0;padding:.8rem;border:1px solid rgba(14,36,63,.15);border-radius:10px;text-align:center;cursor:pointer;font-weight:600;font-size:.85rem}
+  .os-start input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+  .os-start label:has(input:checked){background:var(--navy);color:var(--white);border-color:var(--navy)}
+  .os-start label:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+  .os-go{width:100%;padding:1.05rem;border:0;border-radius:12px;background:var(--navy);color:var(--white);font:inherit;font-size:.85rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 24px -10px rgba(14,36,63,.6);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+  .os-go:hover{transform:translateY(-2px)}.os-go:active{transform:translateY(0);opacity:.85}.os-go:focus-visible{outline:2px solid var(--blue);outline-offset:3px}.os-go[disabled]{opacity:.6}
+  .os-note{font-size:.78rem;color:var(--muted);text-align:center;margin:.85rem 0 0}
+  .os-steps{list-style:none;padding:0;margin:1.25rem 0 0;counter-reset:s}
+  .os-steps li{counter-increment:s;position:relative;padding:0 0 1rem 2.5rem;font-size:.9rem;color:#3d4a5e;line-height:1.55}
+  .os-steps li::before{content:counter(s);position:absolute;left:0;top:0;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:.8rem;display:grid;place-items:center}
+  .os-steps b{color:var(--navy)}
+  .os-err{color:#b42318;font-size:.85rem;margin:-.25rem 0 1rem;display:none}
+  .os-done{display:none}.os.sent .os-form{display:none}.os.sent .os-done{display:block}
+  .os-alt{display:block;margin-top:.75rem;text-align:center;font-size:.85rem;color:var(--blue);font-weight:700}
+  @media(prefers-reduced-motion:reduce){.os,.os-back,.os-go,.os-x{transition:none}}
+</style>
+<div class="os-back" id="osBack"></div>
+<div class="os" id="os" role="dialog" aria-modal="true" aria-labelledby="osTitle" aria-hidden="true">
+  <button class="os-x" type="button" aria-label="Close" data-os-close>&times;</button>
+  <div class="os-form">
+    <h2 id="osTitle">Let's get you started</h2>
+    <div class="os-sum"><div><b id="osName"></b><small id="osKind"></small></div><div class="os-p" id="osPrice"></div></div>
+    <form id="osForm" action="https://formspree.io/f/mjglroqj" method="POST" novalidate>
+      <input type="hidden" name="_subject" id="osSubject">
+      <input type="hidden" name="offer" id="osOffer">
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
+      <div class="os-row">
+        <div><label for="osN">Your name</label><input id="osN" name="name" autocomplete="name" required></div>
+        <div><label for="osB">Business</label><input id="osB" name="business" autocomplete="organization" required></div>
+      </div>
+      <div class="os-row">
+        <div><label for="osPh">Mobile</label><input id="osPh" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+        <div><label for="osE">Email</label><input id="osE" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div id="osStartWrap"><label>When do you want to start?</label>
+        <div class="os-start"><label><input type="radio" name="start" value="This month" checked>This month</label><label><input type="radio" name="start" value="Next month">Next month</label></div>
+      </div>
+      <label for="osM">Anything I should know? <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+      <textarea id="osM" name="message" rows="2"></textarea>
+      <p class="os-err" id="osErr">Add your name, business and a mobile or email so I can confirm.</p>
+      <button class="os-go" type="submit" id="osGo">Confirm and get my invoice</button>
+      <p class="os-note">Nothing is charged now. I'll confirm the details and send a Square invoice.</p>
+    </form>
+  </div>
+  <div class="os-done" aria-live="polite">
+    <h2>You're in, <span id="osFirst"></span>.</h2>
+    <ol class="os-steps">
+      <li><b>I'll confirm by text today.</b> Check your phone for a message from Latitude.</li>
+      <li><b>Square invoice to your email.</b> <span id="osPayLine">Pay by card in a minute.</span></li>
+      <li><b>We get to work.</b> <span id="osWorkLine"></span></li>
+    </ol>
+    <a class="os-go" id="osPay" href="#" target="_blank" rel="noopener" style="display:none;text-align:center;text-decoration:none">Pay now</a>
+    <a class="os-go" id="osCal" href="https://calendar.app.google/sny8ZdgEvymqWDHA6" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Book a kick-off call</a>
+    <a class="os-alt" href="#" data-os-close>Back to the plans</a>
+  </div>
+</div>
 <script>
-/* Square payment links: add each URL here and its button switches from email to checkout */
-(function(){var PAY={};document.querySelectorAll('[data-pay]').forEach(function(a){var u=PAY[a.getAttribute('data-pay')];if(u){a.href=u;a.target='_blank';a.rel='noopener';}});})();
+(function(){
+  /* Square payment links: add a URL against a key and its button can also take payment after the order. */
+  var PAY={};
+  var P={
+    website:['Website build','From $695','One-off',0],profile:['Social profile enhancer','$149','One-off',0],
+    setup:['Social and Google setup','$295','One-off',0],tracking:['Tracking setup','$295','One-off',0],
+    page:['Extra landing page','$349','One-off',0],reviews:['Google review kit','$99','One-off',0],
+    reel:['Extra reels','$75 each','One-off',0],print:['Print and brand','Quoted','One-off',0],
+    'social-starter':['Social Starter','$249','Monthly',1],'social-growth':['Social Growth','$449','Monthly',1],
+    'ads-one':['Ads management','$349','Monthly, plus ad spend',1],'ads-two':['Google and Meta ads','$549','Monthly, plus ad spend',1],
+    bundle:['Visibility bundle','$749','Monthly',1],care:['Care plan','$49','Monthly',1],
+    'care-plus':['Care Plus','$99','Monthly',1],'care-growth':['Care Growth','$199','Monthly',1]
+  };
+  var os=document.getElementById('os'),back=document.getElementById('osBack'),f=document.getElementById('osForm'),go=document.getElementById('osGo'),cur=null,last=null;
+  function $(i){return document.getElementById(i)}
+  function open(k,btn){
+    var d=P[k];if(!d)return false;cur=k;last=btn;os.classList.remove('sent');
+    $('osName').textContent=d[0];$('osKind').textContent=d[2]+(d[3]?', month to month':'')+'. Prices exclude GST.';
+    $('osPrice').innerHTML=d[1]+(d[3]&&d[1].charAt(0)==='$'?' <span>/month</span>':'');
+    $('osSubject').value='New order: '+d[0];$('osOffer').value=d[0]+' ('+d[1]+(d[3]?'/month':'')+')';
+    $('osStartWrap').style.display=d[3]?'':'none';
+    $('osTitle').textContent=d[3]?"Let's get you started":"Let's book it in";
+    go.textContent=d[1]==='Quoted'?'Request a quote':'Confirm and get my invoice';
+    $('osWorkLine').textContent=d[3]?'Your first month starts on the date you picked. You can cancel any time.':'Most one-off jobs are done within the week.';
+    os.setAttribute('aria-hidden','false');os.classList.add('open');back.classList.add('open');document.body.style.overflow='hidden';
+    setTimeout(function(){$('osN').focus()},350);return true;
+  }
+  function close(){os.classList.remove('open');back.classList.remove('open');os.setAttribute('aria-hidden','true');document.body.style.overflow='';if(last)last.focus();}
+  document.querySelectorAll('[data-pay]').forEach(function(a){a.addEventListener('click',function(e){if(open(a.getAttribute('data-pay'),a))e.preventDefault();});});
+  document.querySelectorAll('[data-os-close]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();close();});});
+  back.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&os.classList.contains('open'))close();});
+  f.addEventListener('submit',async function(e){
+    e.preventDefault();
+    var n=f.name.value.trim(),b=f.business.value.trim(),ph=f.phone.value.trim(),em=f.email.value.trim();
+    if(!n||!b||(!ph&&!em)){$('osErr').style.display='block';return;}
+    $('osErr').style.display='none';go.disabled=true;go.textContent='Sending...';
+    try{
+      var r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
+      if(!r.ok)throw 0;
+      try{fetch('/api/lead-sms',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'order',name:n,business:b,phone:ph,plan:P[cur][0]})});}catch(_){}
+      $('osFirst').textContent=n.split(' ')[0];
+      var u=PAY[cur];
+      if(u){$('osPay').href=u;$('osPay').style.display='block';$('osPayLine').textContent='Or pay now below and skip the wait.';$('osCal').style.display='none';}
+      else{$('osPay').style.display='none';$('osCal').style.display='block';$('osPayLine').textContent=P[cur][1]==='Quoted'?'You\'ll get a quote first, then an invoice once you\'re happy.':'Pay by card in a minute.';}
+      os.classList.add('sent');f.reset();
+    }catch(_){$('osErr').textContent='That didn\'t send. Call or text Luke on 0435 547 317.';$('osErr').style.display='block';}
+    go.disabled=false;go.textContent='Confirm and get my invoice';
+  });
+})();
 </script>
+<script src="/autoreply.js" defer></script>
+
 </body>
 </html>
