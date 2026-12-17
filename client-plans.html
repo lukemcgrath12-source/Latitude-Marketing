@@ -432,16 +432,57 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
     .cp-inner{max-width:1200px;margin:0 auto;}
     .price{font-size:2.6rem;font-weight:900;color:var(--white);letter-spacing:-.02em;margin:-.25rem 0 1rem;line-height:1}
     .price small{font-size:.85rem;font-weight:600;opacity:.6;letter-spacing:.02em}
-    .addon-group{font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:3rem 0 -1.75rem}
-    .addon-buy{margin-top:1.4rem;display:inline-flex;align-items:center;justify-content:center;padding:.85rem 1.2rem;border-radius:8px;background:var(--navy);color:var(--white);font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:transform .2s cubic-bezier(.34,1.56,.64,1),opacity .2s}
+    .ao-head{display:flex;justify-content:space-between;align-items:flex-end;gap:3rem;margin-bottom:1rem}
+    .ao-head p{max-width:24rem;font-size:1rem;line-height:1.7;color:var(--muted)}
+    .ao-group{margin-top:3.5rem}
+    .ao-label{display:flex;align-items:baseline;gap:1rem;padding-bottom:1rem;margin-bottom:1.5rem;border-bottom:1px solid rgba(14,36,63,.1)}
+    .ao-label span{font-size:1.05rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+    .ao-label small{font-size:.85rem;color:var(--muted);letter-spacing:.02em}
+    .ao-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+    .ao-grid-2,.ao-grid-4{grid-template-columns:repeat(4,1fr)}
+    .ao-card{position:relative;background:var(--white);border-radius:16px;padding:1.75rem;display:flex;flex-direction:column;border:1px solid rgba(14,36,63,.06);box-shadow:0 1px 2px rgba(14,36,63,.04),0 10px 30px -12px rgba(14,36,63,.12);transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+    .ao-card::after{content:'';position:absolute;inset:0;border-radius:16px;box-shadow:0 24px 48px -16px rgba(84,126,188,.35);opacity:0;transition:opacity .35s;pointer-events:none}
+    .ao-card:hover{transform:translateY(-4px)}
+    .ao-card:hover::after{opacity:1}
+    .ao-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.4rem}
+    .ao-ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(84,126,188,.16),rgba(84,126,188,.06));color:var(--blue)}
+    .ao-ico svg{width:22px;height:22px}
+    .ao-pill{font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:.4rem .7rem;border-radius:100px;background:rgba(84,126,188,.12);color:var(--blue)}
+    .ao-card h3{font-size:1.05rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.5rem}
+    .ao-price{font-size:2.1rem;font-weight:900;letter-spacing:-.03em;color:var(--navy);margin-bottom:.75rem;line-height:1}
+    .ao-price span{font-size:.85rem;font-weight:600;letter-spacing:0;color:var(--muted);margin-left:.25rem}
+    .ao-card p{font-size:.9rem;line-height:1.7;color:var(--muted);margin-bottom:1.1rem}
+    .ao-card ul{list-style:none;display:flex;flex-direction:column;gap:.5rem;margin:auto 0 0}
+    .ao-card li{font-size:.85rem;line-height:1.45;display:flex;gap:.6rem}
+    .ao-card li::before{content:'';flex:0 0 16px;height:16px;margin-top:.1rem;border-radius:50%;background:rgba(84,126,188,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%23547EBC' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+    .addon-buy{margin-top:1.5rem;display:flex;align-items:center;justify-content:center;padding:.9rem 1.2rem;border-radius:10px;background:var(--cream);color:var(--navy);border:1px solid rgba(14,36,63,.12);font-size:.76rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .2s}
     .addon-buy:hover{transform:translateY(-2px)}
-    .addon-buy:active{transform:translateY(0);opacity:.85}
-    .addon-buy:focus-visible{outline:2px solid var(--blue-l);outline-offset:3px}
-    .addon.addon-feature{background:var(--navy);color:var(--white)}
-    .addon.addon-feature p,.addon.addon-feature .aprice small{color:rgba(255,255,255,.7)}
-    .addon.addon-feature li{color:var(--white)}
-    .addon.addon-feature .addon-buy{background:var(--white);color:var(--navy)}
-    .addon-note{margin-top:1.5rem;font-size:.82rem;color:var(--muted)}
+    .addon-buy:active{transform:translateY(0);opacity:.8}
+    .addon-buy:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+    .ao-grid-2 .addon-buy{background:var(--navy);color:var(--white);border-color:var(--navy)}
+    .ao-card.ao-hot{background:linear-gradient(180deg,#f4f8fd,#fff 40%);border:1.5px solid rgba(84,126,188,.45)}
+    .ao-card.ao-hot .ao-pill{background:var(--blue);color:var(--white)}
+    .ao-card.ao-hot .addon-buy{background:var(--blue);border-color:var(--blue);color:var(--white)}
+    .ao-from{display:block;font-style:normal;font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}
+    .ao-bundle{position:relative;overflow:hidden;margin-top:2.5rem;border-radius:20px;padding:3rem;color:var(--white);display:grid;grid-template-columns:1.2fr 1fr .9fr;gap:2.5rem;align-items:center;background:radial-gradient(600px 300px at 90% 0%,rgba(122,164,212,.35),transparent 60%),radial-gradient(500px 280px at 0% 100%,rgba(84,126,188,.28),transparent 60%),var(--navy);box-shadow:0 30px 60px -24px rgba(14,36,63,.55)}
+    .ao-bundle::before{content:'';position:absolute;inset:0;opacity:.08;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+    .ao-bundle>*{position:relative}
+    .ao-pill-light{background:rgba(255,255,255,.14);color:var(--white)}
+    .ao-bundle h3{font-size:2.2rem;font-weight:900;letter-spacing:-.02em;text-transform:uppercase;margin:1rem 0 .75rem;line-height:1.05}
+    .ao-bundle p{color:rgba(255,255,255,.72);line-height:1.7;font-size:.95rem}
+    .ao-b-list{list-style:none;display:flex;flex-direction:column;gap:.9rem}
+    .ao-b-list li{display:flex;justify-content:space-between;gap:1rem;padding-bottom:.9rem;border-bottom:1px solid rgba(255,255,255,.12);font-size:.92rem}
+    .ao-b-list b{font-weight:700;color:rgba(255,255,255,.6)}
+    .ao-b-price s{color:rgba(255,255,255,.5);font-size:1.1rem}
+    .ao-b-now{font-size:3.4rem;font-weight:900;letter-spacing:-.04em;line-height:1;margin:.2rem 0 .6rem}
+    .ao-b-now span{font-size:1rem;font-weight:600;letter-spacing:0;color:rgba(255,255,255,.6);margin-left:.3rem}
+    .ao-save{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:.45rem .8rem;border-radius:100px;background:rgba(122,164,212,.25);color:#cfe0f3}
+    .ao-bundle .addon-buy{background:var(--white);color:var(--navy);border-color:var(--white)}
+    .addon-note{margin-top:1.25rem;font-size:.82rem;color:var(--muted)}
+    @media(max-width:1100px){.ao-grid-2,.ao-grid-4{grid-template-columns:1fr 1fr}.ao-bundle{grid-template-columns:1fr 1fr}.ao-b-price{grid-column:1/-1}}
+    @media(max-width:860px){.ao-grid{grid-template-columns:1fr 1fr}.ao-head{flex-direction:column;align-items:flex-start;gap:1rem}}
+    @media(max-width:600px){.ao-grid,.ao-grid-2,.ao-grid-4{grid-template-columns:1fr}.ao-bundle{grid-template-columns:1fr;padding:2rem 1.5rem}.ao-bundle h3{font-size:1.8rem}.ao-label{flex-direction:column;gap:.25rem}}
+    @media(prefers-reduced-motion:reduce){.ao-card,.addon-buy{transition:none}}
     .addon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3rem}
     .addon{background:var(--white);border:1px solid rgba(14,36,63,.08);border-radius:12px;padding:2rem;box-shadow:0 1px 2px rgba(14,36,63,.04),0 8px 24px rgba(14,36,63,.05);display:flex;flex-direction:column}
     .addon .tag{font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:1rem}
@@ -588,103 +629,141 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
 
   <section class="cp-section">
     <div class="cp-inner">
-      <div class="section-eyebrow">Add-ons</div>
-      <h2 class="display">GET MORE <em>ENQUIRIES</em></h2>
-      <h3 class="addon-group">One-off</h3>
-      <div class="addon-grid">
-        <div class="addon reveal">
-          <div class="tag">One-off</div>
-          <h3>Social and Google setup</h3>
-          <div class="aprice">$295</div>
-          <p>Facebook, Instagram and Google Business Profile set up properly, so customers find you wherever they look.</p>
-          <ul><li>Facebook page and Instagram business account</li><li>Google Business Profile, categories and hours</li><li>Logo, cover images and bio written for you</li><li>Linked to your website</li></ul>
-          <a class="addon-buy" data-pay="setup" href="mailto:info@latitudemarketing.au?subject=Social%20and%20Google%20setup">Get this →</a>
+      <div class="ao-head reveal">
+        <div>
+          <div class="section-eyebrow">Add-ons</div>
+          <h2 class="display">GET MORE <em>ENQUIRIES</em></h2>
         </div>
-        <div class="addon reveal d1">
-          <div class="tag">One-off</div>
-          <h3>Tracking setup</h3>
-          <div class="aprice">$295</div>
-          <p>See exactly where every enquiry comes from before you spend a dollar on ads.</p>
-          <ul><li>Calls and form enquiries tracked</li><li>Google and Meta conversion events</li><li>Thank-you page after every form</li><li>Tested with a real enquiry</li></ul>
-          <a class="addon-buy" data-pay="tracking" href="mailto:info@latitudemarketing.au?subject=Tracking%20setup">Get this →</a>
-        </div>
-        <div class="addon reveal d2">
-          <div class="tag">One-off</div>
-          <h3>Extra landing page</h3>
-          <div class="aprice">$349</div>
-          <p>A new service or suburb page built to bring in more searches and more enquiries.</p>
-          <ul><li>Written for local search</li><li>Enquiry form and tracking included</li><li>Linked into your existing site</li><li>Live within the week</li></ul>
-          <a class="addon-buy" data-pay="page" href="mailto:info@latitudemarketing.au?subject=Extra%20landing%20page">Get this →</a>
-        </div>
-        <div class="addon reveal">
-          <div class="tag">One-off</div>
-          <h3>Google review kit</h3>
-          <div class="aprice">$99</div>
-          <p>Make it easy for happy customers to leave you a Google review.</p>
-          <ul><li>QR code card to hand out on the job</li><li>Review request text ready to send</li><li>Direct link to your Google review page</li><li>Print-ready files</li></ul>
-          <a class="addon-buy" data-pay="reviews" href="mailto:info@latitudemarketing.au?subject=Google%20review%20kit">Get this →</a>
-        </div>
-        <div class="addon reveal d1">
-          <div class="tag">One-off</div>
-          <h3>Extra reels</h3>
-          <div class="aprice">$75<small> each</small></div>
-          <p>Short videos from your jobs, edited and posted to your socials.</p>
-          <ul><li>Filmed from your own job footage</li><li>Captions and music added</li><li>Posted to Instagram and Facebook</li><li>4 for $250</li></ul>
-          <a class="addon-buy" data-pay="reel" href="mailto:info@latitudemarketing.au?subject=Extra%20reels">Get this →</a>
-        </div>
-        <div class="addon reveal d2">
-          <div class="tag">One-off</div>
-          <h3>Print and brand</h3>
-          <div class="aprice">Quoted</div>
-          <p>Matching print so your business looks the same everywhere customers see it.</p>
-          <ul><li>Business cards and flyers</li><li>Van and signage artwork</li><li>Quote and invoice templates</li><li>Print-ready files</li></ul>
-          <a class="addon-buy" data-pay="print" href="mailto:info@latitudemarketing.au?subject=Print%20and%20brand">Get a quote →</a>
+        <p>Pick what you need. Pay once, or month to month with no lock-in. Most things are live within the week.</p>
+      </div>
+
+      <div class="ao-group">
+        <div class="ao-label"><span>One-off</span><small>Pay once, done within the week</small></div>
+        <div class="ao-grid ao-grid-4">
+          <article class="ao-card ao-hot reveal">
+            <div class="ao-top"><span class="ao-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span><span class="ao-pill">Most booked</span></div>
+            <h3>Website build</h3>
+            <div class="ao-price"><em class="ao-from">From</em>$695</div>
+            <p>A fast, mobile-first website built around your work, made to turn visitors into calls.</p>
+            <ul><li>Up to 5 pages, written for you</li><li>Quote form, click to call and tracking</li><li>Live in under a week</li></ul>
+            <a class="addon-buy" data-pay="website" href="mailto:info@latitudemarketing.au?subject=Website%20build">Book a build →</a>
+          </article>
+          <article class="ao-card reveal d1">
+            <div class="ao-top"><span class="ao-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/><path d="M19 3l.7 1.6L21.3 5l-1.6.7L19 7.3l-.7-1.6L16.7 5l1.6-.4z"/></svg></span></div>
+            <h3>Social profile enhancer</h3>
+            <div class="ao-price">$149</div>
+            <p>Your Instagram and Facebook cleaned up so new customers trust you at first glance.</p>
+            <ul><li>Bio, profile photo and cover refreshed</li><li>Highlight covers and contact buttons</li><li>Link in bio page with call and quote</li></ul>
+            <a class="addon-buy" data-pay="profile" href="mailto:info@latitudemarketing.au?subject=Social%20profile%20enhancer">Get this →</a>
+          </article>
+          <article class="ao-card reveal">
+            <div class="ao-top"><span class="ao-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/></svg></span></div>
+            <h3>Social and Google setup</h3>
+            <div class="ao-price">$295</div>
+            <p>Facebook, Instagram and Google set up properly, so customers find you wherever they look.</p>
+            <ul><li>Facebook page and Instagram business account</li><li>Google Business Profile, categories and hours</li><li>Bio, logo and cover images done for you</li></ul>
+            <a class="addon-buy" data-pay="setup" href="mailto:info@latitudemarketing.au?subject=Social%20and%20Google%20setup">Get this →</a>
+          </article>
+          <article class="ao-card reveal d1">
+            <div class="ao-top"><span class="ao-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V10M9 20V4M15 20v-7M21 20v-11"/></svg></span></div>
+            <h3>Tracking setup</h3>
+            <div class="ao-price">$295</div>
+            <p>See exactly where every enquiry comes from before you spend a dollar on ads.</p>
+            <ul><li>Calls and form enquiries tracked</li><li>Google and Meta conversion events</li><li>Tested with a real enquiry</li></ul>
+            <a class="addon-buy" data-pay="tracking" href="mailto:info@latitudemarketing.au?subject=Tracking%20setup">Get this →</a>
+          </article>
+          <article class="ao-card reveal d2">
+            <div class="ao-top"><span class="ao-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span></div>
+            <h3>Extra landing page</h3>
+            <div class="ao-price">$349</div>
+            <p>A new service or suburb page built to bring in more searches and enquiries.</p>
+            <ul><li>Written for local search</li><li>Enquiry form and tracking included</li><li>Live within the week</li></ul>
+            <a class="addon-buy" data-pay="page" href="mailto:info@latitudemarketing.au?subject=Extra%20landing%20page">Get this →</a>
+          </article>
+          <article class="ao-card reveal">
+            <div class="ao-top"><span class="ao-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><span class="ao-pill">Easy win</span></div>
+            <h3>Google review kit</h3>
+            <div class="ao-price">$99</div>
+            <p>Make it easy for happy customers to leave you a Google review.</p>
+            <ul><li>QR card to hand out on the job</li><li>Review request text ready to send</li><li>Print-ready files</li></ul>
+            <a class="addon-buy" data-pay="reviews" href="mailto:info@latitudemarketing.au?subject=Google%20review%20kit">Get this →</a>
+          </article>
+          <article class="ao-card reveal d1">
+            <div class="ao-top"><span class="ao-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></span><span class="ao-pill">Save $50 on 4</span></div>
+            <h3>Extra reels</h3>
+            <div class="ao-price">$75<span>each</span></div>
+            <p>Short videos from your jobs, edited and posted to your socials.</p>
+            <ul><li>Cut from your own job footage</li><li>Captions and music added</li><li>4 reels for $250</li></ul>
+            <a class="addon-buy" data-pay="reel" href="mailto:info@latitudemarketing.au?subject=Extra%20reels">Get this →</a>
+          </article>
+          <article class="ao-card reveal d2">
+            <div class="ao-top"><span class="ao-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4v-7h16v7h-3"/><rect x="7" y="14" width="10" height="7"/></svg></span></div>
+            <h3>Print and brand</h3>
+            <div class="ao-price">Quoted</div>
+            <p>Matching print so your business looks the same everywhere customers see it.</p>
+            <ul><li>Business cards and flyers</li><li>Van and signage artwork</li><li>Print-ready files</li></ul>
+            <a class="addon-buy" data-pay="print" href="mailto:info@latitudemarketing.au?subject=Print%20and%20brand">Get a quote →</a>
+          </article>
         </div>
       </div>
-      <h3 class="addon-group">Monthly</h3>
-      <div class="addon-grid">
-        <div class="addon reveal">
-          <div class="tag">Monthly</div>
-          <h3>Social Starter</h3>
-          <div class="aprice">$249<small> /month</small></div>
-          <p>Your socials kept active every week, so customers see you're busy and trusted.</p>
-          <ul><li>8 posts a month on Instagram and Facebook</li><li>Written and designed for you</li><li>Scheduled and posted</li><li>Monthly check-in</li></ul>
-          <a class="addon-buy" data-pay="social-starter" href="mailto:info@latitudemarketing.au?subject=Social%20Starter">Get this →</a>
+
+      <div class="ao-group">
+        <div class="ao-label"><span>Monthly</span><small>Month to month, cancel any time</small></div>
+        <div class="ao-grid ao-grid-2">
+          <article class="ao-card reveal">
+            <div class="ao-top"><span class="ao-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/></svg></span></div>
+            <h3>Social Starter</h3>
+            <div class="ao-price">$249<span>/month</span></div>
+            <p>Your socials kept active every week, so customers see you're busy and trusted.</p>
+            <ul><li>8 posts a month on Instagram and Facebook</li><li>Written and designed for you</li><li>Scheduled and posted</li></ul>
+            <a class="addon-buy" data-pay="social-starter" href="mailto:info@latitudemarketing.au?subject=Social%20Starter">Start this month →</a>
+          </article>
+          <article class="ao-card ao-hot reveal d1">
+            <div class="ao-top"><span class="ao-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-5 4 4 7-8"/><path d="M15 8h5v5"/></svg></span><span class="ao-pill">Most popular</span></div>
+            <h3>Social Growth</h3>
+            <div class="ao-price">$449<span>/month</span></div>
+            <p>More posts, reels and stories to keep your business top of mind.</p>
+            <ul><li>12 posts and 4 reels a month</li><li>Stories every week</li><li>Monthly content plan</li></ul>
+            <a class="addon-buy" data-pay="social-growth" href="mailto:info@latitudemarketing.au?subject=Social%20Growth">Start this month →</a>
+          </article>
+          <article class="ao-card reveal">
+            <div class="ao-top"><span class="ao-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span></div>
+            <h3>Ads management</h3>
+            <div class="ao-price">$349<span>/month</span></div>
+            <p>Google or Meta ads set up, run and adjusted each week to bring in jobs.</p>
+            <ul><li>Campaign setup and ad copy</li><li>Weekly checks and a monthly report</li><li>Ad spend stays in your account, no markup</li></ul>
+            <a class="addon-buy" data-pay="ads-one" href="mailto:info@latitudemarketing.au?subject=Ads%20management">Start this month →</a>
+          </article>
+          <article class="ao-card reveal d1">
+            <div class="ao-top"><span class="ao-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h6M14 12h6M12 4v6M12 14v6"/><circle cx="12" cy="12" r="2"/></svg></span></div>
+            <h3>Google and Meta ads</h3>
+            <div class="ao-price">$549<span>/month</span></div>
+            <p>Both platforms together, so you show up when people search and when they scroll.</p>
+            <ul><li>Google Search and Meta campaigns</li><li>One combined monthly report</li><li>Ad spend stays in your account, no markup</li></ul>
+            <a class="addon-buy" data-pay="ads-two" href="mailto:info@latitudemarketing.au?subject=Google%20and%20Meta%20ads">Start this month →</a>
+          </article>
         </div>
-        <div class="addon reveal d1">
-          <div class="tag">Monthly</div>
-          <h3>Social Growth</h3>
-          <div class="aprice">$449<small> /month</small></div>
-          <p>More posts, reels and stories to keep your business top of mind.</p>
-          <ul><li>12 posts a month</li><li>4 reels a month</li><li>Stories each week</li><li>Monthly content plan</li></ul>
-          <a class="addon-buy" data-pay="social-growth" href="mailto:info@latitudemarketing.au?subject=Social%20Growth">Get this →</a>
-        </div>
-        <div class="addon reveal d2">
-          <div class="tag">Monthly</div>
-          <h3>Ads management</h3>
-          <div class="aprice">$349<small> /month</small></div>
-          <p>Google or Meta ads set up, run and adjusted each week to bring in jobs.</p>
-          <ul><li>Campaign setup and ad copy</li><li>Weekly checks and changes</li><li>Monthly results report</li><li>Ad spend stays in your account, no markup</li></ul>
-          <a class="addon-buy" data-pay="ads-one" href="mailto:info@latitudemarketing.au?subject=Ads%20management">Get this →</a>
-        </div>
-        <div class="addon reveal">
-          <div class="tag">Monthly</div>
-          <h3>Google and Meta ads</h3>
-          <div class="aprice">$549<small> /month</small></div>
-          <p>Both platforms run together, so you show up when people search and when they scroll.</p>
-          <ul><li>Everything in Ads management</li><li>Google Search and Meta campaigns</li><li>One combined monthly report</li><li>Ad spend stays in your account, no markup</li></ul>
-          <a class="addon-buy" data-pay="ads-two" href="mailto:info@latitudemarketing.au?subject=Google%20and%20Meta%20ads">Get this →</a>
-        </div>
-        <div class="addon addon-feature reveal d1">
-          <div class="tag">Bundle</div>
+      </div>
+
+      <article class="ao-bundle reveal">
+        <div class="ao-b-copy">
+          <span class="ao-pill ao-pill-light">Best value</span>
           <h3>Visibility bundle</h3>
-          <div class="aprice">$749<small> /month</small></div>
-          <p>Website, content and ads working as one system. Saves $148 a month on buying them separately.</p>
-          <ul><li>Social Growth</li><li>Ads management on one platform</li><li>Care Plus website plan</li><li>One monthly invoice, month to month</li></ul>
-          <a class="addon-buy" data-pay="bundle" href="mailto:info@latitudemarketing.au?subject=Visibility%20bundle">Get this →</a>
+          <p>Website, content and ads working as one system. One plan, one invoice, one person to deal with.</p>
         </div>
-      </div>
-      <p class="addon-note">Prices exclude GST. Monthly plans are paid a month in advance, month to month, cancel any time.</p>
+        <ul class="ao-b-list">
+          <li><span>Social Growth</span><b>$449</b></li>
+          <li><span>Ads management, one platform</span><b>$349</b></li>
+          <li><span>Care Plus website plan</span><b>$99</b></li>
+        </ul>
+        <div class="ao-b-price">
+          <s>$897</s>
+          <div class="ao-b-now">$749<span>/month</span></div>
+          <div class="ao-save">Save $148 every month</div>
+          <a class="addon-buy" data-pay="bundle" href="mailto:info@latitudemarketing.au?subject=Visibility%20bundle">Start the bundle →</a>
+        </div>
+      </article>
+      <p class="addon-note">Prices exclude GST. Monthly plans are paid a month in advance.</p>
 
       <div class="ref reveal">
         <div>
