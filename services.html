@@ -451,6 +451,71 @@
       .sx{padding:1rem 1.5rem 3rem;}
       .sx-inc{grid-template-columns:1fr;}
     }
+
+    /* ===== Visual refresh ===== */
+    .page-hero{padding:11rem 4rem 5rem;background:radial-gradient(700px 420px at 85% 20%,rgba(84,126,188,.32),transparent 60%),radial-gradient(520px 360px at 10% 110%,rgba(122,164,212,.18),transparent 60%),var(--navy)}
+    .page-hero .grain{position:absolute;inset:0;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+    .hero-split{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+    .page-hero .hero-split h1{font-size:clamp(2.8rem,5.4vw,5rem)}
+    .hero-visual{position:relative;height:440px}
+    .hero-visual img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+    .hv-site,.hv-lps,.hv-phone{position:absolute;overflow:hidden;border-radius:14px;border:1px solid rgba(255,255,255,.12);box-shadow:0 2px 6px rgba(0,0,0,.2),0 30px 60px -20px rgba(0,0,0,.55)}
+    .hv-site{top:10px;right:0;width:78%;aspect-ratio:16/10;transform:rotate(2deg)}
+    .hv-lps{bottom:0;right:18%;width:58%;aspect-ratio:16/10;transform:rotate(-3deg)}
+    .hv-phone{left:0;top:90px;width:34%;aspect-ratio:4/5;border-radius:18px;transform:rotate(-6deg);border:4px solid var(--white)}
+    .hv-chip{position:absolute;font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:.5rem .85rem;border-radius:100px;background:rgba(255,255,255,.95);color:var(--navy);box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+    .hv-c1{top:0;right:62%}.hv-c2{top:46%;right:-6px}.hv-c3{bottom:28%;left:-10px}.hv-c4{bottom:-6px;right:6%;background:var(--blue);color:var(--white)}
+    .sx{padding:3rem 4rem 5rem}
+    .sx-row{background:var(--white);border:1px solid rgba(14,36,63,.06);border-bottom:1px solid rgba(14,36,63,.06);border-radius:28px;padding:3.5rem;margin:0 auto 1.75rem;box-shadow:0 1px 2px rgba(14,36,63,.04),0 30px 60px -34px rgba(14,36,63,.25)}
+    .sx-row:last-child{border-bottom:1px solid rgba(14,36,63,.06)}
+    .sx-step{display:inline-block;font-size:.7rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--white);background:var(--navy);padding:.4rem .75rem;border-radius:100px;margin-bottom:1rem;margin-right:.75rem}
+    .sx-copy .svc-tag{display:inline-flex;margin-bottom:1rem}
+    .sx-inc li{padding-left:1.75rem}
+    .sx-inc li::before{width:18px;height:18px;top:.05em;border:0;transform:none;border-radius:50%;background:rgba(84,126,188,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.3l2.6 2.6L13 6.5' fill='none' stroke='%23547EBC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+    .sx-price{display:inline-flex;align-items:baseline;gap:.35rem;background:var(--cream);border:1px solid rgba(14,36,63,.08);padding:.6rem 1rem;border-radius:12px;font-size:1.45rem}
+    .sx-row .btn-dark{transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .2s}
+    .sx-row .btn-dark:hover{transform:translateY(-2px)}
+    .sx-row .btn-dark:active{transform:translateY(0);opacity:.85}
+    .sx-shot,.sx-photo,.sx-duo{border-radius:20px}
+    .mid-cta{background:transparent;border:0;padding:1rem 4rem}
+    .mid-cta-inner{background:var(--white);border:1px solid rgba(14,36,63,.07);border-radius:20px;padding:1.75rem 2.25rem;box-shadow:0 18px 40px -30px rgba(14,36,63,.35)}
+    .pricing-section{position:relative;overflow:hidden;margin-top:3rem;background:radial-gradient(700px 400px at 100% 0%,rgba(84,126,188,.3),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(122,164,212,.14),transparent 60%),var(--navy)}
+    .pricing-grid{gap:1.25rem;background:transparent;border-radius:0;overflow:visible;align-items:stretch}
+    .pricing-card{border-radius:22px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .3s}
+    .pricing-card:hover{transform:translateY(-4px)}
+    .pricing-card.featured{background:linear-gradient(160deg,#6b95d1,#4b72ad);border-color:rgba(255,255,255,.25);box-shadow:0 40px 80px -30px rgba(84,126,188,.8);transform:translateY(-14px)}
+    .pricing-card.featured:hover{transform:translateY(-18px)}
+    .pricing-card .pricing-link{display:flex;justify-content:center;padding:.95rem 1rem;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:var(--white)}
+    .pricing-card.featured .pricing-link{background:var(--white);color:var(--navy);border-color:var(--white)}
+    .faq-section{background:var(--cream);padding:6rem 4rem}
+    .faq-inner{max-width:880px}
+    .faq-inner h2{font-size:clamp(1.8rem,3vw,2.6rem);text-transform:uppercase;letter-spacing:-.01em}
+    .faq-item{background:var(--white);border:1px solid rgba(14,36,63,.06);border-radius:16px;padding:1.5rem 1.75rem;margin-bottom:.85rem;box-shadow:0 12px 30px -24px rgba(14,36,63,.35)}
+    .faq-item h3{font-size:1rem}
+    .cta-section{background:var(--cream);padding:2rem 4rem 7rem}
+    .cta-section::before{display:none}
+    .cta-inner{background:radial-gradient(500px 300px at 100% 0%,rgba(84,126,188,.4),transparent 60%),var(--navy);border-radius:28px;padding:4rem;box-shadow:0 40px 80px -40px rgba(14,36,63,.7)}
+    .cta-inner h2{color:var(--white)}
+    .cta-inner p{color:rgba(255,255,255,.72)}
+    .cta-inner .inline-link{color:#a9c6e8}
+    .cta-inner .btn-dark{background:var(--white);color:var(--navy)}
+    .cta-inner .cta-note{color:rgba(255,255,255,.55)}
+    .cta-inner .section-eyebrow{color:var(--blue-l)}
+    @media(max-width:1024px){.hero-split{grid-template-columns:1fr}.hero-visual{height:360px;max-width:560px}}
+    @media(max-width:768px){
+      .page-hero{padding:10rem 1.5rem 3.5rem}
+      .hero-visual{height:280px;margin-top:1rem}
+      .hv-chip{font-size:.6rem}
+      .sx{padding:1.5rem 1rem 3rem}
+      .sx-row{padding:1.5rem;border-radius:22px;gap:1.75rem}
+      .mid-cta{padding:.5rem 1rem}
+      .mid-cta-inner{padding:1.5rem}
+      .pricing-card.featured{transform:none}
+      .faq-section{padding:3.5rem 1rem}
+      .cta-section{padding:1rem 1rem 5rem}
+      .cta-inner{padding:2rem 1.5rem}
+    }
+    @media(prefers-reduced-motion:reduce){.pricing-card,.sx-row .btn-dark{transition:none}}
   </style>
   <script type="application/ld+json">
   {
@@ -569,8 +634,9 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
     <a href="/contact" class="drawer-cta">BOOK A DISCOVERY CALL</a>
   </div>
 
-  <section class="page-hero">
-    <div class="page-hero-inner">
+  <section class="page-hero"><div class="grain"></div>
+    <div class="page-hero-inner hero-split">
+      <div class="hero-copy">
       <div class="eyebrow">Our Services</div>
       <h1>THE SYSTEM THAT DRIVES ENQUIRIES<span class="h1-sub">Digital marketing services in Sydney</span></h1>
       <p>Three things working together: a website that converts, content that builds trust, and ads that drive visibility. Most Sutherland Shire and Sydney businesses are missing at least one of them.</p>
@@ -579,6 +645,13 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
         <a href="#pricing" class="hero-link">See pricing &darr;</a>
       </div>
       <p class="hero-proof">Websites, Google, socials and ads for 12+ Sydney businesses. Month to month, no lock-in.</p>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hv-site"><img src="work/img/salroofing-desktop.jpg" alt="" width="1920" height="1200"></div>
+        <div class="hv-phone"><img src="work/img/nla-social-1.jpg" alt="" width="720" height="900"></div>
+        <div class="hv-lps"><img src="work/img/lps-desktop-v2.jpg" alt="" width="1920" height="1200"></div>
+        <span class="hv-chip hv-c1">Website</span><span class="hv-chip hv-c2">Google</span><span class="hv-chip hv-c3">Socials</span><span class="hv-chip hv-c4">Ads</span>
+      </div>
     </div>
   </section>
 
@@ -609,6 +682,7 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
         <figcaption><a href="/work/sal-roofing">Recent work: SAL Roofing &rarr;</a></figcaption>
       </figure>
       <div class="sx-copy reveal d1">
+        <span class="sx-step">Step 01</span>
         <div class="svc-tag">Foundation</div>
         <h2>Website development</h2>
         <p class="sx-lead">Most business websites look fine and do nothing. We build sites with one job: turn visitors into enquiries. Fast, mobile-first, with a clear next step on every page.</p>
@@ -623,6 +697,7 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
         <figcaption><a href="/work/repair-hvac-services">Recent work: REPAIR HVAC SERVICES &rarr;</a></figcaption>
       </figure>
       <div class="sx-copy reveal d1">
+        <span class="sx-step">Step 02</span>
         <div class="svc-tag">Local visibility</div>
         <h2>Google Business Profile</h2>
         <p class="sx-lead">When someone searches for a local business, the map shows up before any website. We set up, verify and optimise your profile so the calls come to you, not the next listing.</p>
@@ -637,6 +712,7 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
         <figcaption><a href="/work/new-life-air">Recent work: NEW LIFE AIR &rarr;</a></figcaption>
       </figure>
       <div class="sx-copy reveal d1">
+        <span class="sx-step">Step 03</span>
         <div class="svc-tag">Trust</div>
         <h2>Social media and content</h2>
         <p class="sx-lead">Posting more isn't the fix. Posting the right things is. We plan, design and write your content so people who find you can see you're the real deal.</p>
@@ -651,6 +727,7 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
         <figcaption><a href="/work/lps-plumbing-group">Recent work: LPS Plumbing Group &rarr;</a></figcaption>
       </figure>
       <div class="sx-copy reveal d1">
+        <span class="sx-step">Step 04</span>
         <div class="svc-tag">Visibility</div>
         <h2>Paid advertising</h2>
         <p class="sx-lead">Organic reach only goes so far. Meta and Google Ads put you in front of people who are ready to buy, on a budget that suits where your business is at.</p>
