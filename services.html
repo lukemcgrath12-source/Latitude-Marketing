@@ -184,7 +184,7 @@
     .proof-marquee:hover .proof-marquee-track { animation-play-state: paused; }
     .proof-set { display: flex; align-items: center; gap: 3.5rem; flex-shrink: 0; padding-right: 3.5rem; }
     .proof-marquee-track span { font-family: 'Nunito Sans', sans-serif; font-size: .85rem; font-weight: 700; letter-spacing: .04em; color: var(--navy); opacity: .68; white-space: nowrap; }
-    .proof-logo-chip { display: flex; align-items: center; justify-content: center; height: 46px; width: 110px; flex-shrink: 0; opacity: .68; }
+    .proof-logo-chip { display: flex; align-items: center; justify-content: center; height: 64px; width: 150px; flex-shrink: 0; opacity: .95; }
     .proof-logo-chip img { max-height: 100%; max-width: 100%; object-fit: contain; }
     @keyframes proofScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     @media (prefers-reduced-motion: reduce) { .proof-marquee-track { animation: none; } }
@@ -381,6 +381,27 @@
     .pref-source:focus-visible { outline: 2px solid #547EBC; outline-offset: 3px; }
     .pref-source svg { flex: none; }
   
+    .hero-ctas{display:flex;align-items:center;gap:1.5rem;margin-top:2rem;flex-wrap:wrap}
+    .hero-btn{display:inline-flex;align-items:center;background:var(--white);color:var(--navy);text-decoration:none;font-size:.82rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:1rem 2rem;border-radius:100px;transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .2s}
+    .hero-btn:hover{transform:translateY(-2px)}
+    .hero-btn:active{transform:translateY(0);opacity:.85}
+    .hero-link{color:var(--blue-l);font-size:.85rem;font-weight:700;text-decoration:none;letter-spacing:.04em;transition:opacity .2s}
+    .hero-link:hover{opacity:.75}
+    .hero-btn:focus-visible,.hero-link:focus-visible,.inline-link:focus-visible{outline:2px solid var(--blue-l);outline-offset:3px}
+    .page-hero p.hero-proof{margin-top:1.25rem;font-size:.82rem;color:rgba(255,255,255,.55);font-weight:600;max-width:none}
+    .sx-price{font-size:1.6rem;font-weight:900;letter-spacing:-.02em;color:var(--navy);margin:0 0 1.25rem}
+    .sx-price span{font-size:.85rem;font-weight:600;letter-spacing:0;color:var(--muted)}
+    .sx-jump a.sx-jump-price{background:var(--navy);color:var(--white);border-color:var(--navy)}
+    .inline-link{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+    .m-bar{display:none}
+    @media(max-width:768px){
+      .m-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:90;display:flex;gap:8px;padding:6px;border-radius:999px;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);box-shadow:0 2px 6px rgba(14,36,63,.12),0 16px 32px -10px rgba(14,36,63,.4)}
+      .m-bar a{flex:1;text-align:center;padding:.85rem .5rem;border-radius:999px;font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:transform .2s,opacity .2s}
+      .m-bar a:active{transform:scale(.97);opacity:.85}
+      .m-call{color:var(--navy);border:1px solid rgba(14,36,63,.15)}
+      .m-mock{background:var(--navy);color:var(--white)}
+      body{padding-bottom:84px}
+    }
     .call-fab { display:none; }
     @media (max-width: 768px) {
       .call-fab { position:fixed; right:16px; bottom:16px; z-index:90; display:inline-flex; align-items:center; gap:.5rem; padding:.8rem 1.15rem; border-radius:999px; background:linear-gradient(180deg,#1b3a63 0%,#0E243F 100%); color:#fff; font-size:.8rem; font-weight:600; letter-spacing:.04em; text-decoration:none; box-shadow:0 2px 4px rgba(14,36,63,.25),0 14px 28px -8px rgba(14,36,63,.55); transition:transform .25s cubic-bezier(.34,1.56,.64,1),opacity .25s; }
@@ -467,7 +488,7 @@
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.latitudemarketing.au/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://www.latitudemarketing.au/services"}]}
   </script>
 <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the free call actually a sales pitch?", "acceptedAnswer": {"@type": "Answer", "text": "No. It's 20 minutes to understand your business and give you an honest read on what's costing you enquiries right now. If that means recommending less than a full package, we'll say so."}}, {"@type": "Question", "name": "Can I just get one service, not the full system?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Website, content, and paid ads each stand on their own. Most businesses start with one and add the others once the foundation is working."}}, {"@type": "Question", "name": "How long until I see results?", "acceptedAnswer": {"@type": "Answer", "text": "It depends where you're starting from. We'll give you a realistic timeline on the call rather than a generic promise."}}, {"@type": "Question", "name": "How quickly will I hear back?", "acceptedAnswer": {"@type": "Answer", "text": "Every enquiry is answered within one business day. Once we're working together, every client gets a set weekly check-in, so you always know what's been done and what's next."}}, {"@type": "Question", "name": "I'm not in the Sutherland Shire, can you still help?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We're based in the Sutherland Shire and know it best, but we work with businesses across Sydney."}}, {"@type": "Question", "name": "Do I need to sign a long-term contract?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs month-to-month, no lock-in contract. If it's working, you stay. If it's not, you're free to go."}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Websites start from $695, Google Business Profile setup is $295, social media from $249 a month and ads management from $349 a month plus your own ad spend. Your exact price comes after a free mockup or call, based on what you actually need."}}, {"@type": "Question", "name": "What do I need to send you?", "acceptedAnswer": {"@type": "Answer", "text": "Your logo if you have one, a few photos of your work, the suburbs you cover and your licence or ABN details. We write the copy and handle the rest."}}, {"@type": "Question", "name": "Is the free call actually a sales pitch?", "acceptedAnswer": {"@type": "Answer", "text": "No. It's 20 minutes to understand your business and give you an honest read on what's costing you enquiries right now. If that means recommending less than a full package, we'll say so."}}, {"@type": "Question", "name": "Can I just get one service, not the full system?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Website, content, and paid ads each stand on their own. Most businesses start with one and add the others once the foundation is working."}}, {"@type": "Question", "name": "How long until I see results?", "acceptedAnswer": {"@type": "Answer", "text": "It depends where you're starting from. We'll give you a realistic timeline on the call rather than a generic promise."}}, {"@type": "Question", "name": "How quickly will I hear back?", "acceptedAnswer": {"@type": "Answer", "text": "Every enquiry is answered within one business day. Once we're working together, every client gets a set weekly check-in, so you always know what's been done and what's next."}}, {"@type": "Question", "name": "I'm not in the Sutherland Shire, can you still help?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We're based in the Sutherland Shire and know it best, but we work with businesses across Sydney."}}, {"@type": "Question", "name": "Do I need to sign a long-term contract?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs month-to-month, no lock-in contract. If it's working, you stay. If it's not, you're free to go."}}]}
   </script>
 <!-- Meta Pixel Code -->
 <script>
@@ -553,6 +574,11 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
       <div class="eyebrow">Our Services</div>
       <h1>THE SYSTEM THAT DRIVES ENQUIRIES<span class="h1-sub">Digital marketing services in Sydney</span></h1>
       <p>Three things working together: a website that converts, content that builds trust, and ads that drive visibility. Most Sutherland Shire and Sydney businesses are missing at least one of them.</p>
+      <div class="hero-ctas">
+        <a href="/contact" class="hero-btn">Get a free mockup</a>
+        <a href="#pricing" class="hero-link">See pricing &darr;</a>
+      </div>
+      <p class="hero-proof">Websites, Google, socials and ads for 12+ Sydney businesses. Month to month, no lock-in.</p>
     </div>
   </section>
 
@@ -574,7 +600,7 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
   </div>
 
   <!-- SERVICES -->
-  <nav class="sx-jump" aria-label="Services on this page"><div class="sx-jump-in"><a href="#websites">Website development</a><a href="#social">Social media and content</a><a href="#ads">Paid advertising</a><a href="#gbp">Google Business Profile</a><a href="#brand">Brand strategy and positioning</a></div></nav>
+  <nav class="sx-jump" aria-label="Services on this page"><div class="sx-jump-in"><a href="#websites">Website development</a><a href="#gbp">Google Business Profile</a><a href="#social">Social media and content</a><a href="#ads">Paid advertising</a><a href="#pricing" class="sx-jump-price">Pricing</a></div></nav>
 
   <section class="sx" aria-label="Our services">
     <article class="sx-row" id="websites">
@@ -587,59 +613,50 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
         <h2>Website development</h2>
         <p class="sx-lead">Most business websites look fine and do nothing. We build sites with one job: turn visitors into enquiries. Fast, mobile-first, with a clear next step on every page.</p>
         <ul class="sx-inc"><li>Custom design in your brand</li><li>Mobile-first, fast build</li><li>Forms wired to your inbox</li><li>Analytics and conversion tracking</li><li>On-page SEO foundations</li><li>Google Business Profile link-up</li></ul>
-        <div class="sx-links"><a href="/contact" class="btn-dark">Get a quote</a><a href="/services/website-development" class="svc-proof-link">Full details<span class="sr-only"> on website development</span> &rarr;</a></div>
-      </div>
-    </article>
-    <article class="sx-row sx-flip" id="social">
-      <figure class="sx-media reveal">
-        <div class="sx-duo"><img src="work/img/gymea-s1.jpg" alt="The Gymea Lily Instagram post promoting the Gymea Village Festival" loading="lazy" width="720" height="900"><img src="work/img/gymea-s2.jpg" alt="The Gymea Lily Instagram post promoting home fragrance" loading="lazy" width="720" height="900"></div>
-        <figcaption><a href="/work/the-gymea-lily">Recent work: The Gymea Lily &rarr;</a></figcaption>
-      </figure>
-      <div class="sx-copy reveal d1">
-        <div class="svc-tag">Trust</div>
-        <h2>Social media and content</h2>
-        <p class="sx-lead">Posting more isn't the fix. Posting the right things is. We plan, design and write your content so people who find you can see you're the real deal.</p>
-        <ul class="sx-inc"><li>Monthly content calendar</li><li>Graphics and captions</li><li>Instagram, Facebook and LinkedIn</li><li>Stories and Reels</li><li>Comment and DM monitoring</li><li>Monthly report</li></ul>
-        <div class="sx-links"><a href="/contact" class="btn-dark">Get a quote</a><a href="/services/social-media" class="svc-proof-link">Full details<span class="sr-only"> on social media and content</span> &rarr;</a></div>
-      </div>
-    </article>
-    <article class="sx-row" id="ads">
-      <figure class="sx-media reveal">
-        <div class="sx-photo"><img src="project-hvac.jpg" alt="Zac and Jack from REPAIR HVAC SERVICES" loading="lazy" width="900" height="1080"></div>
-        <figcaption><a href="/work/repair-hvac-services">Recent work: REPAIR HVAC SERVICES &rarr;</a></figcaption>
-      </figure>
-      <div class="sx-copy reveal d1">
-        <div class="svc-tag">Visibility</div>
-        <h2>Paid advertising</h2>
-        <p class="sx-lead">Organic reach only goes so far. Meta and Google Ads put you in front of people who are ready to buy, on a budget that suits where your business is at.</p>
-        <ul class="sx-inc"><li>Meta Ads: Facebook and Instagram</li><li>Google Search Ads</li><li>Audience and keyword setup</li><li>Ad copy and creative</li><li>Pixel and conversion tracking</li><li>Weekly optimisation</li></ul>
-        <div class="sx-links"><a href="/contact" class="btn-dark">Get a quote</a><a href="/services/paid-advertising" class="svc-proof-link">Full details<span class="sr-only"> on paid advertising</span> &rarr;</a></div>
+        <div class="sx-price">From $695<span> one-off</span></div>
+        <div class="sx-links"><a href="/contact" class="btn-dark">Get a free mockup</a><a href="/services/website-development" class="svc-proof-link">Full details<span class="sr-only"> on website development</span> &rarr;</a></div>
       </div>
     </article>
     <article class="sx-row sx-flip" id="gbp">
       <figure class="sx-media reveal">
-        <div class="sx-photo"><img src="project-sportsgift.jpg" alt="SportsGift Trophies showroom" loading="lazy" width="900" height="1080"></div>
-        <figcaption><a href="/work/sportsgift-trophies">Recent work: SportsGift Trophies &rarr;</a></figcaption>
+        <div class="sx-photo"><img src="project-hvac.jpg" alt="Zac and Jack from REPAIR HVAC SERVICES" loading="lazy" width="900" height="1080"></div>
+        <figcaption><a href="/work/repair-hvac-services">Recent work: REPAIR HVAC SERVICES &rarr;</a></figcaption>
       </figure>
       <div class="sx-copy reveal d1">
         <div class="svc-tag">Local visibility</div>
         <h2>Google Business Profile</h2>
         <p class="sx-lead">When someone searches for a local business, the map shows up before any website. We set up, verify and optimise your profile so the calls come to you, not the next listing.</p>
         <ul class="sx-inc"><li>Claim and verification</li><li>Categories and service areas</li><li>Photos, hours and description</li><li>Review request link</li><li>Regular Google posts</li><li>Call and click tracking</li></ul>
-        <div class="sx-links"><a href="/contact" class="btn-dark">Get a quote</a><a href="/services/google-business-profile" class="svc-proof-link">Full details<span class="sr-only"> on Google Business Profile</span> &rarr;</a></div>
+        <div class="sx-price">$295<span> setup</span></div>
+        <div class="sx-links"><a href="/contact" class="btn-dark">Get a free mockup</a><a href="/services/google-business-profile" class="svc-proof-link">Full details<span class="sr-only"> on Google Business Profile</span> &rarr;</a></div>
       </div>
     </article>
-    <article class="sx-row" id="brand">
+    <article class="sx-row" id="social">
       <figure class="sx-media reveal">
-        <div class="sx-shot"><img src="work/img/og-strictlybins.jpg" alt="Strictly Bins brand and website by Latitude Marketing" loading="lazy" width="1200" height="630"></div>
-        <figcaption><a href="/work/strictly-bins">Recent work: Strictly Bins &rarr;</a></figcaption>
+        <div class="sx-duo"><img src="work/img/nla-social-1.jpg" alt="NEW LIFE AIR Instagram post" loading="lazy" width="720" height="900"><img src="work/img/nla-social-2.jpg" alt="NEW LIFE AIR Instagram post" loading="lazy" width="720" height="900"></div>
+        <figcaption><a href="/work/new-life-air">Recent work: NEW LIFE AIR &rarr;</a></figcaption>
       </figure>
       <div class="sx-copy reveal d1">
-        <div class="svc-tag">Strategy</div>
-        <h2>Brand strategy and positioning</h2>
-        <p class="sx-lead">Before you spend on ads or content, you need to know who you're talking to and why they should pick you. We sharpen the message so every dollar works harder.</p>
-        <ul class="sx-inc"><li>Target audience definition</li><li>Message and tone of voice</li><li>Competitor positioning audit</li><li>Offer framing</li><li>Visual brand direction</li><li>Marketing roadmap</li></ul>
-        <div class="sx-links"><a href="/contact" class="btn-dark">Get a quote</a><a href="/services/brand-strategy" class="svc-proof-link">Full details<span class="sr-only"> on brand strategy</span> &rarr;</a></div>
+        <div class="svc-tag">Trust</div>
+        <h2>Social media and content</h2>
+        <p class="sx-lead">Posting more isn't the fix. Posting the right things is. We plan, design and write your content so people who find you can see you're the real deal.</p>
+        <ul class="sx-inc"><li>Monthly content calendar</li><li>Graphics and captions</li><li>Instagram, Facebook and LinkedIn</li><li>Stories and Reels</li><li>Comment and DM monitoring</li><li>Monthly report</li></ul>
+        <div class="sx-price">From $249<span> /month</span></div>
+        <div class="sx-links"><a href="/contact" class="btn-dark">Get a free mockup</a><a href="/services/social-media" class="svc-proof-link">Full details<span class="sr-only"> on social media and content</span> &rarr;</a></div>
+      </div>
+    </article>
+    <article class="sx-row sx-flip" id="ads">
+      <figure class="sx-media reveal">
+        <div class="sx-shot"><img src="work/img/lps-desktop-v2.jpg" alt="LPS Plumbing Group website, running Google Ads with Latitude Marketing" loading="lazy" width="1920" height="1200"></div>
+        <figcaption><a href="/work/lps-plumbing-group">Recent work: LPS Plumbing Group &rarr;</a></figcaption>
+      </figure>
+      <div class="sx-copy reveal d1">
+        <div class="svc-tag">Visibility</div>
+        <h2>Paid advertising</h2>
+        <p class="sx-lead">Organic reach only goes so far. Meta and Google Ads put you in front of people who are ready to buy, on a budget that suits where your business is at.</p>
+        <ul class="sx-inc"><li>Meta Ads: Facebook and Instagram</li><li>Google Search Ads</li><li>Audience and keyword setup</li><li>Ad copy and creative</li><li>Pixel and conversion tracking</li><li>Weekly optimisation</li></ul>
+        <div class="sx-price">From $349<span> /month, plus your ad spend</span></div>
+        <div class="sx-links"><a href="/contact" class="btn-dark">Get a free mockup</a><a href="/services/paid-advertising" class="svc-proof-link">Full details<span class="sr-only"> on paid advertising</span> &rarr;</a></div>
       </div>
     </article>
   </section>
@@ -649,9 +666,10 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
     <div class="mid-cta-inner reveal">
       <div class="mid-cta-text">
         <h3>Also offered</h3>
-        <p>Three more pieces for businesses ready to go further.</p>
+        <p>Four more pieces for businesses ready to go further.</p>
       </div>
       <div style="display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:flex-end;">
+        <a href="/services/brand-strategy" class="svc-proof-link">Brand Strategy &rarr;</a>
         <a href="/services/performance-marketing" class="svc-proof-link">Performance Marketing &rarr;</a>
         <a href="/services/ai-search-visibility" class="svc-proof-link">AI Search Visibility &rarr;</a>
         <a href="/services/ai-setup-management" class="svc-proof-link">AI Setup &amp; Management &rarr;</a>
@@ -664,16 +682,16 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
     <div class="mid-cta-inner reveal">
       <div class="mid-cta-text">
         <h3>Not sure which of these you actually need?</h3>
-        <p>That's exactly what the free discovery call is for. 20 minutes, no pitch.</p>
+        <p>Get a free mockup of your site first, or <a href="/contact" class="inline-link">book a 20 minute call</a>. No pitch.</p>
       </div>
-      <a href="/contact" class="btn-dark">BOOK A DISCOVERY CALL</a>
+      <a href="/contact" class="btn-dark">GET A FREE MOCKUP</a>
     </div>
   </section>
 
   <!-- PACKAGES -->
   
 
-<section class="pricing-section">
+<section class="pricing-section" id="pricing">
     <div class="pricing-inner">
       <div class="reveal">
         <div class="pricing-eyebrow">Packages</div>
@@ -732,6 +750,14 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
     <div class="faq-inner">
       <h2>Common questions</h2>
       <div class="faq-item reveal">
+        <h3>How much does it cost?</h3>
+        <p>Websites start from $695, Google Business Profile setup is $295, social media from $249 a month and ads management from $349 a month plus your own ad spend. Your exact price comes after a free mockup or call, based on what you actually need.</p>
+      </div>
+      <div class="faq-item reveal">
+        <h3>What do I need to send you?</h3>
+        <p>Your logo if you have one, a few photos of your work, the suburbs you cover and your licence or ABN details. We write the copy and handle the rest.</p>
+      </div>
+      <div class="faq-item reveal">
         <h3>Is the free call actually a sales pitch?</h3>
         <p>No. It's 20 minutes to understand your business and give you an honest read on what's costing you enquiries right now. If that means recommending less than a full package, we'll say so.</p>
       </div>
@@ -764,11 +790,11 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
       <div class="cta-text">
         <div class="section-eyebrow">Not sure where to start?</div>
         <h2>LET'S FIND THE RIGHT FIT FOR YOU</h2>
-        <p>Book a free discovery call and we'll tell you honestly what would move the needle most for your business right now.</p>
+        <p>We'll mock up what your new site could look like, free. Then you decide if it's worth doing. Prefer to talk first? <a href="tel:+61435547317" class="inline-link">Call Luke on 0435 547 317</a>.</p>
       </div>
       <div class="cta-right">
-        <a href="/contact" class="btn-dark">BOOK A DISCOVERY CALL</a>
-        <span class="cta-note" style="text-align:center;width:100%;">Free &middot; No obligation &middot; 20 minutes</span>
+        <a href="/contact" class="btn-dark">GET A FREE MOCKUP</a>
+        <span class="cta-note" style="text-align:center;width:100%;">Free &middot; No obligation &middot; Back to you within a day</span>
       </div>
     </div>
   </section>
@@ -900,6 +926,6 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
 <script src="/assets/lm-convert.js" defer></script>
-  <a class="call-fab" href="tel:+61435547317" aria-label="Call Luke on 0435 547 317"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call Luke</a>
+  <div class="m-bar"><a href="tel:+61435547317" class="m-call">Call Luke</a><a href="/contact" class="m-mock">Free mockup</a></div>
 </body>
 </html>
