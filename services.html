@@ -139,6 +139,10 @@
     .pricing-eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:.67rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:1.4rem;}
     .pricing-eyebrow::before{content:'';display:block;width:22px;height:1.5px;background:rgba(255,255,255,.2);border-radius:2px;}
     .pricing-inner h2{font-family:'Nunito Sans',sans-serif;font-size:clamp(2rem,3.8vw,3.25rem);font-weight:800;line-height:1.07;letter-spacing:.04em;color:var(--white);margin-bottom:1rem;}
+    .pkg-price{font-size:2.4rem;font-weight:900;letter-spacing:-.03em;color:var(--white);line-height:1;margin:.25rem 0 1.25rem}
+    .pkg-price em{display:block;font-style:normal;font-size:.66rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:.4rem}
+    .pkg-price small{font-size:.85rem;font-weight:600;letter-spacing:0;color:rgba(255,255,255,.55);margin-left:.2rem}
+    .pricing-card.featured .pkg-price em,.pricing-card.featured .pkg-price small{color:rgba(255,255,255,.8)}
     .pkg-note{font-size:.95rem;color:rgba(255,255,255,.6);line-height:1.75;max-width:520px;margin-bottom:3rem;}
     .pricing-inner h2 em{color:var(--blue-l);font-style:normal;}
     .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.08);border-radius:12px;overflow:hidden;}
@@ -674,12 +678,13 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
       <div class="reveal">
         <div class="pricing-eyebrow">Packages</div>
         <h2>THREE WAYS TO WORK WITH US</h2>
-        <p class="pkg-note">Every package is quoted to your business after a free call, so you only pay for what you need. Month to month, no lock-in.</p>
+        <p class="pkg-note">Starting prices below. Every package is shaped to your business after a free call, so you only pay for what you need. Month to month, no lock-in. Prices exclude GST.</p>
       </div>
       <div class="pricing-grid">
         <div class="pricing-card reveal">
           <div class="pricing-badge">STARTER</div>
           <h3>FOUNDATION</h3>
+          <div class="pkg-price"><em>From</em>$695<small> one-off</small></div>
           <p>For businesses that need a solid digital foundation: a website and Google presence that actually works.</p>
           <ul class="pricing-items">
             <li>Custom website up to 5 pages</li>
@@ -688,11 +693,12 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
             <li>Mobile optimised build</li>
             <li>On-page SEO foundations</li>
           </ul>
-          <a href="/contact" class="pricing-link">Get a quote →</a>
+          <a href="/contact" class="pricing-link">Get a free mockup →</a>
         </div>
         <div class="pricing-card featured reveal d1">
           <div class="pricing-badge">RECOMMENDED</div>
           <h3>GROWTH</h3>
+          <div class="pkg-price"><em>From</em>$449<small> /month</small></div>
           <p>Website plus ongoing content and social. Everything you need to build trust and stay visible every month.</p>
           <ul class="pricing-items">
             <li>Everything in Foundation</li>
@@ -701,11 +707,12 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
             <li>Instagram and Facebook management</li>
             <li>Monthly performance report</li>
           </ul>
-          <a href="/contact" class="pricing-link">Get a quote →</a>
+          <a href="/contact" class="pricing-link">Get a free mockup →</a>
         </div>
         <div class="pricing-card reveal d2">
           <div class="pricing-badge">FULL SYSTEM</div>
           <h3>SCALE</h3>
+          <div class="pkg-price"><em>From</em>$749<small> /month</small></div>
           <p>The complete package. Website, content, and paid ads working together to drive consistent enquiries every month.</p>
           <ul class="pricing-items">
             <li>Everything in Growth</li>
@@ -714,7 +721,7 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
             <li>Conversion tracking and optimisation</li>
             <li>Weekly ad performance reports</li>
           </ul>
-          <a href="/contact" class="pricing-link">Get a quote →</a>
+          <a href="/contact" class="pricing-link">Get a free mockup →</a>
         </div>
       </div>
     </div>
