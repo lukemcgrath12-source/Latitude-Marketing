@@ -432,6 +432,16 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
     .cp-inner{max-width:1200px;margin:0 auto;}
     .price{font-size:2.6rem;font-weight:900;color:var(--white);letter-spacing:-.02em;margin:-.25rem 0 1rem;line-height:1}
     .price small{font-size:.85rem;font-weight:600;opacity:.6;letter-spacing:.02em}
+    .addon-group{font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:3rem 0 -1.75rem}
+    .addon-buy{margin-top:1.4rem;display:inline-flex;align-items:center;justify-content:center;padding:.85rem 1.2rem;border-radius:8px;background:var(--navy);color:var(--white);font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:transform .2s cubic-bezier(.34,1.56,.64,1),opacity .2s}
+    .addon-buy:hover{transform:translateY(-2px)}
+    .addon-buy:active{transform:translateY(0);opacity:.85}
+    .addon-buy:focus-visible{outline:2px solid var(--blue-l);outline-offset:3px}
+    .addon.addon-feature{background:var(--navy);color:var(--white)}
+    .addon.addon-feature p,.addon.addon-feature .aprice small{color:rgba(255,255,255,.7)}
+    .addon.addon-feature li{color:var(--white)}
+    .addon.addon-feature .addon-buy{background:var(--white);color:var(--navy)}
+    .addon-note{margin-top:1.5rem;font-size:.82rem;color:var(--muted)}
     .addon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3rem}
     .addon{background:var(--white);border:1px solid rgba(14,36,63,.08);border-radius:12px;padding:2rem;box-shadow:0 1px 2px rgba(14,36,63,.04),0 8px 24px rgba(14,36,63,.05);display:flex;flex-direction:column}
     .addon .tag{font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:1rem}
@@ -541,7 +551,7 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
             <li>Broken link and form checks</li>
             <li>Small text or phone number fixes</li>
           </ul>
-          <a href="mailto:info@latitudemarketing.au?subject=Care%20plan%20$49" class="pricing-link">Choose Care →</a>
+          <a href="mailto:info@latitudemarketing.au?subject=Care%20plan%20$49" data-pay="care" class="pricing-link">Choose Care →</a>
         </div>
         <div class="pricing-card featured reveal d1">
           <div class="pricing-badge">MOST POPULAR</div>
@@ -555,7 +565,7 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
             <li>Enquiry and visitor tracking kept running</li>
             <li>Quick monthly update on how the site is going</li>
           </ul>
-          <a href="mailto:info@latitudemarketing.au?subject=Care%20plan%20$99" class="pricing-link">Choose Care Plus →</a>
+          <a href="mailto:info@latitudemarketing.au?subject=Care%20plan%20$99" data-pay="care-plus" class="pricing-link">Choose Care Plus →</a>
         </div>
         <div class="pricing-card reveal d2">
           <div class="pricing-badge">VISIBILITY</div>
@@ -569,7 +579,7 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
             <li>Missed-call text back, so no lead goes cold</li>
             <li>Google reviews shown on your website</li>
           </ul>
-          <a href="mailto:info@latitudemarketing.au?subject=Care%20plan%20$199" class="pricing-link">Choose Growth →</a>
+          <a href="mailto:info@latitudemarketing.au?subject=Care%20plan%20$199" data-pay="care-growth" class="pricing-link">Choose Growth →</a>
         </div>
       </div>
       <p class="fine">Prices exclude GST. Billed monthly. Cancel any time.</p>
@@ -580,50 +590,101 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
     <div class="cp-inner">
       <div class="section-eyebrow">Add-ons</div>
       <h2 class="display">GET MORE <em>ENQUIRIES</em></h2>
+      <h3 class="addon-group">One-off</h3>
       <div class="addon-grid">
         <div class="addon reveal">
           <div class="tag">One-off</div>
-          <h3>Tracking setup</h3>
-          <div class="aprice">$249</div>
-          <p>See exactly where every enquiry comes from before you spend a dollar on ads.</p>
-          <ul><li>Meta Pixel installed</li><li>Thank-you page after every form</li><li>Google and Meta conversion events</li><li>Tested with a real enquiry</li></ul>
+          <h3>Social and Google setup</h3>
+          <div class="aprice">$295</div>
+          <p>Facebook, Instagram and Google Business Profile set up properly, so customers find you wherever they look.</p>
+          <ul><li>Facebook page and Instagram business account</li><li>Google Business Profile, categories and hours</li><li>Logo, cover images and bio written for you</li><li>Linked to your website</li></ul>
+          <a class="addon-buy" data-pay="setup" href="mailto:info@latitudemarketing.au?subject=Social%20and%20Google%20setup">Get this →</a>
         </div>
         <div class="addon reveal d1">
-          <div class="tag">Monthly</div>
-          <h3>Ads management</h3>
-          <div class="aprice">$350<small> /month</small></div>
-          <p>Meta and Google ads set up, run and adjusted each week to bring in jobs.</p>
-          <ul><li>Campaign setup and ad copy</li><li>Weekly checks and changes</li><li>Monthly results report</li><li>Ad spend stays in your account, no markup</li></ul>
+          <div class="tag">One-off</div>
+          <h3>Tracking setup</h3>
+          <div class="aprice">$295</div>
+          <p>See exactly where every enquiry comes from before you spend a dollar on ads.</p>
+          <ul><li>Calls and form enquiries tracked</li><li>Google and Meta conversion events</li><li>Thank-you page after every form</li><li>Tested with a real enquiry</li></ul>
+          <a class="addon-buy" data-pay="tracking" href="mailto:info@latitudemarketing.au?subject=Tracking%20setup">Get this →</a>
         </div>
         <div class="addon reveal d2">
-          <div class="tag">Monthly</div>
-          <h3>Content</h3>
-          <div class="aprice">$450<small> /month</small></div>
-          <p>A weekly plan and posts that keep your socials active and your business top of mind.</p>
-          <ul><li>Weekly content plan</li><li>3 posts a week on Instagram and Facebook</li><li>Stories each week</li><li>Scheduled and posted for you</li></ul>
+          <div class="tag">One-off</div>
+          <h3>Extra landing page</h3>
+          <div class="aprice">$349</div>
+          <p>A new service or suburb page built to bring in more searches and more enquiries.</p>
+          <ul><li>Written for local search</li><li>Enquiry form and tracking included</li><li>Linked into your existing site</li><li>Live within the week</li></ul>
+          <a class="addon-buy" data-pay="page" href="mailto:info@latitudemarketing.au?subject=Extra%20landing%20page">Get this →</a>
         </div>
         <div class="addon reveal">
+          <div class="tag">One-off</div>
+          <h3>Google review kit</h3>
+          <div class="aprice">$99</div>
+          <p>Make it easy for happy customers to leave you a Google review.</p>
+          <ul><li>QR code card to hand out on the job</li><li>Review request text ready to send</li><li>Direct link to your Google review page</li><li>Print-ready files</li></ul>
+          <a class="addon-buy" data-pay="reviews" href="mailto:info@latitudemarketing.au?subject=Google%20review%20kit">Get this →</a>
+        </div>
+        <div class="addon reveal d1">
+          <div class="tag">One-off</div>
+          <h3>Extra reels</h3>
+          <div class="aprice">$75<small> each</small></div>
+          <p>Short videos from your jobs, edited and posted to your socials.</p>
+          <ul><li>Filmed from your own job footage</li><li>Captions and music added</li><li>Posted to Instagram and Facebook</li><li>4 for $250</li></ul>
+          <a class="addon-buy" data-pay="reel" href="mailto:info@latitudemarketing.au?subject=Extra%20reels">Get this →</a>
+        </div>
+        <div class="addon reveal d2">
           <div class="tag">One-off</div>
           <h3>Print and brand</h3>
           <div class="aprice">Quoted</div>
           <p>Matching print so your business looks the same everywhere customers see it.</p>
           <ul><li>Business cards and flyers</li><li>Van and signage artwork</li><li>Quote and invoice templates</li><li>Print-ready files</li></ul>
-        </div>
-        <div class="addon reveal d1">
-          <div class="tag">One-off</div>
-          <h3>New pages</h3>
-          <div class="aprice">Quoted</div>
-          <p>Extra service or suburb pages to show up for more searches.</p>
-          <ul><li>Service and suburb pages</li><li>Written for local search</li><li>Linked into your existing site</li></ul>
-        </div>
-        <div class="addon reveal d2">
-          <div class="tag">Bundle</div>
-          <h3>Full system</h3>
-          <div class="aprice">Ask us</div>
-          <p>Website care, content and ads working together. Bundled pricing when you combine them.</p>
-          <ul><li>One plan, one monthly invoice</li><li>One person to deal with</li><li>Month to month</li></ul>
+          <a class="addon-buy" data-pay="print" href="mailto:info@latitudemarketing.au?subject=Print%20and%20brand">Get a quote →</a>
         </div>
       </div>
+      <h3 class="addon-group">Monthly</h3>
+      <div class="addon-grid">
+        <div class="addon reveal">
+          <div class="tag">Monthly</div>
+          <h3>Social Starter</h3>
+          <div class="aprice">$249<small> /month</small></div>
+          <p>Your socials kept active every week, so customers see you're busy and trusted.</p>
+          <ul><li>8 posts a month on Instagram and Facebook</li><li>Written and designed for you</li><li>Scheduled and posted</li><li>Monthly check-in</li></ul>
+          <a class="addon-buy" data-pay="social-starter" href="mailto:info@latitudemarketing.au?subject=Social%20Starter">Get this →</a>
+        </div>
+        <div class="addon reveal d1">
+          <div class="tag">Monthly</div>
+          <h3>Social Growth</h3>
+          <div class="aprice">$449<small> /month</small></div>
+          <p>More posts, reels and stories to keep your business top of mind.</p>
+          <ul><li>12 posts a month</li><li>4 reels a month</li><li>Stories each week</li><li>Monthly content plan</li></ul>
+          <a class="addon-buy" data-pay="social-growth" href="mailto:info@latitudemarketing.au?subject=Social%20Growth">Get this →</a>
+        </div>
+        <div class="addon reveal d2">
+          <div class="tag">Monthly</div>
+          <h3>Ads management</h3>
+          <div class="aprice">$349<small> /month</small></div>
+          <p>Google or Meta ads set up, run and adjusted each week to bring in jobs.</p>
+          <ul><li>Campaign setup and ad copy</li><li>Weekly checks and changes</li><li>Monthly results report</li><li>Ad spend stays in your account, no markup</li></ul>
+          <a class="addon-buy" data-pay="ads-one" href="mailto:info@latitudemarketing.au?subject=Ads%20management">Get this →</a>
+        </div>
+        <div class="addon reveal">
+          <div class="tag">Monthly</div>
+          <h3>Google and Meta ads</h3>
+          <div class="aprice">$549<small> /month</small></div>
+          <p>Both platforms run together, so you show up when people search and when they scroll.</p>
+          <ul><li>Everything in Ads management</li><li>Google Search and Meta campaigns</li><li>One combined monthly report</li><li>Ad spend stays in your account, no markup</li></ul>
+          <a class="addon-buy" data-pay="ads-two" href="mailto:info@latitudemarketing.au?subject=Google%20and%20Meta%20ads">Get this →</a>
+        </div>
+        <div class="addon addon-feature reveal d1">
+          <div class="tag">Bundle</div>
+          <h3>Visibility bundle</h3>
+          <div class="aprice">$749<small> /month</small></div>
+          <p>Website, content and ads working as one system. Saves $148 a month on buying them separately.</p>
+          <ul><li>Social Growth</li><li>Ads management on one platform</li><li>Care Plus website plan</li><li>One monthly invoice, month to month</li></ul>
+          <a class="addon-buy" data-pay="bundle" href="mailto:info@latitudemarketing.au?subject=Visibility%20bundle">Get this →</a>
+        </div>
+      </div>
+      <p class="addon-note">Prices exclude GST. Monthly plans are paid a month in advance, month to month, cancel any time.</p>
 
       <div class="ref reveal">
         <div>
@@ -778,5 +839,9 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
   <script defer src="/_vercel/insights/script.js"></script>
 <script src="/assets/lm-convert.js" defer></script>
   <a class="call-fab" href="tel:+61435547317" aria-label="Call Luke on 0435 547 317"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call Luke</a>
+<script>
+/* Square payment links: add each URL here and its button switches from email to checkout */
+(function(){var PAY={};document.querySelectorAll('[data-pay]').forEach(function(a){var u=PAY[a.getAttribute('data-pay')];if(u){a.href=u;a.target='_blank';a.rel='noopener';}});})();
+</script>
 </body>
 </html>
