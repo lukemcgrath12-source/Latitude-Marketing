@@ -1456,23 +1456,23 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
     </div>
   </section>
 
-  <!-- ══ FREE HOMEPAGE BUILD ══ -->
-  <section class="fb-section" id="free-build">
+  <!-- ══ VISIBILITY CHECK ══ -->
+  <section class="fb-section" id="visibility-check">
     <div class="section-wrap fb-grid">
       <div class="fb-copy reveal">
-        <div class="eyebrow" style="color:var(--blue-l)">Free homepage build</div>
-        <h2 class="display" style="color:#fff">SEE YOUR NEW SITE <em>BEFORE</em> YOU PAY A CENT</h2>
-        <p>Tell us your business and suburb. We will build your new homepage, hand made around your work, and send you the link to look at on your phone.</p>
+        <div class="eyebrow" style="color:var(--blue-l)">Free visibility check</div>
+        <h2 class="display" style="color:#fff">SEE HOW YOU SHOW UP <em>ON GOOGLE</em></h2>
+        <p>Tell us your business and what you do. We will search for you the way a local customer would, then send you what comes up and what we would fix first.</p>
         <ul class="fb-list">
           <li><span>1</span>You fill this in. Takes 30 seconds.</li>
-          <li><span>2</span>We build your homepage, usually within the week.</li>
-          <li><span>3</span>You get a private link. Love it, we finish it. Don't, no worries.</li>
+          <li><span>2</span>We check Google, Maps, your website and your socials.</li>
+          <li><span>3</span>You get a short rundown by text or email within one business day.</li>
         </ul>
-        <p class="fb-small">No lock-in. No sales pressure. Shire and Sydney businesses.</p>
+        <p class="fb-small">Free. No obligation. No sales pitch.</p>
       </div>
       <form class="fb-form reveal" id="freeBuildForm" action="https://formspree.io/f/mjglroqj" method="POST">
-        <input type="hidden" name="_subject" value="Free homepage build request">
-        <input type="hidden" name="source" value="guide google-ads-for-tradies-first-month free build">
+        <input type="hidden" name="_subject" value="Visibility check request">
+        <input type="hidden" name="source" value="guide google-ads-for-tradies-first-month visibility check">
         <label>Business name<input name="business" required autocomplete="organization"></label>
         <label>What you do<input name="trade" placeholder="e.g. Roofing, café, hair salon" required></label>
         <label>Suburb<input name="suburb" required></label>
@@ -1480,7 +1480,7 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
         <label>Your name<input name="name" required autocomplete="name"></label>
         <label>Mobile<input name="phone" type="tel" required autocomplete="tel"></label>
         <label>Email <small>(optional)</small><input name="email" type="email" autocomplete="email"></label>
-        <button class="btn-dark fb-btn" type="submit" id="freeBuildBtn">BUILD MY FREE HOMEPAGE</button>
+        <button class="btn-dark fb-btn" type="submit" id="freeBuildBtn">CHECK MY VISIBILITY</button>
       </form>
     </div>
   </section>
@@ -1509,9 +1509,9 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
         var r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
         if(!r.ok)throw 0;
         var sent=false,go=function(){if(sent)return;sent=true;location.href='/thank-you';};
-        try{var _fd=new FormData(f);fetch('/api/lead-sms',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'build',name:_fd.get('name'),business:_fd.get('business'),phone:_fd.get('phone'),current_site:_fd.get('current_site')||_fd.get('website')||''})});}catch(_){}
-        if(typeof fbq==='function')fbq('track','Lead',{content_name:'free_homepage_build'});
-        if(typeof gtag==='function'){gtag('event','conversion',{send_to:'AW-18508542142/pox7CPvNvp0dEL7hx_lE',value:1.0,currency:'AUD'});gtag('event','generate_lead',{form_name:'free_homepage_build',event_callback:go,event_timeout:1500});}
+        try{var _fd=new FormData(f);fetch('/api/lead-sms',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'check',name:_fd.get('name'),business:_fd.get('business'),phone:_fd.get('phone'),current_site:_fd.get('current_site')||_fd.get('website')||''})});}catch(_){}
+        if(typeof fbq==='function')fbq('track','Lead',{content_name:'visibility_check'});
+        if(typeof gtag==='function'){gtag('event','conversion',{send_to:'AW-18508542142/pox7CPvNvp0dEL7hx_lE',value:1.0,currency:'AUD'});gtag('event','generate_lead',{form_name:'visibility_check',event_callback:go,event_timeout:1500});}
         setTimeout(go,1600);
       }catch(_){b.textContent='Something went wrong. Email info@latitudemarketing.au';b.disabled=false;}
     });
