@@ -13,10 +13,11 @@ const CONFIRM = {
   concept: (n, b) => `Hi ${n}, Luke from Latitude Marketing here. Got your request for a free homepage concept for ${b}. I'll be in touch within one business day. Any questions, just reply to this text. Luke`,
   build: (n, b) => `Hi ${n}, Luke from Latitude Marketing here. Got your free homepage build request for ${b}. I'll be in touch within one business day to get it started. Any questions, just reply to this text. Luke`,
   order: (n, b, x) => `Hi ${n}, Luke from Latitude Marketing here. Got your order for ${x || 'your plan'} for ${b}. I'll confirm the details and send your invoice within one business day. Any questions, just reply to this text. Luke`,
+  enquiry: (n, b) => `Hi ${n}, Luke from Latitude Marketing here. Got your message about ${b}. I'll be in touch within one business day. Any questions, just reply to this text. Luke`,
   check: (n, b) => `Hi ${n}, Luke from Latitude Marketing here. Got your request for a visibility check for ${b}. I'll send you what shows up when locals search, and what I'd fix first, within one business day. Any questions, just reply to this text. Luke`,
   bf: (n, b) => `Hi ${n}, Luke from Latitude Marketing here. Your Black Friday spot for ${b} is locked in: half price first month on SEO and Google Ads. I'll be in touch within one business day to get started. Any questions, just reply to this text. Luke`,
 };
-const LABEL = { order: 'NEW ORDER', concept: 'Free concept request', build: 'Free homepage build request', bf: 'Black Friday spot claimed', check: 'Visibility check request' };
+const LABEL = { order: 'NEW ORDER', concept: 'Free concept request', build: 'Free homepage build request', bf: 'Black Friday spot claimed', check: 'Visibility check request', enquiry: 'Contact page enquiry' };
 const recent = new Map(); // phone -> last sent time (per instance, best effort)
 const WINDOW_MS = 24 * 60 * 60 * 1000;
 
