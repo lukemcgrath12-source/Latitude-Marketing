@@ -568,7 +568,7 @@ body.urgent .callpill:hover{transform:translateY(-3px)}body.urgent .callpill:act
 <body>
 <div class="ld" id="ld" aria-hidden="true">
   <div class="ld-win"><img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1400&q=78" alt="" fetchpriority="high"></div>
-  <div class="ld-top"><span class="wm">KN<i>.</i> Electrical</span><span>Sylvania, Sutherland Shire</span></div>
+  <div class="ld-top"><span class="wm">KN Electrical<i>.</i></span><span>Sylvania, Sutherland Shire</span></div>
   <div class="ld-bot"><b><span id="ldN">000</span></b><p>Electrical work for homes<br>across the Shire, day or night.</p></div>
   <div class="ld-bar"><i id="ldB"></i></div>
 </div>
@@ -578,7 +578,7 @@ function f(t){var k=Math.min(1,(t-t0)/T),e=1-Math.pow(1-k,3),x=Math.round(e*100)
 requestAnimationFrame(f)})();</script>
 <div class="navwrap" id="navwrap">
   <nav class="navbar" aria-label="Main">
-    <a href="#top" class="nav-logo" aria-label="KN Electrical, back to top"><span class="wm">KN<i>.</i> Electrical</span></a>
+    <a href="#top" class="nav-logo" aria-label="KN Electrical, back to top"><span class="wm">KN Electrical<i>.</i></span></a>
     <div class="nav-links"><a href="#services">Services</a><a href="#work">Our work</a><a href="#reviews">Reviews</a><a href="#area">Area</a><a href="#faq">FAQ</a></div>
     <div class="nav-right">
       <a class="nav-pill" href="tel:0408864803"><i></i>24/7 · 0408 864 803</a>
@@ -590,7 +590,7 @@ requestAnimationFrame(f)})();</script>
 <div class="sheet-layer" id="sheetLayer">
   <div class="sheet-bd" id="sheetBd"></div>
   <aside class="sheet" role="dialog" aria-label="Menu">
-    <div class="sheet-top"><span class="nav-logo"><span class="wm">KN<i>.</i> Electrical</span></span><button class="sheet-close" id="sheetClose" aria-label="Close menu">&times;</button></div>
+    <div class="sheet-top"><span class="nav-logo"><span class="wm">KN Electrical<i>.</i></span></span><button class="sheet-close" id="sheetClose" aria-label="Close menu">&times;</button></div>
     <nav class="sheet-nav"><a href="#services">Services <i>01</i></a><a href="#work">Our work <i>02</i></a><a href="#reviews">Reviews <i>03</i></a><a href="#area">Area <i>04</i></a><a href="#faq">FAQ <i>05</i></a><a href="#quote">Get a quote <i>06</i></a></nav>
     <div class="sheet-foot"><a href="tel:0408864803" class="btn btn-teal">Call Kevin: 0408 864 803<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </aside>
@@ -666,7 +666,7 @@ requestAnimationFrame(f)})();</script>
   <div class="wrap"><div class="inner">
     <div class="ft-top"><h2>From the first call to lights on.</h2><a class="ulink" href="#quote"><span>Get a quick quote</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
     <div class="ft-mid">
-      <div class="ft-brand"><span class="wm">KN<i>.</i> Electrical</span><p>Electrical work for homes across the Sutherland Shire, from Sylvania. Open 24 hours.</p></div>
+      <div class="ft-brand"><span class="wm">KN Electrical<i>.</i></span><p>Electrical work for homes across the Sutherland Shire, from Sylvania. Open 24 hours.</p></div>
       <div class="ft-col"><h5>Explore</h5><a href="#services">Services</a><a href="#work">Our work</a><a href="#reviews">Reviews</a><a href="#area">Area</a><a href="#quote">Get a quote</a></div>
       <div class="ft-col"><h5>Services</h5><a href="#services">Rewiring and renovations</a><a href="#services">Downlights and outdoor lighting</a><a href="#services">Ceiling and exhaust fans</a><a href="#services">EV charger installs</a><a href="#services">Meter and switchboard upgrades</a><a href="#services">Power points</a></div>
       <div class="ft-col"><h5>Contact</h5><a href="tel:0408864803">0408 864 803</a><a href="sms:+61408864803">Send a text</a><a href="#area">Sylvania NSW</a></div>
@@ -806,7 +806,7 @@ document.querySelectorAll('[data-slider]').forEach(function (wrap) {
       t = document.getElementById('fwT'), d = document.getElementById('fwD'), cur = 0, timer;
   function go(i) {
     cur = i;
-    imgs.forEach(function (im, k) { im.classList.toggle('on', k === i); if (k === i) { window.lpsPlay && window.lpsPlay(im); } else { im.pause(); } });
+    imgs.forEach(function (im, k) { im.classList.toggle('on', k === i); if (im.pause) { if (k === i) { window.lpsPlay && window.lpsPlay(im); } else { im.pause(); } } });
     tabs.forEach(function (b, k) { b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
     t.textContent = tabs[i].dataset.t; d.textContent = tabs[i].dataset.d;
   }
