@@ -440,5 +440,270 @@
     }
    }
   ]
+ },
+ {
+  "id": "2026-12-28-update",
+  "ops": [
+   {
+    "op": "update",
+    "c": "tasks",
+    "id": "20",
+    "data": {
+     "done": true,
+     "doneAt": "2026-12-28",
+     "updatedAt": "2026-12-28T04:30:00.000Z"
+    }
+   },
+   {
+    "op": "update",
+    "c": "clients",
+    "id": "1",
+    "data": {
+     "next": "Summer homepage live 26 Dec, holiday hours on site (auto back to normal 7 Jan). Jan ads invoice #52 ($168) goes 1 Jan. 2027 Meta drafts built, need creative before 11 Jan",
+     "date": "2027-01-07",
+     "updatedAt": "2026-12-28T04:30:00.000Z"
+    }
+   },
+   {
+    "op": "update",
+    "c": "clients",
+    "id": "2",
+    "data": {
+     "next": "Invoice #50 ($275) to info@repairhvacs.com.au on 1 Jan. Recurring series still emails the old Gmail from 1 Feb, fix in Square",
+     "date": "2027-01-01",
+     "updatedAt": "2026-12-28T04:30:00.000Z"
+    }
+   },
+   {
+    "op": "update",
+    "c": "clients",
+    "id": "3",
+    "data": {
+     "next": "2027 plan accepted, Engagement $399/mo from 1 Feb. Waiting on full control of the Meta portfolio to set up the ad account",
+     "date": "2027-01-05",
+     "updatedAt": "2026-12-28T04:30:00.000Z"
+    }
+   },
+   {
+    "op": "update",
+    "c": "clients",
+    "id": "13",
+    "data": {
+     "next": "Lewis: chat in the new year. Both Google Ads campaigns pause 7am 29 Dec",
+     "date": "2026-12-29",
+     "updatedAt": "2026-12-28T04:30:00.000Z"
+    }
+   },
+   {
+    "op": "set",
+    "c": "tasks",
+    "id": "t1228a",
+    "data": {
+     "id": "t1228a",
+     "client": "Latitude",
+     "done": false,
+     "due": "2027-01-06",
+     "priority": "high",
+     "text": "Dead link texts round 1: Northmen, RTP, SAL Electrical, Endless, Paris Plumbing (DM). Tap each Google link first, then tick Approved in Notion",
+     "updatedAt": "2026-12-28T04:30:00.000Z"
+    }
+   },
+   {
+    "op": "set",
+    "c": "tasks",
+    "id": "t1228b",
+    "data": {
+     "id": "t1228b",
+     "client": "Latitude",
+     "done": false,
+     "due": "2027-01-07",
+     "priority": "high",
+     "text": "Dead link texts round 2: Seaview, Smooth Metal Roofing, I See Roofing, Ganesh",
+     "updatedAt": "2026-12-28T04:30:00.000Z"
+    }
+   },
+   {
+    "op": "set",
+    "c": "tasks",
+    "id": "t1228c",
+    "data": {
+     "id": "t1228c",
+     "client": "Latitude",
+     "done": false,
+     "due": "2027-01-08",
+     "priority": "high",
+     "text": "Deep scan batch 1 (18 prospects, Notion). Check socials, tick Approved to send",
+     "updatedAt": "2026-12-28T04:30:00.000Z"
+    }
+   },
+   {
+    "op": "set",
+    "c": "tasks",
+    "id": "t1228d",
+    "data": {
+     "id": "t1228d",
+     "client": "Latitude",
+     "done": false,
+     "due": "2027-01-11",
+     "priority": "med",
+     "text": "Deep scan batch 2 (18 prospects, Notion)",
+     "updatedAt": "2026-12-28T04:30:00.000Z"
+    }
+   },
+   {
+    "op": "set",
+    "c": "tasks",
+    "id": "t1228e",
+    "data": {
+     "id": "t1228e",
+     "client": "Latitude",
+     "done": false,
+     "due": "2027-01-12",
+     "priority": "med",
+     "text": "Deep scan batch 3 (18 prospects, Notion)",
+     "updatedAt": "2026-12-28T04:30:00.000Z"
+    }
+   },
+   {
+    "op": "set",
+    "c": "tasks",
+    "id": "t1228f",
+    "data": {
+     "id": "t1228f",
+     "client": "Latitude",
+     "done": false,
+     "due": "2027-01-13",
+     "priority": "med",
+     "text": "Deep scan batch 4 (18 prospects, Notion)",
+     "updatedAt": "2026-12-28T04:30:00.000Z"
+    }
+   },
+   {
+    "op": "set",
+    "c": "tasks",
+    "id": "t1228g",
+    "data": {
+     "id": "t1228g",
+     "client": "Latitude",
+     "done": false,
+     "due": "2027-01-20",
+     "priority": "med",
+     "text": "Dead link follow-up to Bhamtech and Phase Corp (both already contacted in Dec)",
+     "updatedAt": "2026-12-28T04:30:00.000Z"
+    }
+   },
+   {
+    "op": "set",
+    "c": "tasks",
+    "id": "t1228h",
+    "data": {
+     "id": "t1228h",
+     "client": "The Gymea Lily",
+     "done": false,
+     "due": "2027-01-08",
+     "priority": "high",
+     "text": "Add real creative to the JAN27 Meta draft (starts 11 Jan) and check the website pixel in Events Manager",
+     "updatedAt": "2026-12-28T04:30:00.000Z"
+    }
+   },
+   {
+    "op": "set",
+    "c": "tasks",
+    "id": "t1228i",
+    "data": {
+     "id": "t1228i",
+     "client": "The Gymea Lily",
+     "done": false,
+     "due": "2027-01-31",
+     "priority": "med",
+     "text": "Finish 2027 Meta drafts: Black Friday ad set, Christmas, always-on retargeting",
+     "updatedAt": "2026-12-28T04:30:00.000Z"
+    }
+   },
+   {
+    "op": "set",
+    "c": "tasks",
+    "id": "t1228j",
+    "data": {
+     "id": "t1228j",
+     "client": "The Gymea Lily",
+     "done": false,
+     "due": "2026-12-31",
+     "priority": "low",
+     "text": "Optional: paste bank details into Square #52 before it sends 1 Jan",
+     "updatedAt": "2026-12-28T04:30:00.000Z"
+    }
+   },
+   {
+    "op": "set",
+    "c": "tasks",
+    "id": "t1228k",
+    "data": {
+     "id": "t1228k",
+     "client": "REPAIR HVAC SERVICES",
+     "done": false,
+     "due": "2027-01-20",
+     "priority": "med",
+     "text": "Change recurring invoice series email to info@repairhvacs.com.au in the Square dashboard",
+     "updatedAt": "2026-12-28T04:30:00.000Z"
+    }
+   },
+   {
+    "op": "set",
+    "c": "tasks",
+    "id": "t1228l",
+    "data": {
+     "id": "t1228l",
+     "client": "SportsGift Trophies",
+     "done": false,
+     "due": "2027-01-10",
+     "priority": "high",
+     "text": "Once Luke has full control of the portfolio, create the SportsGift ad account and build Push 1 campaigns paused",
+     "updatedAt": "2026-12-28T04:30:00.000Z"
+    }
+   },
+   {
+    "op": "set",
+    "c": "pipeline",
+    "id": "p1228a",
+    "data": {
+     "id": "p1228a",
+     "name": "Dead link batch (9)",
+     "contact": "",
+     "detail": "Google listing links dead. In Notion, sending 6 and 7 Jan",
+     "stage": "outreach",
+     "value": "",
+     "updatedAt": "2026-12-28T04:30:00.000Z"
+    }
+   },
+   {
+    "op": "set",
+    "c": "pipeline",
+    "id": "p1228b",
+    "data": {
+     "id": "p1228b",
+     "name": "Deep scan batch (72)",
+     "contact": "",
+     "detail": "No website, social-only, Wix or dead link. Greater Sydney and Wollongong trades. In Notion, sending 8 to 13 Jan",
+     "stage": "outreach",
+     "value": "",
+     "updatedAt": "2026-12-28T04:30:00.000Z"
+    }
+   },
+   {
+    "op": "set",
+    "c": "pipeline",
+    "id": "p1228c",
+    "data": {
+     "id": "p1228c",
+     "name": "The Silk Studio",
+     "contact": "",
+     "detail": "Christmas giveaway winner. Prize work (site, Google profile, ads, content plan) starts January",
+     "stage": "closed",
+     "value": "",
+     "updatedAt": "2026-12-28T04:30:00.000Z"
+    }
+   }
+  ]
  }
 ]
