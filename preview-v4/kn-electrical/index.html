@@ -63,7 +63,7 @@ h2{font-size:clamp(40px,5.4vw,84px);letter-spacing:-.025em;line-height:1}
 .nav a:after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
 .nav a:hover:after{transform:scaleX(1)}.nav a:active{opacity:.7}
 .hd-tel{font-size:15px;font-variant-numeric:tabular-nums}
-.pv{position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--night);color:var(--on-night-2);font-size:12px;text-align:center;padding:6px 12px}
+.pv{background:var(--night);color:var(--on-night-2);font-size:12px;text-align:center;padding:12px}
 /* hero */
 .hero{position:relative;height:100svh;min-height:620px;color:var(--on-night);background:var(--night);overflow:hidden;isolation:isolate}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
@@ -73,6 +73,7 @@ h2{font-size:clamp(40px,5.4vw,84px);letter-spacing:-.025em;line-height:1}
 .hero-c{position:absolute;inset:auto 0 0;z-index:2;padding-bottom:64px}
 .hero-c .wrap{display:grid;gap:32px}
 @media(min-width:1000px){.hero-c .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:end}}
+@media(max-width:999px){.hero-c{padding-bottom:104px}.hero-c .wrap{gap:24px}.dimmer{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 16px;width:100%}.dimmer .rate{grid-column:1/-1}.dimmer input{width:100%}.hero-sub{font-size:16px}}
 .hero h1{font-size:clamp(52px,8.6vw,148px);letter-spacing:-.035em;line-height:.92;max-width:11ch}
 .hero-sub{margin-top:24px;max-width:38ch;font-size:18px;color:var(--on-night-2)}
 .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:32px}
@@ -217,7 +218,7 @@ h2{font-size:clamp(40px,5.4vw,84px);letter-spacing:-.025em;line-height:1}
 .ft a{color:var(--on-night)}
 .ft .cr a{text-decoration:underline;text-underline-offset:3px;color:var(--on-night-2);transition:color .4s ease}.ft .cr a:hover{color:var(--on-night)}
 /* mobile bar */
-.mbar{position:fixed;left:12px;right:12px;bottom:36px;z-index:70;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:4px;background:var(--night);border-radius:999px;padding:4px;box-shadow:0 18px 40px -18px var(--lift)}
+.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:70;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:4px;background:var(--night);border-radius:999px;padding:4px;box-shadow:0 18px 40px -18px var(--lift)}
 .mbar a{display:flex;justify-content:center;align-items:center;color:var(--on-night);border-radius:999px;padding:14px 8px;font-size:15px;font-weight:500;transition:background-color .4s ease,transform .5s var(--ease)}
 .mbar a:hover{background:var(--night-2)}.mbar a:active{transform:scale(.97)}
 .mbar .c1{background:var(--glow);color:var(--ink)}.mbar .c1:hover{background:var(--on-night)}
@@ -226,6 +227,7 @@ h2{font-size:clamp(40px,5.4vw,84px);letter-spacing:-.025em;line-height:1}
 /* how a job runs */
 .jr-h{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
 .jr-fig{border:1px solid var(--on-night-3);border-radius:var(--r);overflow:hidden}
+@media(max-width:899px){.jr-fig{overflow-x:auto;-webkit-overflow-scrolling:touch}.jr-fig .plan{width:900px;max-width:none}}
 .plan{display:block;width:100%;height:auto}
 .plan .g{stroke:var(--on-night-4);stroke-width:1}
 .plan .s{fill:none;stroke:var(--on-night);stroke-width:1.6;stroke-linejoin:round}
@@ -247,9 +249,10 @@ h2{font-size:clamp(40px,5.4vw,84px);letter-spacing:-.025em;line-height:1}
 .jr-n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 1px var(--on-night-3)}
 .jr-b[aria-pressed=true]{color:var(--ink);background:var(--glow);box-shadow:none}
 .jr-b[aria-pressed=true] .jr-n{box-shadow:inset 0 0 0 1px var(--ink)}
+.swipe{display:none}@media(max-width:899px){.swipe{display:inline}}
 .jr-t{font-family:var(--serif);font-size:30px;letter-spacing:-.02em;line-height:1.1}
 .jr-d{color:var(--on-night-2);margin-top:6px}
-@media(max-width:699px){.plan text{font-size:22px}.plan text.sm{font-size:18px}}
+
 /* reveals: set by JS only, so content is visible without it */
 .js.anim .rv-img{clip-path:inset(100% 0 0 0)}
 .js.anim .rv-up{opacity:0;transform:translateY(24px)}
@@ -309,7 +312,7 @@ h2{font-size:clamp(40px,5.4vw,84px);letter-spacing:-.025em;line-height:1}
 </div></section>
 
 <section class="sec dark jr" id="process"><div class="wrap">
-  <div class="jr-h"><h2>How a job runs.</h2><p class="lab">From the first call to lights on.</p></div>
+  <div class="jr-h"><h2>How a job runs.</h2><p class="lab">From the first call to lights on.<span class="swipe"> Swipe the drawing to see it all.</span></p></div>
   <div class="jr-fig"><svg class="plan" viewBox="0 0 1200 620" role="img" aria-labelledby="planT"><title id="planT">Front elevation of a house drawn stage by stage: outline, cable runs, fittings, testing and lights on</title><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" class="g"/></pattern><clipPath id="room"><rect x="201" y="301" width="798" height="238"/></clipPath><radialGradient id="glow"><stop offset="0" class="gl0"/><stop offset="1" class="gl1"/></radialGradient></defs><rect width="1200" height="620" fill="url(#grid)"/><g class="L L1"><path class="s" d="M80 540H1120"/><path class="s" d="M200 300V540M1000 300V540M180 300L600 130L1020 300ZM200 300H1000"/><path class="s t" d="M560 410H640V540H560Z M620 475h6"/><path class="s t" d="M260 360H420V460H260Z M340 360V460 M780 360H940V460H780Z M860 360V460"/><path class="s t" d="M470 190H530V250H470Z"/><path class="s t" d="M960 380H992V444H960Z"/><path class="s t" d="M130 430H156V500H130Z M143 500V540"/></g><g class="L L2"><path class="c" d="M976 380V318H300 M450 318V326 M750 318V326 M600 318V332 M300 318V326 M900 318V326"/><path class="c" d="M976 444V500H240V478 M700 500V478"/><path class="c" d="M976 444V556H143V500"/></g><g class="L L3"><circle class="f" cx="300" cy="332" r="7"/><circle class="f" cx="450" cy="332" r="7"/><circle class="f" cx="750" cy="332" r="7"/><circle class="f" cx="900" cy="332" r="7"/><path class="f" d="M580 336H620M600 326V346"/><circle class="f" cx="600" cy="336" r="4"/><path class="f" d="M230 466H250V480H230Z"/><path class="f" d="M690 466H710V480H690Z"/><path class="f" d="M136 440H150V458H136Z"/><path class="ld" d="M900 332L1060 250H1150"/><text x="1150" y="242" text-anchor="end">Downlights</text><path class="ld" d="M600 336L640 220H700"/><text x="706" y="224">Ceiling fan</text><path class="ld" d="M240 470L180 380H80"/><text x="80" y="372">Power points</text><path class="ld" d="M136 449L70 470V500"/><text x="40" y="522">EV charger</text><path class="ld" d="M992 412L1080 412H1150"/><text x="1150" y="404" text-anchor="end">Switchboard</text></g><g class="L L4"><circle class="tk" cx="976" cy="412" r="26"/><path class="tk" d="M964 412l8 9 16-18"/><text x="1150" y="436" text-anchor="end" class="sm">Tested and certified</text></g><g class="L L5"><g clip-path="url(#room)"><circle cx="300" cy="340" r="90" fill="url(#glow)"/><circle cx="450" cy="340" r="90" fill="url(#glow)"/><circle cx="750" cy="340" r="90" fill="url(#glow)"/><circle cx="900" cy="340" r="90" fill="url(#glow)"/></g><path class="win" d="M262 362H418V458H262Z M782 362H938V458H782Z M472 192H528V248H472Z"/></g><text x="40" y="600" class="sm">Front elevation, not to scale. Illustration only</text></svg></div>
   <div class="jr-ctl">
     <ol class="jr-steps"><li><button type="button" class="jr-b" data-k="1" aria-pressed="false"><span class="jr-n">1</span>Quote</button></li><li><button type="button" class="jr-b" data-k="2" aria-pressed="false"><span class="jr-n">2</span>Rough-in</button></li><li><button type="button" class="jr-b" data-k="3" aria-pressed="false"><span class="jr-n">3</span>Fit-off</button></li><li><button type="button" class="jr-b" data-k="4" aria-pressed="false"><span class="jr-n">4</span>Test</button></li><li><button type="button" class="jr-b" data-k="5" aria-pressed="false"><span class="jr-n">5</span>Lights on</button></li></ol>
@@ -371,11 +374,11 @@ h2{font-size:clamp(40px,5.4vw,84px);letter-spacing:-.025em;line-height:1}
   </div>
 </div></section>
 </main>
+<p class="pv">Website preview for KN Electrical Contractors, built by Latitude Marketing</p>
 <footer class="ft"><div class="wrap">
   <p class="ft-big">KN Electrical</p>
   <div class="ft-row"><a href="tel:0408864803">0408 864 803</a><span>Sylvania NSW, Sutherland Shire</span><span class="cr">Photographs: <a href="https://commons.wikimedia.org/wiki/File:Staircase_of_the_BGK_Building_(26620981474).jpg" target="_blank" rel="noopener">Bart Lumber</a> (CC0, Wikimedia Commons), <a href="https://unsplash.com/photos/electrician-testing-electrical-panel-with-multimeter-PkHf7BUWbtk" target="_blank" rel="noopener">Toolmash Expo</a> (Unsplash), <a href="https://unsplash.com/photos/a-bunch-of-wires-are-plugged-into-a-switch-box-47jO5Y8nsYo" target="_blank" rel="noopener">mostafa mahmoudi</a> (Unsplash), <a href="https://unsplash.com/photos/black-and-yellow-clamp-meter-NLBJ2I0lNr4" target="_blank" rel="noopener">Hobi industri</a> (Unsplash)</span></div>
 </div></footer>
-<p class="pv">Website preview for KN Electrical Contractors, built by Latitude Marketing</p>
 <nav class="mbar" aria-label="Quick contact"><a class="c1" href="tel:0408864803">Call</a><a href="sms:+61408864803">Text</a><a href="#quote">Quote</a></nav>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -389,7 +392,8 @@ var G=window.gsap, ok=!!(G&&window.ScrollTrigger);
 if(ok&&!RM)de.classList.add('anim');
 /* one clock: Lenis rides the GSAP ticker */
 var lenis=null;
-if(ok&&!RM&&window.Lenis){G.registerPlugin(ScrollTrigger);lenis=new Lenis({duration:1.3,easing:function(t){return 1-Math.pow(1-t,4)}});lenis.on('scroll',ScrollTrigger.update);G.ticker.add(function(t){lenis.raf(t*1000)});G.ticker.lagSmoothing(0)}
+if(ok)G.registerPlugin(ScrollTrigger);
+if(ok&&!RM&&window.Lenis&&matchMedia('(pointer:fine)').matches){lenis=new Lenis({duration:1.3,easing:function(t){return 1-Math.pow(1-t,4)}});lenis.on('scroll',ScrollTrigger.update);G.ticker.add(function(t){lenis.raf(t*1000)});G.ticker.lagSmoothing(0)}
 function go(id){var el=document.querySelector(id);if(!el)return;if(lenis)lenis.scrollTo(el,{offset:-20});else el.scrollIntoView()}
 document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(h.length>1){e.preventDefault();go(h)}})});
 /* the dimmer: the lit copy of the photo is the only thing that changes */
@@ -415,7 +419,7 @@ ScrollTrigger.create({trigger:'.jr-fig',start:'top 70%',once:true,onEnter:play})
 /* header hides on scroll down, returns on scroll up */
 var hd=document.getElementById('hd'),ly=0;
 function onS(y){hd.classList.toggle('up',y>ly&&y>200);hd.classList.toggle('solid',y>innerHeight*.8);ly=y}
-if(lenis)lenis.on('scroll',function(e){onS(e.scroll)});else if(ok)G.ticker.add(function(){onS(scrollY)});
+if(lenis)lenis.on('scroll',function(e){onS(e.scroll)});else if(ok)G.ticker.add(function(){onS(scrollY)});else addEventListener('scroll',function(){onS(scrollY)},{passive:true});
 /* reviews */
 var rq=[].slice.call(document.querySelectorAll('.rq')),ri=0,rn=document.getElementById('rqN');
 function rs(s){rq[ri].classList.remove('on');ri=(ri+s+rq.length)%rq.length;rq[ri].classList.add('on');rn.textContent=(ri+1)+' of '+rq.length}
