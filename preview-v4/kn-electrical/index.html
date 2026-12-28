@@ -6,8 +6,8 @@
 <meta name="description" content="KN Electrical Contractors, electrician in Sylvania covering the Sutherland Shire. 5.0 from 283 Google reviews. Open 24 hours. Call 0408 864 803.">
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500&f[]=switzer@400,500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Staircase_of_the_BGK_Building_%2826620981474%29.jpg/1920px-Staircase_of_the_BGK_Building_%2826620981474%29.jpg">
-<style>/* Hallmark v2.0.0 | shape: one-page studio site for a trade | theme: custom "lights on" (night, stone, warm 2700K glow) | genre: editorial | job: call or quick quote | signature: the hero comes up like a dimmer, and the visitor can dim it | material real: KN name, Sylvania, phone, open 24 hours, 5.0 from 283 reviews, five Google reviews; pictures: CC0 Wikimedia and Unsplash stand-ins, credited; absent: licence, years, job photos */
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=2200&q=75"><link rel="preconnect" href="https://images.unsplash.com">
+<style>/* Hallmark v2.0.0 | shape: one-page studio site for a trade | theme: custom "lights on" (night, stone, warm 2700K glow) | genre: editorial | job: call or quick quote | signature: the hero comes up like a dimmer, and the visitor can dim it | material real: KN name, Sylvania, phone, open 24 hours, 5.0 from 283 reviews, five Google reviews; pictures: Unsplash free-licence stand-ins, credited; absent: licence, years, job photos */
 /* critique: serif display carries the up-market voice; warm light is the only accent and it means "on" */
 /* dismiss 76: free-licence stand-ins, credited. waive 58 word count: requested sections */
 :root{
@@ -67,7 +67,31 @@ h2{font-size:clamp(40px,5.4vw,84px);letter-spacing:-.025em;line-height:1}
 /* hero */
 .hero{position:relative;height:100svh;min-height:620px;color:var(--on-night);background:var(--night);overflow:hidden;isolation:isolate}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
-.hero .dim{filter:brightness(.22) saturate(.6)}
+.hero .dim{filter:brightness(.16) saturate(.4) hue-rotate(-8deg)}
+.hero:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(20,18,16,.55) 0%,rgba(20,18,16,0) 28%,rgba(20,18,16,0) 45%,rgba(20,18,16,.82) 100%)}
+.hero-c{z-index:2}
+.hero img{color:transparent;font-size:0}
+.ln{display:block;overflow:hidden;padding-bottom:.06em}.ln>span{display:inline-block}
+.rooms{position:relative;height:400vh;background:var(--night);color:var(--on-night)}
+.rooms-pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid}
+.rooms-stage,.rooms-tx{grid-area:1/1}
+.rooms-stage{position:relative}
+.rm{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.2s var(--ease)}
+.rm.on{opacity:1}
+.rm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;color:transparent}
+.rm-d{filter:brightness(.14) saturate(.4)}
+.rm-l{opacity:0}
+.rooms-sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,18,16,.78) 0%,rgba(20,18,16,.35) 45%,rgba(20,18,16,0) 70%),linear-gradient(0deg,rgba(20,18,16,.6),rgba(20,18,16,0) 40%)}
+.rooms-tx{position:relative;z-index:2;align-self:end;padding-bottom:clamp(96px,14vh,140px);display:grid;gap:28px}
+.rooms-tx h2{font-size:clamp(40px,5.4vw,88px);letter-spacing:-.03em;line-height:.95;max-width:9ch}
+.rts{list-style:none;padding:0;margin:0;display:grid;max-width:34ch}
+.rt{grid-area:1/1;opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rt.on{opacity:1;transform:none}
+.rt-k{font-family:var(--serif);font-size:clamp(26px,2.4vw,36px);color:var(--glow)}
+.rt-d{color:var(--on-night-2);margin-top:6px}
+.rprog{width:min(320px,60vw);height:2px;background:var(--on-night-3);overflow:hidden}.rprog i{display:block;height:100%;background:var(--glow);transform-origin:left;transform:scaleX(0)}
+.no-anim .rooms,.rooms.static{height:auto}
+.px{scale:1.12}
 .hero .lit{opacity:.9}
 .hero:after{content:'';position:absolute;inset:0;background:linear-gradient(to top,var(--shade),transparent 55%),linear-gradient(90deg,var(--shade),transparent 55%);pointer-events:none}
 .hero-c{position:absolute;inset:auto 0 0;z-index:2;padding-bottom:64px}
@@ -146,7 +170,7 @@ h2{font-size:clamp(40px,5.4vw,84px);letter-spacing:-.025em;line-height:1}
 /* before after */
 .ba{position:relative;aspect-ratio:16/8;border-radius:var(--r);overflow:hidden;background:var(--stone-2)}
 .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ba .bf{filter:grayscale(1) brightness(.5);clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.ba .bf{filter:brightness(.22) saturate(.35);clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
 .ba .hd2{position:absolute;top:0;bottom:0;left:var(--x,50%);width:1px;background:var(--paper);pointer-events:none}
 .ba .hd2:after{content:'';position:absolute;top:50%;left:50%;width:56px;height:56px;border-radius:50%;border:1px solid var(--paper);transform:translate(-50%,-50%);backdrop-filter:blur(2px)}
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
@@ -269,11 +293,11 @@ h2{font-size:clamp(40px,5.4vw,84px);letter-spacing:-.025em;line-height:1}
 </div></div></header>
 <main id="main">
 <section class="hero dark" id="top" aria-label="Introduction">
-  <img class="dim" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Staircase_of_the_BGK_Building_%2826620981474%29.jpg/1920px-Staircase_of_the_BGK_Building_%2826620981474%29.jpg" alt="" fetchpriority="high">
-  <img class="lit" id="lit" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Staircase_of_the_BGK_Building_%2826620981474%29.jpg/1920px-Staircase_of_the_BGK_Building_%2826620981474%29.jpg" alt="A wall light glowing beside white stair edges in a dark stairwell">
+  <img class="dim" src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=2200&q=75" alt="" fetchpriority="high">
+  <img class="lit" id="lit" src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=2200&q=75" alt="A timber and render house at dusk with warm light in every window">
   <div class="hero-c"><div class="wrap">
     <div>
-      <h1>Electrical work, done properly.</h1>
+      <h1><span class="ln"><span>Electrical work,</span></span> <span class="ln"><span>done properly.</span></span></h1>
       <p class="hero-sub">Kevin and the team, from Sylvania. Homes across the Sutherland Shire, day or night.</p>
       <div class="hero-cta"><a class="btn" href="#quote">Get a quick quote</a><a class="tlink" href="tel:0408864803">Call 0408 864 803</a></div>
     </div>
@@ -294,21 +318,26 @@ h2{font-size:clamp(40px,5.4vw,84px);letter-spacing:-.025em;line-height:1}
   </div>
 </div></section>
 
-<section class="sec" id="services" style="padding-top:0"><div class="wrap">
+<section class="rooms dark" id="rooms" aria-label="Rooms, lit properly"><div class="rooms-pin">
+  <div class="rooms-stage"><figure class="rm on" data-n="0"><img class="rm-d" src="https://images.unsplash.com/photo-1663811397261-916af74a9363?auto=format&fit=crop&w=1800&q=75" alt="" loading="lazy"><img class="rm-l" src="https://images.unsplash.com/photo-1663811397261-916af74a9363?auto=format&fit=crop&w=1800&q=75" alt="A dark kitchen lit by warm strip lights under the cabinets" loading="lazy"></figure><figure class="rm" data-n="1"><img class="rm-d" src="https://images.unsplash.com/photo-1759922221495-78755ac90d70?auto=format&fit=crop&w=1800&q=75" alt="" loading="lazy"><img class="rm-l" src="https://images.unsplash.com/photo-1759922221495-78755ac90d70?auto=format&fit=crop&w=1800&q=75" alt="Three pendant lights glowing over a dining table" loading="lazy"></figure><figure class="rm" data-n="2"><img class="rm-d" src="https://images.unsplash.com/photo-1771599141394-bc646d21cd61?auto=format&fit=crop&w=1800&q=75" alt="" loading="lazy"><img class="rm-l" src="https://images.unsplash.com/photo-1771599141394-bc646d21cd61?auto=format&fit=crop&w=1800&q=75" alt="Recessed downlights glowing in a dark ceiling" loading="lazy"></figure><figure class="rm" data-n="3"><img class="rm-d" src="https://images.unsplash.com/photo-1785746730462-74049651fa26?auto=format&fit=crop&w=1800&q=75" alt="" loading="lazy"><img class="rm-l" src="https://images.unsplash.com/photo-1785746730462-74049651fa26?auto=format&fit=crop&w=1800&q=75" alt="A two storey house at dusk with every window lit" loading="lazy"></figure><div class="rooms-sh" aria-hidden="true"></div></div>
+  <div class="rooms-tx wrap"><h2>Rooms, lit properly.</h2><ol class="rts"><li class="rt on" data-n="0"><p class="rt-k">Kitchen</p><p class="rt-d">Strip lighting under the cabinets and over the bench.</p></li><li class="rt" data-n="1"><p class="rt-k">Dining</p><p class="rt-d">Pendants on their own dimmer, hung at the right height.</p></li><li class="rt" data-n="2"><p class="rt-k">Living</p><p class="rt-d">Downlights placed for the room, not on a grid.</p></li><li class="rt" data-n="3"><p class="rt-k">Outside</p><p class="rt-d">Garden, deck and entry lights on a timer.</p></li></ol><div class="rprog" aria-hidden="true"><i id="rpI"></i></div></div>
+</div></section>
+
+<section class="sec" id="services"><div class="wrap">
   <div class="svh"><h2>What Kevin does.</h2><p>Open any job to read what a customer said about it, then send it to the quick quote.</p></div>
   <ul class="svl"><li class="sv"><details><summary><span class="sv-t">Rewiring and renovations</span><span class="sv-x" aria-hidden="true"></span></summary>
       <div class="sv-b"><p class="sv-q">&ldquo;They rewired our whole double-brick house as part of our extension and renovation, including new power points, downlights, external lights, an EV charger and a meter upgrade. Easy to deal with and stuck to their timing.&rdquo;</p><button type="button" class="tlink pick" data-job="Rewiring and renovations">Quote this job</button></div></details>
-      <img class="sv-img" src="https://images.unsplash.com/photo-1635335874521-7987db781153?auto=format&fit=crop&w=700&q=75" alt="" loading="lazy" aria-hidden="true"></li><li class="sv"><details><summary><span class="sv-t">Downlights and outdoor lighting</span><span class="sv-x" aria-hidden="true"></span></summary>
+      <img class="sv-img" src="https://images.unsplash.com/photo-1778514825784-0659eaf8e7a2?auto=format&fit=crop&w=800&q=75" alt="" loading="lazy" aria-hidden="true"></li><li class="sv"><details><summary><span class="sv-t">Downlights and outdoor lighting</span><span class="sv-x" aria-hidden="true"></span></summary>
       <div class="sv-b"><p class="sv-q">&ldquo;They rewired our whole double-brick house as part of our extension and renovation, including new power points, downlights, external lights, an EV charger and a meter upgrade. Easy to deal with and stuck to their timing.&rdquo;</p><button type="button" class="tlink pick" data-job="Downlights and outdoor lighting">Quote this job</button></div></details>
-      <img class="sv-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Staircase_of_the_BGK_Building_%2826620981474%29.jpg/960px-Staircase_of_the_BGK_Building_%2826620981474%29.jpg" alt="" loading="lazy" aria-hidden="true"></li><li class="sv"><details><summary><span class="sv-t">Ceiling and exhaust fans</span><span class="sv-x" aria-hidden="true"></span></summary>
+      <img class="sv-img" src="https://images.unsplash.com/photo-1763718324622-e14a3f09560e?auto=format&fit=crop&w=800&q=75" alt="" loading="lazy" aria-hidden="true"></li><li class="sv"><details><summary><span class="sv-t">Ceiling and exhaust fans</span><span class="sv-x" aria-hidden="true"></span></summary>
       <div class="sv-b"><p class="sv-q">&ldquo;Communication was fantastic throughout the whole process. On time got the job done with no fuss and the quoted price was the price.&rdquo;</p><button type="button" class="tlink pick" data-job="Ceiling and exhaust fans">Quote this job</button></div></details>
-      <img class="sv-img" src="https://images.unsplash.com/photo-1758101755915-462eddc23f57?auto=format&fit=crop&w=700&q=75" alt="" loading="lazy" aria-hidden="true"></li><li class="sv"><details><summary><span class="sv-t">EV charger installs</span><span class="sv-x" aria-hidden="true"></span></summary>
+      <img class="sv-img" src="https://images.unsplash.com/photo-1758118680010-8dedc15a9542?auto=format&fit=crop&w=800&q=75" alt="" loading="lazy" aria-hidden="true"></li><li class="sv"><details><summary><span class="sv-t">EV charger installs</span><span class="sv-x" aria-hidden="true"></span></summary>
       <div class="sv-b"><p class="sv-q">&ldquo;They rewired our whole double-brick house as part of our extension and renovation, including new power points, downlights, external lights, an EV charger and a meter upgrade. Easy to deal with and stuck to their timing.&rdquo;</p><button type="button" class="tlink pick" data-job="EV charger installs">Quote this job</button></div></details>
-      <img class="sv-img" src="https://images.unsplash.com/photo-1635335874521-7987db781153?auto=format&fit=crop&w=700&q=75" alt="" loading="lazy" aria-hidden="true"></li><li class="sv"><details><summary><span class="sv-t">Meter and switchboard upgrades</span><span class="sv-x" aria-hidden="true"></span></summary>
+      <img class="sv-img" src="https://images.unsplash.com/photo-1704474618942-ae933a8edd86?auto=format&fit=crop&w=800&q=75" alt="" loading="lazy" aria-hidden="true"></li><li class="sv"><details><summary><span class="sv-t">Meter and switchboard upgrades</span><span class="sv-x" aria-hidden="true"></span></summary>
       <div class="sv-b"><p class="sv-q">&ldquo;They rewired our whole double-brick house as part of our extension and renovation, including new power points, downlights, external lights, an EV charger and a meter upgrade. Easy to deal with and stuck to their timing.&rdquo;</p><button type="button" class="tlink pick" data-job="Meter and switchboard upgrades">Quote this job</button></div></details>
-      <img class="sv-img" src="https://images.unsplash.com/photo-1758101755915-462eddc23f57?auto=format&fit=crop&w=700&q=75" alt="" loading="lazy" aria-hidden="true"></li><li class="sv"><details><summary><span class="sv-t">Power points</span><span class="sv-x" aria-hidden="true"></span></summary>
+      <img class="sv-img" src="https://images.unsplash.com/photo-1576446468729-7674e99608f5?auto=format&fit=crop&w=800&q=75" alt="" loading="lazy" aria-hidden="true"></li><li class="sv"><details><summary><span class="sv-t">Power points</span><span class="sv-x" aria-hidden="true"></span></summary>
       <div class="sv-b"><p class="sv-q">&ldquo;They rewired our whole double-brick house as part of our extension and renovation, including new power points, downlights, external lights, an EV charger and a meter upgrade. Easy to deal with and stuck to their timing.&rdquo;</p><button type="button" class="tlink pick" data-job="Power points">Quote this job</button></div></details>
-      <img class="sv-img" src="https://images.unsplash.com/photo-1553873002-785d775854c9?auto=format&fit=crop&w=700&q=75" alt="" loading="lazy" aria-hidden="true"></li></ul>
+      <img class="sv-img" src="https://images.unsplash.com/photo-1780034766462-e8af5f2c9e22?auto=format&fit=crop&w=800&q=75" alt="" loading="lazy" aria-hidden="true"></li></ul>
 </div></section>
 
 <section class="sec dark jr" id="process"><div class="wrap">
@@ -322,8 +351,8 @@ h2{font-size:clamp(40px,5.4vw,84px);letter-spacing:-.025em;line-height:1}
 </div></section>
 
 <section class="sec" style="padding-top:0"><div class="wrap band">
-  <figure><div class="ph p1 rv-img"><img src="https://images.unsplash.com/photo-1758101755915-462eddc23f57?auto=format&fit=crop&w=1400&q=75" alt="An electrician testing a switchboard with a multimeter" loading="lazy"></div><figcaption class="cap">Stand-in photo until Kevin’s own work goes here.</figcaption></figure>
-  <figure><div class="ph p2 rv-img"><img src="https://images.unsplash.com/photo-1553873002-785d775854c9?auto=format&fit=crop&w=900&q=75" alt="A clamp meter resting on coiled cables" loading="lazy"></div></figure>
+  <figure><div class="ph p1 rv-img"><img class="px" src="https://images.unsplash.com/photo-1660330590022-9f4ff56b63f6?auto=format&fit=crop&w=1600&q=75" alt="An electrician working on a switchboard" loading="lazy"></div><figcaption class="cap">Stand-in photo until Kevin’s own work goes here.</figcaption></figure>
+  <figure><div class="ph p2 rv-img"><img class="px" src="https://images.unsplash.com/photo-1759922221495-78755ac90d70?auto=format&fit=crop&w=1000&q=75" alt="Pendant lights glowing over a table" loading="lazy"></div></figure>
 </div></section>
 
 <section class="sec dark" id="reviews"><div class="wrap rv">
@@ -334,7 +363,7 @@ h2{font-size:clamp(40px,5.4vw,84px);letter-spacing:-.025em;line-height:1}
 
 <section class="sec"><div class="wrap">
   <div class="bah"><h2>Before and after.</h2><p class="lab">Drag across the photo. An example until Kevin’s own job photos go in.</p></div>
-  <div class="ba rv-img" id="ba"><img src="https://images.unsplash.com/photo-1635335874521-7987db781153?auto=format&fit=crop&w=1800&q=75" alt="Wiring inside a switch box, shown after the work" loading="lazy"><img class="bf" src="https://images.unsplash.com/photo-1635335874521-7987db781153?auto=format&fit=crop&w=1800&q=75" alt="" loading="lazy"><span class="t t1">Before</span><span class="t t2">After</span><span class="hd2"></span><input type="range" min="0" max="100" value="50" id="baR" aria-label="Compare before and after"></div>
+  <div class="ba rv-img" id="ba"><img src="https://images.unsplash.com/photo-1759147960461-b74a7e9a75d4?auto=format&fit=crop&w=1800&q=75" alt="A bright kitchen with pendant lights over the island, shown after the work" loading="lazy"><img class="bf" src="https://images.unsplash.com/photo-1759147960461-b74a7e9a75d4?auto=format&fit=crop&w=1800&q=75" alt="" loading="lazy"><span class="t t1">Before</span><span class="t t2">After</span><span class="hd2"></span><input type="range" min="0" max="100" value="50" id="baR" aria-label="Compare before and after"></div>
 </div></section>
 
 <section class="sec" id="area" style="padding-top:0"><div class="wrap sbz">
@@ -377,7 +406,7 @@ h2{font-size:clamp(40px,5.4vw,84px);letter-spacing:-.025em;line-height:1}
 <p class="pv">Website preview for KN Electrical Contractors, built by Latitude Marketing</p>
 <footer class="ft"><div class="wrap">
   <p class="ft-big">KN Electrical</p>
-  <div class="ft-row"><a href="tel:0408864803">0408 864 803</a><span>Sylvania NSW, Sutherland Shire</span><span class="cr">Photographs: <a href="https://commons.wikimedia.org/wiki/File:Staircase_of_the_BGK_Building_(26620981474).jpg" target="_blank" rel="noopener">Bart Lumber</a> (CC0, Wikimedia Commons), <a href="https://unsplash.com/photos/electrician-testing-electrical-panel-with-multimeter-PkHf7BUWbtk" target="_blank" rel="noopener">Toolmash Expo</a> (Unsplash), <a href="https://unsplash.com/photos/a-bunch-of-wires-are-plugged-into-a-switch-box-47jO5Y8nsYo" target="_blank" rel="noopener">mostafa mahmoudi</a> (Unsplash), <a href="https://unsplash.com/photos/black-and-yellow-clamp-meter-NLBJ2I0lNr4" target="_blank" rel="noopener">Hobi industri</a> (Unsplash)</span></div>
+  <div class="ft-row"><a href="tel:0408864803">0408 864 803</a><span>Sylvania NSW, Sutherland Shire</span><span class="cr">Photographs: <a href="https://unsplash.com/?utm_source=latitude&utm_medium=referral" target="_blank" rel="noopener">vu anh</a> (Unsplash), <a href="https://unsplash.com/?utm_source=latitude&utm_medium=referral" target="_blank" rel="noopener">Steffen Lemmerzahl</a> (Unsplash), <a href="https://unsplash.com/?utm_source=latitude&utm_medium=referral" target="_blank" rel="noopener">Tsuyoshi Kozu</a> (Unsplash), <a href="https://unsplash.com/?utm_source=latitude&utm_medium=referral" target="_blank" rel="noopener">Ahmad Budi</a> (Unsplash), <a href="https://unsplash.com/?utm_source=latitude&utm_medium=referral" target="_blank" rel="noopener">Zaptec</a> (Unsplash), <a href="https://unsplash.com/?utm_source=latitude&utm_medium=referral" target="_blank" rel="noopener">Mark Kats</a> (Unsplash), <a href="https://unsplash.com/?utm_source=latitude&utm_medium=referral" target="_blank" rel="noopener">Raymond Sime</a> (Unsplash), <a href="https://unsplash.com/?utm_source=latitude&utm_medium=referral" target="_blank" rel="noopener">Raze Solar</a> (Unsplash), <a href="https://unsplash.com/?utm_source=latitude&utm_medium=referral" target="_blank" rel="noopener">Declan Sun</a> (Unsplash), <a href="https://unsplash.com/?utm_source=latitude&utm_medium=referral" target="_blank" rel="noopener">Bilal Mansuri</a> (Unsplash), <a href="https://unsplash.com/?utm_source=latitude&utm_medium=referral" target="_blank" rel="noopener">Marija Zaric</a> (Unsplash), <a href="https://unsplash.com/?utm_source=latitude&utm_medium=referral" target="_blank" rel="noopener">rawkkim</a> (Unsplash), <a href="https://unsplash.com/?utm_source=latitude&utm_medium=referral" target="_blank" rel="noopener">Alina Tramontana</a> (Unsplash)</span></div>
 </div></footer>
 <nav class="mbar" aria-label="Quick contact"><a class="c1" href="tel:0408864803">Call</a><a href="sms:+61408864803">Text</a><a href="#quote">Quote</a></nav>
 
@@ -401,11 +430,19 @@ var lit=document.getElementById('lit'),dim=document.getElementById('dim');
 function setDim(v){lit.style.opacity=(v/100).toFixed(3)}
 dim.addEventListener('input',function(){setDim(+dim.value)});
 if(ok&&!RM){lit.style.opacity=0;G.to({v:0},{v:90,duration:2.6,delay:.3,ease:'power2.inOut',onUpdate:function(){setDim(this.targets()[0].v)}});
-  G.from('.hero h1, .hero-sub, .hero-cta, .dimmer',{y:28,opacity:0,duration:1.4,stagger:.08,delay:.6,ease:'expo.out'});
+  G.from('.hero .ln>span',{yPercent:110,duration:1.6,stagger:.12,delay:.5,ease:'expo.out'});G.from('.hero-sub, .hero-cta, .dimmer',{y:24,opacity:0,duration:1.4,stagger:.1,delay:1.1,ease:'expo.out'});
+  G.utils.toArray('.px').forEach(function(el){G.fromTo(el,{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:el.parentNode,start:'top bottom',end:'bottom top',scrub:true}})});
   G.utils.toArray('.rv-img').forEach(function(el){G.to(el,{clipPath:'inset(0% 0 0 0)',duration:1.8,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 85%'}})});
   G.utils.toArray('.rv-up').forEach(function(el){G.to(el,{opacity:1,y:0,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 85%'}})});
   G.to('.hero .lit, .hero .dim',{yPercent:8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 }
+/* rooms: one scroll value picks the room and brings its lights up */
+var RMf=[].slice.call(document.querySelectorAll('.rm')),RTx=[].slice.call(document.querySelectorAll('.rt')),rpI=document.getElementById('rpI'),rI=-1;
+function room(p){var n=RMf.length,seg=Math.min(n-1,Math.floor(p*n)),lp=Math.min(1,Math.max(0,(p*n-seg)*1.6));
+if(seg!==rI){rI=seg;RMf.forEach(function(f,i){f.classList.toggle('on',i===seg)});RTx.forEach(function(t,i){t.classList.toggle('on',i===seg)})}
+var l=RMf[seg].querySelector('.rm-l');l.style.opacity=lp.toFixed(3);rpI.style.transform='scaleX('+p.toFixed(3)+')'}
+if(ok&&!RM){ScrollTrigger.create({trigger:'.rooms',start:'top top',end:'bottom bottom',onUpdate:function(st){room(st.progress)}});room(0)}
+else{document.querySelector('.rooms').classList.add('static');RMf.forEach(function(f){f.querySelector('.rm-l').style.opacity=1});room(0);RMf[0].querySelector('.rm-l').style.opacity=1;rpI.style.transform='scaleX(1)'}
 /* how a job runs: each stage reveals its layer of the drawing, then the lights come on */
 var ST=[["Quote", "You get a clear price before anything starts."], ["Rough-in", "Cables run through the ceiling and walls, before plaster and paint."], ["Fit-off", "Downlights, power points, fans and the charger go in."], ["Test", "Every circuit is tested and the compliance certificate is done."], ["Lights on", "The house is handed back, working."]],LY=[].slice.call(document.querySelectorAll('.plan .L')),JB=[].slice.call(document.querySelectorAll('.jr-b')),JT=document.getElementById('jrT'),JD=document.getElementById('jrD'),cur=5,auto=null;
 function stage(k,anim){cur=k;JB.forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.k===k?'true':'false')});JT.textContent=ST[k-1][0];JD.textContent=ST[k-1][1];
