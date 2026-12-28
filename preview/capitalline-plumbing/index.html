@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://images.unsplash.com">
 <style>/* Hallmark v2.0.0 | shape: trade one-pager, LPS panel system | theme: custom (LPS Plumbing Group v3 system, recoloured per trade) | genre: editorial | job: call or request a quote | signature: the Google rating panel with the owner's own review | material real: name, suburb, phone, hours, rating, review count, three Google reviews; pictures: Unsplash stand-ins, credited; absent: licence, years, logos, job photos */
 /* critique: panels and Poppins inherited from LPS on purpose; stand-in photos are tinted to the trade colour and flagged in the top strip so nobody mistakes them for the owner's work */
-/* dismiss 76: free Unsplash License photos (license=free filter), commercial web use allowed; the AI clause covers Unsplash+ only. Credited in the footer. dismiss F9: hands at work, not faces as social proof. answered: one family (Poppins) by brief, matches LPS */
+/* dismiss 76: free Unsplash License photos (license=free filter), commercial web use allowed; the AI clause covers Unsplash+ only. Credited in the footer. waive 58 word count: Luke asked for the FAQ, suburbs and review strip; hero lead plus the rotating ask line read as one beat. dismiss F9: hands at work, not faces as social proof. answered: one family (Poppins) by brief, matches LPS */
 :root{
   --deep:#0B384D;--deep-2:#124659;--acc:#3E8C77;--acc-dk:#2A6857;--soft:#CFEADF;--soft-2:#E7F4EF;--panel:#EEF3F1;--panel-2:#E3ECE8;--line:#D9E2DE;
   --paper:#FCFCFA;--on-dark:#FAFAF7;--on-dark-2:rgba(250,250,247,.74);--on-dark-3:rgba(250,250,247,.18);--ink:#10232C;--mid:#55646C;--faint:#6F7C83;
@@ -147,10 +147,7 @@ h1,h2,h3{text-wrap:balance;font-weight:600;letter-spacing:-.045em;line-height:1.
 /* footer */
 .foot{max-width:1376px;margin:96px auto 0;padding:24px 0 60px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:var(--faint)}
 .foot a{text-decoration:underline;text-underline-offset:2px;transition:color .3s ease}.foot a:hover{color:var(--ink)}
-.mcall{position:fixed;left:12px;right:12px;bottom:12px;z-index:70;display:flex;justify-content:center;gap:8px;align-items:center;background:var(--acc-dk);color:var(--on-dark);border-radius:16px;padding:16px;font-weight:600;box-shadow:0 18px 40px -16px var(--lift);transition:transform .5s var(--spring)}
-.mcall svg{width:17px;height:17px}.mcall:hover{background:var(--acc)}.mcall:active{transform:scale(.98)}
-@media(min-width:1060px){.mcall{display:none}}
-@media(max-width:1059px){.foot{padding-bottom:112px}}
+@media(min-width:1060px){@media(max-width:1059px){.foot{padding-bottom:112px}}
 @media(max-width:699px){.pv .lg{display:none}.wm{font-size:15px;padding:8px 12px}.navcall span{font-size:13.5px}}
 .qz-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
 .qz-step{font-size:14px;color:var(--mid);white-space:nowrap}
@@ -174,7 +171,72 @@ h1,h2,h3{text-wrap:balance;font-weight:600;letter-spacing:-.045em;line-height:1.
 .qz-back:disabled{color:var(--faint);background:transparent;cursor:not-allowed;text-decoration:none;opacity:.6}
 .qz-go{background:var(--deep);color:var(--on-dark)}.qz-go:hover{background:var(--deep-2)}
 .qz-note{font-size:13px;color:var(--faint);margin-top:16px}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* hero motion: crossfading photos with a slow push, one staggered rise on load */
+.show .sl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:sl 18s infinite var(--spring)}
+.show .s0{opacity:1;animation-delay:0s}.show .s1{animation-delay:6s}.show .s2{animation-delay:12s}
+@keyframes sl{0%{opacity:0;transform:scale(1.08)}6%{opacity:1}33%{opacity:1}40%{opacity:0;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+.show .s0{animation-name:sl0}
+@keyframes sl0{0%{opacity:1;transform:scale(1.08)}33%{opacity:1}40%{opacity:0;transform:scale(1)}94%{opacity:0;transform:scale(1.08)}100%{opacity:1;transform:scale(1.08)}}
+.dots{position:absolute;right:16px;bottom:22px;z-index:2;display:flex;gap:8px}
+.dots i{width:28px;height:3px;border-radius:3px;background:var(--on-dark-3);overflow:hidden;position:relative}
+.dots i:after{content:'';position:absolute;inset:0;background:var(--on-dark);transform:scaleX(0);transform-origin:left;animation:dot 18s infinite linear}
+.dots i:nth-child(2):after{animation-delay:6s}.dots i:nth-child(3):after{animation-delay:12s}
+@keyframes dot{0%{transform:scaleX(0)}33.3%{transform:scaleX(1)}33.4%,100%{transform:scaleX(0)}}
+.rise{animation:rise .9s var(--spring) both}.r2{animation-delay:.12s}.r3{animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.ask{margin-top:16px;font-size:15px;color:var(--mid);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.rot{display:inline-grid;height:1.7em;overflow:hidden;vertical-align:bottom;font-weight:600;color:var(--acc-dk)}
+.rot span{grid-area:1/1;animation:rot 12s infinite;opacity:0}
+.rot span:nth-child(2){animation-delay:3s}.rot span:nth-child(3){animation-delay:6s}.rot span:nth-child(4){animation-delay:9s}
+@keyframes rot{0%{opacity:0;transform:translateY(100%)}4%,22%{opacity:1;transform:none}26%,100%{opacity:0;transform:translateY(-100%)}}
+/* review marquee */
+.mq{margin-top:var(--gut);overflow:hidden;border-radius:var(--r-md);-webkit-mask:linear-gradient(90deg,transparent,var(--ink) 8%,var(--ink) 92%,transparent);mask:linear-gradient(90deg,transparent,var(--ink) 8%,var(--ink) 92%,transparent)}
+.mq-t{display:flex;gap:var(--gut);width:max-content;animation:mq 60s linear infinite}
+.mq:hover .mq-t{animation-play-state:paused}
+.mq figure{width:340px;flex:none;background:var(--panel);border-radius:var(--r-md);padding:20px 24px}
+.mq .stars{font-size:14px;letter-spacing:0}
+.mq blockquote{font-size:14.5px;line-height:1.55;margin-top:8px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* before and after */
+.ba-wrap{margin-top:var(--gut)}
+.ba{position:relative;aspect-ratio:16/9;border-radius:var(--r-lg);overflow:hidden;background:var(--panel-2)}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba-before{filter:grayscale(1) brightness(.62) contrast(.9);clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ba-h{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:var(--on-dark);transform:translateX(-1px);pointer-events:none}
+.ba-h:after{content:'';position:absolute;top:50%;left:50%;width:44px;height:44px;border-radius:50%;background:var(--on-dark);transform:translate(-50%,-50%);box-shadow:0 8px 24px -8px var(--lift)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba input:focus-visible+.x,.ba:focus-within{outline:2px solid var(--acc);outline-offset:3px}
+.ba-l,.ba-r{position:absolute;top:16px;z-index:1;background:var(--glass);color:var(--deep);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:600}
+.ba-l{left:16px}.ba-r{right:16px}
+.ba-note{font-size:13px;color:var(--faint);margin-top:8px}
+@media(max-width:699px){.ba{aspect-ratio:4/3}}
+/* suburbs */
+.subs{grid-column:1/-1;border-top:1px solid var(--line);padding-top:24px}
+.subs>p:first-child{font-weight:600;margin-bottom:12px}
+.sub-list{display:flex;flex-wrap:wrap;gap:8px}
+.sub-list span{background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);border-radius:999px;padding:8px 16px;font-size:14px}
+.sub-note{font-size:13px;color:var(--faint);margin-top:12px}
+/* faq */
+.faq-g{display:grid;gap:24px}
+@media(min-width:900px){.faq-g{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:60px}}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:600;font-size:18px;letter-spacing:-.02em;position:relative;transition:color .3s ease}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:'+';position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:24px;font-weight:400;color:var(--acc-dk);transition:transform .4s var(--spring)}
+.faq details[open] summary:after{transform:translateY(-50%) rotate(45deg)}
+.faq summary:hover{color:var(--acc-dk)}.faq summary:active{opacity:.7}
+.faq details p{padding:0 0 20px;color:var(--mid);max-width:60ch}
+/* booking days */
+.days{margin-top:20px}.days p{font-size:15px;margin-bottom:12px}.days em{font-style:normal;color:var(--faint)}
+/* sticky contact bar */
+.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:70;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;background:var(--deep);border-radius:18px;padding:8px;box-shadow:0 18px 40px -16px var(--lift)}
+.mbar a{display:flex;justify-content:center;align-items:center;gap:8px;color:var(--on-dark);border-radius:13px;padding:16px 8px;font-weight:600;font-size:15px;transition:background-color .3s ease,transform .4s var(--spring)}
+.mbar a svg{width:17px;height:17px}
+.mbar a:hover{background:var(--deep-2)}.mbar a:active{transform:scale(.97)}
+.mbar .mb-call{background:var(--acc-dk)}.mbar .mb-call:hover{background:var(--acc)}
+@media(min-width:1060px){.mbar{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.show .sl{opacity:0}.show .s0{opacity:1}.rot span{opacity:0}.rot span:first-child{opacity:1}.mq{overflow-x:auto}}
 </style></head>
 <body>
 <div class="pv">Website preview for <b>Capitalline Plumbing</b>, built by Latitude Marketing<span class="lg">. Stock photos until we add yours</span>.</div>
@@ -187,12 +249,14 @@ h1,h2,h3{text-wrap:balance;font-weight:600;letter-spacing:-.045em;line-height:1.
 <main>
 <section class="hero" id="top"><div class="hero-grid">
   <div class="hero-panel">
-    <h1 class="h-xl">Plumbing sorted fast, at a fair price<span class="dot">.</span></h1>
-    <p class="lead">A plumber in Campbelltown, covering Macarthur.</p>
-    <div class="cta-row"><a href="tel:0458134086" class="btn btn-acc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call Harry</a><a href="#quote" class="ulink">Request a quote</a></div>
+    <h1 class="h-xl rise">Plumbing sorted fast, at a fair price<span class="dot">.</span></h1>
+    <p class="ask" aria-live="off">Ask Harry about <span class="rot"><span>bathroom renovations</span><span>leak detection</span><span>hot water systems</span><span>drainage</span></span></p>
+    <p class="lead rise r2">A plumber in Campbelltown, covering Macarthur.</p>
+    <div class="cta-row rise r3"><a href="tel:0458134086" class="btn btn-acc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call Harry</a><a href="#quote" class="ulink">Request a quote</a></div>
   </div>
-  <div class="hero-media ph"><img src="https://images.unsplash.com/photo-1749532125405-70950966b0e5?auto=format&fit=crop&w=1400&q=70" alt="" fetchpriority="high"><div class="tint"></div>
-    <div class="tag"><svg viewBox="0 0 48 48" aria-hidden="true" width="20" height="20"><path fill="var(--g1)" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="var(--g2)" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="var(--g3)" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="var(--g4)" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><b>5.0</b><span>from 81 Google reviews</span></div></div>
+  <div class="hero-media ph show"><img src="https://images.unsplash.com/photo-1749532125405-70950966b0e5?auto=format&fit=crop&w=1400&q=70" alt="" class="sl s0" fetchpriority="high"><img src="https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=1400&q=70" alt="" class="sl s1" loading="lazy"><img src="https://images.unsplash.com/photo-1553265381-674034b34554?auto=format&fit=crop&w=1400&q=70" alt="" class="sl s2" loading="lazy"><div class="tint"></div>
+    <div class="tag"><svg viewBox="0 0 48 48" aria-hidden="true" width="20" height="20"><path fill="var(--g1)" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="var(--g2)" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="var(--g3)" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="var(--g4)" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><b>5.0</b><span>from 81 Google reviews</span></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div></div>
 </div>
 <div class="stats">
   <div class="stat"><b>5.0</b><span>Star rating on Google</span></div>
@@ -205,27 +269,40 @@ h1,h2,h3{text-wrap:balance;font-weight:600;letter-spacing:-.045em;line-height:1.
   <div class="head"><h2 class="h-lg">What Harry and the team do<span class="dot">.</span></h2><p class="lead">Not sure if your job fits? Give Harry a call.</p></div>
   <div class="svc"><div class="sv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7c3 4 6 7.4 6 11.3a6 6 0 0 1-12 0c0-3.9 3-7.3 6-11.3z"/></svg></i><h3>Bathroom renovations</h3></div><div class="sv dk"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7c3 4 6 7.4 6 11.3a6 6 0 0 1-12 0c0-3.9 3-7.3 6-11.3z"/></svg></i><h3>Leak detection</h3></div><div class="sv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7c3 4 6 7.4 6 11.3a6 6 0 0 1-12 0c0-3.9 3-7.3 6-11.3z"/></svg></i><h3>Hot water systems</h3></div><div class="sv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7c3 4 6 7.4 6 11.3a6 6 0 0 1-12 0c0-3.9 3-7.3 6-11.3z"/></svg></i><h3>Drainage</h3></div><div class="sv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7c3 4 6 7.4 6 11.3a6 6 0 0 1-12 0c0-3.9 3-7.3 6-11.3z"/></svg></i><h3>Tap and flexi hose repairs</h3></div><div class="sv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7c3 4 6 7.4 6 11.3a6 6 0 0 1-12 0c0-3.9 3-7.3 6-11.3z"/></svg></i><h3>After-hours call-outs</h3></div></div>
   <div class="strip"><div class="ph"><img src="https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy"><div class="tint"></div></div><div class="ph"><img src="https://images.unsplash.com/photo-1553265381-674034b34554?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy"><div class="tint"></div></div></div>
+  <div class="ba-wrap"><div class="ba" id="ba" style="--x:50%%">
+    <img src="https://images.unsplash.com/photo-1749532125405-70950966b0e5?auto=format&fit=crop&w=1200&q=70" alt="" loading="lazy" class="ba-after"><img src="https://images.unsplash.com/photo-1749532125405-70950966b0e5?auto=format&fit=crop&w=1200&q=70" alt="" loading="lazy" class="ba-before">
+    <span class="ba-l">Before</span><span class="ba-r">After</span><span class="ba-h" aria-hidden="true"></span>
+    <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after" id="baR"></div>
+    <p class="ba-note">Example slider. Harry’s own before and after job photos go here.</p></div>
 </section>
 
 <section class="sec" id="reviews">
   <div class="head"><h2 class="h-lg">Good work gets talked about<span class="dot">.</span></h2><p class="lead">Real reviews from the Capitalline Google profile.</p></div>
   <div class="rv2"><div class="gcard"><div class="g-head"><span><svg viewBox="0 0 48 48" aria-hidden="true" width="20" height="20"><path fill="var(--g1)" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="var(--g2)" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="var(--g3)" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="var(--g4)" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>Rated on Google</div><div class="g-big"><b>5.0</b><div><div class="stars" aria-label="Five stars">★★★★★</div><div class="g-count">81 Google reviews</div></div></div><div class="g-quote"><p>&ldquo;Harry and the team created an amazing new bathroom for my family and I. His service and price can not be matched.&rdquo;</p><span>Google review</span></div></div><div class="rvw"><figure><blockquote>They have done an excellent work at our home a job that we been struggling for the last 5 months. Finally done with a reasonable quote.</blockquote><figcaption>Google review</figcaption></figure><figure><blockquote>I reached out on a Thursday late afternoon in a state of panic and stress due to an unreasonable water bill spike. From the very beginning, MD&#x27;s professionalism and expertise put me at ease.</blockquote><figcaption>Google review</figcaption></figure></div></div>
+  <div class="mq" aria-label="More Google reviews"><div class="mq-t"><figure><span class="stars" aria-hidden="true">★★★★★</span><blockquote>Harry and the team created an amazing new bathroom for my family and I. His service and price can not be matched.</blockquote></figure><figure><span class="stars" aria-hidden="true">★★★★★</span><blockquote>They have done an excellent work at our home a job that we been struggling for the last 5 months. Finally done with a reasonable quote.</blockquote></figure><figure><span class="stars" aria-hidden="true">★★★★★</span><blockquote>I reached out on a Thursday late afternoon in a state of panic and stress due to an unreasonable water bill spike. From the very beginning, MD&#x27;s professionalism and expertise put me at ease.</blockquote></figure><figure><span class="stars" aria-hidden="true">★★★★★</span><blockquote>Harry and the team created an amazing new bathroom for my family and I. His service and price can not be matched.</blockquote></figure><figure><span class="stars" aria-hidden="true">★★★★★</span><blockquote>They have done an excellent work at our home a job that we been struggling for the last 5 months. Finally done with a reasonable quote.</blockquote></figure><figure><span class="stars" aria-hidden="true">★★★★★</span><blockquote>I reached out on a Thursday late afternoon in a state of panic and stress due to an unreasonable water bill spike. From the very beginning, MD&#x27;s professionalism and expertise put me at ease.</blockquote></figure><figure><span class="stars" aria-hidden="true">★★★★★</span><blockquote>Harry and the team created an amazing new bathroom for my family and I. His service and price can not be matched.</blockquote></figure><figure><span class="stars" aria-hidden="true">★★★★★</span><blockquote>They have done an excellent work at our home a job that we been struggling for the last 5 months. Finally done with a reasonable quote.</blockquote></figure><figure><span class="stars" aria-hidden="true">★★★★★</span><blockquote>I reached out on a Thursday late afternoon in a state of panic and stress due to an unreasonable water bill spike. From the very beginning, MD&#x27;s professionalism and expertise put me at ease.</blockquote></figure><figure><span class="stars" aria-hidden="true">★★★★★</span><blockquote>Harry and the team created an amazing new bathroom for my family and I. His service and price can not be matched.</blockquote></figure><figure><span class="stars" aria-hidden="true">★★★★★</span><blockquote>They have done an excellent work at our home a job that we been struggling for the last 5 months. Finally done with a reasonable quote.</blockquote></figure><figure><span class="stars" aria-hidden="true">★★★★★</span><blockquote>I reached out on a Thursday late afternoon in a state of panic and stress due to an unreasonable water bill spike. From the very beginning, MD&#x27;s professionalism and expertise put me at ease.</blockquote></figure></div></div>
 </section>
 
 <section class="sec" id="areas"><div class="area">
   <div><h2 class="h-lg">Close to home<span class="dot">.</span></h2><p class="lead">Based in Campbelltown and working across Macarthur.</p></div>
-  <div class="al"><div><span>Based in</span><b>Campbelltown</b></div><div><span>Service area</span><b>Macarthur</b></div><div><span>Hours</span><b>Open 24 hours</b></div><div><span>Phone</span><b><a href="tel:0458134086">0458 134 086</a></b></div></div>
+  <div class="al"><div><span>Based in</span><b>Campbelltown</b></div><div><span>Service area</span><b>Macarthur</b></div><div><span>Phone</span><b><a href="tel:0458134086">0458 134 086</a></b></div></div>
+  <div class="subs"><p>Around Macarthur</p><div class="sub-list"><span>Campbelltown</span><span>Camden</span><span>Narellan</span><span>Ingleburn</span><span>Minto</span><span>Leumeah</span><span>Bradbury</span><span>Ambarvale</span><span>Mount Annan</span><span>Gregory Hills</span></div><p class="sub-note">Not sure if Harry comes to you? Ask in the quick quote.</p></div>
+</div></section>
+
+<section class="sec" id="faq"><div class="faq-g">
+  <h2 class="h-lg">Common questions<span class="dot">.</span></h2>
+  <div class="faq"><details><summary>What areas does Capitalline cover?</summary><p>Harry is based in Campbelltown and works across Macarthur. If you are just outside that, ask in the quick quote.</p></details><details><summary>What are your hours?</summary><p>Open 24 hours. Call 0458 134 086 to check a time.</p></details><details><summary>How do I get a quote?</summary><p>Use the quick quote on this page and your answers go straight to Harry by text, or call 0458 134 086.</p></details><details><summary>Can I read your reviews?</summary><p>Yes. Capitalline has 81 Google reviews at 5.0 stars. A few are on this page.</p></details></div>
 </div></section>
 
 <section class="sec" id="quote"><div class="contact">
   <div class="cd"><h2 class="h-lg">Tell us about the job<span class="dot">.</span></h2><p>Send a few details and Harry will come back to you with a price.</p>
-    <div class="cl"><a href="tel:0458134086"><span>Call Harry</span><b>0458 134 086</b></a><div><span>Hours</span><b>Open 24 hours</b></div></div></div>
+    <div class="cl"><a href="tel:0458134086"><span>Call Harry</span><b>0458 134 086</b></a><div><span>Based in</span><b>Campbelltown</b></div></div></div>
   <form class="form qz" id="qz" novalidate data-sms="+61458134086" data-owner="Harry">
     <div class="qz-top"><h2>Quick quote<span class="dot">.</span></h2><p class="qz-step" aria-live="polite"><span id="qzN">1</span> of 4</p></div>
     <div class="qz-bar" aria-hidden="true"><i id="qzB"></i></div>
     <fieldset class="qz-p on" data-p="1"><legend>What do you need done?</legend><div class="chips"><label class="chip"><input type="radio" name="job" value="Bathroom renovations"><span>Bathroom renovations</span></label><label class="chip"><input type="radio" name="job" value="Leak detection"><span>Leak detection</span></label><label class="chip"><input type="radio" name="job" value="Hot water systems"><span>Hot water systems</span></label><label class="chip"><input type="radio" name="job" value="Drainage"><span>Drainage</span></label><label class="chip"><input type="radio" name="job" value="Tap and flexi hose repairs"><span>Tap and flexi hose repairs</span></label><label class="chip"><input type="radio" name="job" value="After-hours call-outs"><span>After-hours call-outs</span></label><label class="chip"><input type="radio" name="job" value="Something else"><span>Something else</span></label></div></fieldset>
     <fieldset class="qz-p" data-p="2"><legend>What sort of property?</legend><div class="chips"><label class="chip"><input type="radio" name="prop" value="House"><span>House</span></label><label class="chip"><input type="radio" name="prop" value="Unit or townhouse"><span>Unit or townhouse</span></label><label class="chip"><input type="radio" name="prop" value="New build or reno"><span>New build or reno</span></label><label class="chip"><input type="radio" name="prop" value="Business or shop"><span>Business or shop</span></label></div></fieldset>
-    <fieldset class="qz-p" data-p="3"><legend>When do you need it?</legend><div class="chips"><label class="chip"><input type="radio" name="when" value="Urgent, as soon as possible"><span>Urgent, as soon as possible</span></label><label class="chip"><input type="radio" name="when" value="This week"><span>This week</span></label><label class="chip"><input type="radio" name="when" value="In the next month"><span>In the next month</span></label><label class="chip"><input type="radio" name="when" value="Just getting prices"><span>Just getting prices</span></label></div></fieldset>
+    <fieldset class="qz-p" data-p="3"><legend>When do you need it?</legend><div class="chips"><label class="chip"><input type="radio" name="when" value="Urgent, as soon as possible"><span>Urgent, as soon as possible</span></label><label class="chip"><input type="radio" name="when" value="This week"><span>This week</span></label><label class="chip"><input type="radio" name="when" value="In the next month"><span>In the next month</span></label><label class="chip"><input type="radio" name="when" value="Just getting prices"><span>Just getting prices</span></label></div>
+      <div class="days" id="qzD" hidden><p>Pick a day for Harry to come and look <em>(optional)</em></p><div class="chips" id="qzDays"></div></div></fieldset>
     <fieldset class="qz-p" data-p="4"><legend>Where should Harry send the quote?</legend>
       <div class="fg">
         <label class="ff"><span>Name</span><input name="name" type="text" required autocomplete="name"></label>
@@ -248,16 +325,19 @@ h1,h2,h3{text-wrap:balance;font-weight:600;letter-spacing:-.045em;line-height:1.
 var p=f.querySelectorAll('.qz-p'),n=1,N=p.length,b=document.getElementById('qzB'),c=document.getElementById('qzN'),x=document.getElementById('qzX'),k=document.getElementById('qzP'),e=document.getElementById('qzE'),S=document.getElementById('qzS');
 function v(name){var i=f.querySelector('input[name='+name+']:checked');return i?i.value:''}
 function show(){p.forEach(function(el){el.classList.toggle('on',+el.dataset.p===n)});b.style.transform='scaleX('+(n/N)+')';c.textContent=n;k.disabled=n===1;x.textContent=n===N?'Text my quote to '+f.dataset.owner:'Next';e.textContent='';
-if(n===N)S.textContent='Job: '+v('job')+'. Property: '+v('prop')+'. Timing: '+v('when')+'.'}
-f.addEventListener('change',function(ev){if(ev.target.type==='radio'&&n<N){setTimeout(function(){n++;show()},220)}});
+if(n===N)S.textContent='Job: '+v('job')+'. Property: '+v('prop')+'. Timing: '+v('when')+(v('day')?'. Day: '+v('day'):'')+'.'}
+f.addEventListener('change',function(ev){if(ev.target.type==='radio'&&(ev.target.name==='job'||ev.target.name==='prop')){setTimeout(function(){n++;show()},220)}});
 k.addEventListener('click',function(){if(n>1){n--;show()}});
 x.addEventListener('click',function(){var keys=['job','prop','when'];
 if(n<N){if(!v(keys[n-1])){e.textContent='Pick one to keep going.';return}n++;show();return}
 var el=f.elements,nm=el['name'].value.trim(),ph=el['phone'].value.trim(),sb=el['suburb'].value.trim(),nt=el['notes'].value.trim();
 if(!nm||!ph||!sb){e.textContent='Add your name, phone and suburb so '+f.dataset.owner+' can reply.';return}
-var msg='Hi '+f.dataset.owner+', quote request from your website.\nJob: '+v('job')+'\nProperty: '+v('prop')+'\nTiming: '+v('when')+'\nSuburb: '+sb+'\nName: '+nm+', '+ph+(nt?'\nNotes: '+nt:'');
+var msg='Hi '+f.dataset.owner+', quote request from your website.\nJob: '+v('job')+'\nProperty: '+v('prop')+'\nTiming: '+v('when')+(v('day')?'\nDay to come out: '+v('day'):'')+'\nSuburb: '+sb+'\nName: '+nm+', '+ph+(nt?'\nNotes: '+nt:'');
 location.href='sms:'+f.dataset.sms+'?&body='+encodeURIComponent(msg)});
-show()})();
+show();
+var D=document.getElementById('qzD'),DD=document.getElementById('qzDays');if(D){D.hidden=false;var d=new Date(),c2=0,nm2=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];while(c2<6){d.setDate(d.getDate()+1);if(d.getDay()===0)continue;var t=nm2[d.getDay()]+' '+d.getDate()+' '+mo[d.getMonth()];DD.insertAdjacentHTML('beforeend','<label class="chip"><input type="radio" name="day" value="'+t+'"><span>'+t+'</span></label>');c2++}}
+})();
+(function(){var r=document.getElementById('baR'),b=document.getElementById('ba');if(r)r.addEventListener('input',function(){b.style.setProperty('--x',r.value+'%')})})();
 </script>
-<a class="mcall" href="tel:0458134086"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call Harry on 0458 134 086</a>
+<nav class="mbar" aria-label="Quick contact"><a href="tel:0458134086" class="mb-call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call</a><a href="sms:+61458134086"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Text</a><a href="#quote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Quote</a></nav>
 </body></html>
