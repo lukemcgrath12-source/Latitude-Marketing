@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-AU"><head>
+<html lang="en-AU" class="no-js"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="KN Electrical Contractors, electrician in Sylvania. 5.0 stars from 283 Google reviews. Call 0408 864 803.">
@@ -152,6 +152,28 @@ h1,h2,h3{text-wrap:balance;font-weight:600;letter-spacing:-.045em;line-height:1.
 @media(min-width:1060px){.mcall{display:none}}
 @media(max-width:1059px){.foot{padding-bottom:112px}}
 @media(max-width:699px){.pv .lg{display:none}.wm{font-size:15px;padding:8px 12px}.navcall span{font-size:13.5px}}
+.qz-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.qz-step{font-size:14px;color:var(--mid);white-space:nowrap}
+.qz-bar{height:4px;border-radius:4px;background:var(--panel-2);margin:16px 0 24px;overflow:hidden}
+.qz-bar i{display:block;height:100%;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(.25);transition:transform .5s var(--spring)}
+.qz-p{border:0;display:none}.qz-p.on{display:block}
+.no-js .qz-p{display:block;margin-bottom:24px}
+.qz-p legend{font-size:20px;font-weight:600;letter-spacing:-.03em;margin-bottom:16px;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-block;padding:12px 16px;border-radius:12px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);font-size:15px;line-height:1.3;transition:background-color .25s ease,box-shadow .25s ease,transform .4s var(--spring)}
+.chip:hover span{box-shadow:inset 0 0 0 1px var(--mid)}
+.chip:active span{transform:scale(.97)}
+.chip input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.chip input:checked+span{background:var(--deep);color:var(--on-dark);box-shadow:none}
+.chip input:disabled+span{opacity:.5;cursor:not-allowed}
+.qz-sum{margin-top:16px;font-size:14px;color:var(--mid);line-height:1.6}
+.qz-err{min-height:24px;margin-top:12px;font-size:14px;color:var(--acc-dk);font-weight:500}
+.qz-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:8px}
+.qz-back:disabled{color:var(--faint);background:transparent;cursor:not-allowed;text-decoration:none;opacity:.6}
+.qz-go{background:var(--deep);color:var(--on-dark)}.qz-go:hover{background:var(--deep-2)}
+.qz-note{font-size:13px;color:var(--faint);margin-top:16px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style></head>
 <body>
@@ -198,19 +220,44 @@ h1,h2,h3{text-wrap:balance;font-weight:600;letter-spacing:-.045em;line-height:1.
 <section class="sec" id="quote"><div class="contact">
   <div class="cd"><h2 class="h-lg">Tell us about the job<span class="dot">.</span></h2><p>Send a few details and Kevin will come back to you with a price.</p>
     <div class="cl"><a href="tel:0408864803"><span>Call Kevin</span><b>0408 864 803</b></a><div><span>Hours</span><b>Open 24 hours</b></div></div></div>
-  <form class="form" onsubmit="event.preventDefault();this.querySelector('.sub').textContent='This is a preview, so the form is not connected yet.'">
-    <h2>Request a quote<span class="dot">.</span></h2><p class="sub" aria-live="polite">We reply as soon as we can.</p>
-    <div class="fg">
-      <label class="ff"><span>Name</span><input type="text" required autocomplete="name"></label>
-      <label class="ff"><span>Phone</span><input type="tel" required autocomplete="tel"></label>
-      <label class="ff fw"><span>Suburb</span><input type="text" required></label>
-      <label class="ff fw"><span>What do you need done?</span><textarea rows="3"></textarea></label>
-    </div>
-    <button class="btn" type="submit">Send request</button>
+  <form class="form qz" id="qz" novalidate data-sms="+61408864803" data-owner="Kevin">
+    <div class="qz-top"><h2>Quick quote<span class="dot">.</span></h2><p class="qz-step" aria-live="polite"><span id="qzN">1</span> of 4</p></div>
+    <div class="qz-bar" aria-hidden="true"><i id="qzB"></i></div>
+    <fieldset class="qz-p on" data-p="1"><legend>What do you need done?</legend><div class="chips"><label class="chip"><input type="radio" name="job" value="Rewiring and renovations"><span>Rewiring and renovations</span></label><label class="chip"><input type="radio" name="job" value="Downlights and outdoor lighting"><span>Downlights and outdoor lighting</span></label><label class="chip"><input type="radio" name="job" value="Ceiling and exhaust fans"><span>Ceiling and exhaust fans</span></label><label class="chip"><input type="radio" name="job" value="EV charger installs"><span>EV charger installs</span></label><label class="chip"><input type="radio" name="job" value="Meter and switchboard upgrades"><span>Meter and switchboard upgrades</span></label><label class="chip"><input type="radio" name="job" value="Power points"><span>Power points</span></label><label class="chip"><input type="radio" name="job" value="Something else"><span>Something else</span></label></div></fieldset>
+    <fieldset class="qz-p" data-p="2"><legend>What sort of property?</legend><div class="chips"><label class="chip"><input type="radio" name="prop" value="House"><span>House</span></label><label class="chip"><input type="radio" name="prop" value="Unit or townhouse"><span>Unit or townhouse</span></label><label class="chip"><input type="radio" name="prop" value="New build or reno"><span>New build or reno</span></label><label class="chip"><input type="radio" name="prop" value="Business or shop"><span>Business or shop</span></label></div></fieldset>
+    <fieldset class="qz-p" data-p="3"><legend>When do you need it?</legend><div class="chips"><label class="chip"><input type="radio" name="when" value="Urgent, as soon as possible"><span>Urgent, as soon as possible</span></label><label class="chip"><input type="radio" name="when" value="This week"><span>This week</span></label><label class="chip"><input type="radio" name="when" value="In the next month"><span>In the next month</span></label><label class="chip"><input type="radio" name="when" value="Just getting prices"><span>Just getting prices</span></label></div></fieldset>
+    <fieldset class="qz-p" data-p="4"><legend>Where should Kevin send the quote?</legend>
+      <div class="fg">
+        <label class="ff"><span>Name</span><input name="name" type="text" required autocomplete="name"></label>
+        <label class="ff"><span>Phone</span><input name="phone" type="tel" required autocomplete="tel"></label>
+        <label class="ff fw"><span>Suburb</span><input name="suburb" type="text" required autocomplete="address-level2"></label>
+        <label class="ff fw"><span>Anything else? <em>(optional)</em></span><textarea name="notes" rows="2"></textarea></label>
+      </div>
+      <p class="qz-sum" id="qzS"></p>
+    </fieldset>
+    <p class="qz-err" id="qzE" role="alert"></p>
+    <div class="qz-nav"><button type="button" class="ulink qz-back" id="qzP" disabled>Back</button><button type="button" class="btn qz-go" id="qzX">Next</button></div>
+    <p class="qz-note">Sends a text straight to Kevin with your answers. No account, no spam.</p>
   </form>
 </div></section>
 </main>
 <footer class="foot"><span>KN Electrical Contractors, Sylvania NSW. Preview by Latitude Marketing.</span><span>Photographs: <a href="https://unsplash.com/photos/electrician-testing-electrical-panel-with-multimeter-PkHf7BUWbtk" target="_blank" rel="noopener">Toolmash Expo</a>, <a href="https://unsplash.com/photos/a-bunch-of-wires-are-plugged-into-a-switch-box-47jO5Y8nsYo" target="_blank" rel="noopener">mostafa mahmoudi</a>, <a href="https://unsplash.com/photos/black-and-yellow-clamp-meter-NLBJ2I0lNr4" target="_blank" rel="noopener">Hobi industri</a> on Unsplash</span></footer>
 </div>
+<script>
+(function(){var f=document.getElementById('qz');if(!f)return;document.documentElement.classList.remove('no-js');
+var p=f.querySelectorAll('.qz-p'),n=1,N=p.length,b=document.getElementById('qzB'),c=document.getElementById('qzN'),x=document.getElementById('qzX'),k=document.getElementById('qzP'),e=document.getElementById('qzE'),S=document.getElementById('qzS');
+function v(name){var i=f.querySelector('input[name='+name+']:checked');return i?i.value:''}
+function show(){p.forEach(function(el){el.classList.toggle('on',+el.dataset.p===n)});b.style.transform='scaleX('+(n/N)+')';c.textContent=n;k.disabled=n===1;x.textContent=n===N?'Text my quote to '+f.dataset.owner:'Next';e.textContent='';
+if(n===N)S.textContent='Job: '+v('job')+'. Property: '+v('prop')+'. Timing: '+v('when')+'.'}
+f.addEventListener('change',function(ev){if(ev.target.type==='radio'&&n<N){setTimeout(function(){n++;show()},220)}});
+k.addEventListener('click',function(){if(n>1){n--;show()}});
+x.addEventListener('click',function(){var keys=['job','prop','when'];
+if(n<N){if(!v(keys[n-1])){e.textContent='Pick one to keep going.';return}n++;show();return}
+var el=f.elements,nm=el['name'].value.trim(),ph=el['phone'].value.trim(),sb=el['suburb'].value.trim(),nt=el['notes'].value.trim();
+if(!nm||!ph||!sb){e.textContent='Add your name, phone and suburb so '+f.dataset.owner+' can reply.';return}
+var msg='Hi '+f.dataset.owner+', quote request from your website.\nJob: '+v('job')+'\nProperty: '+v('prop')+'\nTiming: '+v('when')+'\nSuburb: '+sb+'\nName: '+nm+', '+ph+(nt?'\nNotes: '+nt:'');
+location.href='sms:'+f.dataset.sms+'?&body='+encodeURIComponent(msg)});
+show()})();
+</script>
 <a class="mcall" href="tel:0408864803"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call Kevin on 0408 864 803</a>
 </body></html>
