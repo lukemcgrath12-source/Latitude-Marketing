@@ -572,6 +572,96 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
   </div>
 
   <style>
+.aih{background:var(--navy);padding:8.5rem 4rem 5rem;position:relative;overflow:hidden}
+.aih::before{content:'';position:absolute;right:-180px;top:-160px;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle,rgba(84,126,188,.32),transparent 62%);pointer-events:none}
+.aih-in{max-width:1200px;margin:0 auto;display:grid;gap:56px;align-items:center;position:relative}
+@media(min-width:980px){.aih-in{grid-template-columns:1fr 1fr;gap:40px}}
+.aih .eyebrow{color:var(--blue-l)}
+.aih h1{font-family:'Nunito Sans',sans-serif;font-size:clamp(3rem,7vw,6rem);font-weight:800;line-height:.93;letter-spacing:-.03em;color:#fff;margin:.6rem 0 1.5rem}
+.aih h1 em{font-style:normal;color:var(--blue-l)}
+.aih-copy>p{color:rgba(255,255,255,.72);font-size:1.08rem;line-height:1.7;max-width:34rem}
+.aih-cta{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-top:2rem}
+.btn-white{display:inline-flex;align-items:center;background:#fff;color:var(--navy);font-size:.8rem;font-weight:700;letter-spacing:.05em;padding:.95rem 2rem;border-radius:100px;transition:transform .3s var(--ease),box-shadow .3s var(--ease);white-space:nowrap;text-decoration:none}.btn-white:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.3)}.btn-white:active{transform:scale(.97)}.btn-white:focus-visible{outline:2px solid var(--blue-l);outline-offset:3px}
+.aih-link{color:#fff;font-weight:700;font-size:.9rem;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:2px;transition:border-color .3s var(--ease)}
+.aih-link:hover,.aih-link:focus-visible{border-color:#fff}
+.aih-certs{display:flex;align-items:center;gap:10px;margin-top:2.4rem}
+.aih-certs img{width:46px;height:46px;border-radius:50%;background:#fff;padding:3px}
+.aih-certs span{color:rgba(255,255,255,.6);font-size:.82rem;margin-left:6px}
+.aih-stage{position:relative;min-height:560px}
+.aih-photo{position:absolute;right:0;top:0;width:68%;height:92%;border-radius:28px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.aih-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.aih-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(14,36,63,.55),transparent 50%)}
+.aih-phone{position:absolute;left:0;bottom:0;width:min(300px,78%);background:#fff;border-radius:26px;padding:16px;box-shadow:0 30px 70px -20px rgba(0,0,0,.55),0 0 0 8px rgba(255,255,255,.08)}
+.ph-top{display:flex;justify-content:space-between;align-items:baseline;font-size:.78rem;color:var(--muted);padding:2px 4px 10px;border-bottom:1px solid #eef1f5}
+.ph-top b{color:var(--navy);font-size:.86rem}
+.ph-card{display:flex;gap:10px;align-items:center;padding:12px 4px}
+.ph-av{width:34px;height:34px;border-radius:50%;background:#E6EEF8;color:var(--blue);display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+.ph-card b{display:block;color:var(--navy);font-size:.9rem}.ph-card small{color:var(--muted);font-size:.75rem}
+.ph-msg{font-size:.84rem;line-height:1.45;padding:10px 12px;border-radius:16px;margin:8px 0;max-width:88%}
+.ph-in{background:#F1F3F6;color:var(--navy);border-bottom-left-radius:5px}
+.ph-out{background:var(--blue);color:#fff;margin-left:auto;border-bottom-right-radius:5px}
+.ph-out em{display:block;font-style:normal;font-size:.66rem;opacity:.75;margin-bottom:3px}
+.ph-flag{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:.76rem;font-weight:700;color:#1d7a55;background:#E7F6EE;padding:9px 12px;border-radius:12px}
+.ph-flag i{width:8px;height:8px;border-radius:50%;background:#1d7a55}
+.aih-note{position:absolute;background:rgba(255,255,255,.96);color:var(--navy);font-size:.8rem;font-weight:700;padding:10px 14px;border-radius:14px;display:flex;gap:8px;align-items:center;box-shadow:0 18px 40px -16px rgba(0,0,0,.5)}
+.aih-note i{font-style:normal;color:var(--blue)}
+.aih-n1{right:-10px;top:14%}.aih-n2{right:12%;bottom:4%}
+@media (prefers-reduced-motion:no-preference){
+ .aih-phone .ph-msg,.aih-phone .ph-flag{opacity:0;transform:translateY(10px);animation:phIn .6s var(--ease) forwards}
+ .ph-in{animation-delay:.6s!important}.ph-out{animation-delay:1.8s!important}.ph-late{animation-delay:3.2s!important}.ph-flag{animation-delay:4.2s!important}
+ .aih-note{animation:flt 6s ease-in-out infinite}.aih-n2{animation-delay:-3s}
+}
+@keyframes phIn{to{opacity:1;transform:none}}
+@keyframes flt{50%{transform:translateY(-8px)}}
+@media(max-width:979px){.aih{padding:7.5rem 1.5rem 3.5rem}.aih-stage{min-height:620px}.aih-photo{width:82%;height:62%}.aih-phone{width:82%}.aih-n1{right:4px;top:6%}.aih-n2{display:none}}
+.aiu{display:grid;gap:18px;margin-top:40px}
+@media(min-width:760px){.aiu{grid-template-columns:1fr 1fr}}
+@media(min-width:1100px){.aiu{grid-template-columns:repeat(3,1fr)}.aiu-big{grid-column:span 2}.aiu-wide{grid-column:1/-1;flex-direction:row!important}.aiu-wide .aiu-vis{flex:0 0 58%;height:auto!important;min-height:220px}.aiu-wide .aiu-txt{align-self:center}}
+.aiu-card{background:#fff;border:1px solid rgba(14,36,63,.08);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.aiu-card:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(14,36,63,.35)}
+.aiu-vis{height:200px;background:linear-gradient(135deg,#EEF3FA,#F7F5F1);display:flex;flex-direction:column;justify-content:center;padding:22px;position:relative;overflow:hidden}
+.aiu-big .aiu-vis{background:linear-gradient(135deg,#0E243F,#1d3d66)}
+.aiu-txt{padding:24px 26px 28px}
+.aiu-txt h3{font-size:1.15rem;font-weight:800;color:var(--navy);margin-bottom:8px}
+.aiu-txt p{font-size:.95rem;line-height:1.65;color:var(--muted)}
+.vc{font-size:.85rem;line-height:1.45;padding:10px 14px;border-radius:16px;max-width:78%;margin:5px 0;box-shadow:0 8px 20px -12px rgba(14,36,63,.3)}
+.vc-in{background:#fff;color:var(--navy);border-bottom-left-radius:5px}
+.vc-out{background:var(--blue);color:#fff;margin-left:auto;border-bottom-right-radius:5px}
+.vc-sm{max-width:90%}
+.vc-dots{display:flex;gap:4px;margin:6px 0 0 4px}.vc-dots span{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);animation:dt 1.2s infinite}.vc-dots span:nth-child(2){animation-delay:.2s}.vc-dots span:nth-child(3){animation-delay:.4s}
+@keyframes dt{50%{opacity:.2;transform:translateY(-2px)}}
+.vcall{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:8px;box-shadow:0 8px 20px -12px rgba(14,36,63,.3)}
+.vcall-ico{width:34px;height:34px;border-radius:50%;background:#FDECEC;color:#d0453f;display:inline-flex;align-items:center;justify-content:center}
+.vcall b{display:block;color:var(--navy);font-size:.88rem}.vcall small{color:var(--muted);font-size:.75rem}
+.vq{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 8px 20px -12px rgba(14,36,63,.3)}
+.vq-h{display:flex;justify-content:space-between;font-size:.86rem;color:var(--navy);margin-bottom:8px}.vq-h span{color:var(--muted);font-size:.76rem}
+.vq-r{display:flex;justify-content:space-between;font-size:.78rem;padding:6px 0;border-top:1px solid #eef1f5;color:var(--muted)}.vq-r i{font-style:normal;color:var(--blue);font-weight:700}
+.vq-ok{margin-top:8px;text-align:center;background:#E7F6EE;color:#1d7a55;font-weight:800;font-size:.78rem;border-radius:10px;padding:7px}
+.vr{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 8px 20px -12px rgba(14,36,63,.3)}
+.vr-stars{color:#F5A623;letter-spacing:2px;font-size:1.05rem}.vr p{font-size:.88rem;color:var(--navy);margin:6px 0}.vr small{color:var(--muted);font-size:.74rem}
+.vp{display:flex;gap:12px;background:#fff;border-radius:16px;padding:10px;box-shadow:0 8px 20px -12px rgba(14,36,63,.3);align-items:center}
+.vp-img{width:86px;height:110px;border-radius:10px;overflow:hidden;flex:none}.vp-img img{width:100%;height:100%;object-fit:cover}
+.vp-cap b{display:block;font-size:.8rem;color:var(--blue);margin-bottom:4px}.vp-cap span{font-size:.82rem;line-height:1.45;color:var(--navy)}
+.vrep{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 8px 20px -12px rgba(14,36,63,.3)}
+.vrep b{font-size:.86rem;color:var(--navy)}.vrep small{font-size:.74rem;color:var(--muted)}
+.vrep-bars{display:flex;gap:8px;align-items:flex-end;height:84px;margin:10px 0 8px}
+.vrep-bars span{flex:1;height:var(--h);background:linear-gradient(to top,var(--blue),var(--blue-l));border-radius:6px 6px 3px 3px}
+.ai-why-photo{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5}
+.ai-why-photo img{width:100%;height:100%;object-fit:cover;object-position:35% 30%}
+.ai-badge{position:absolute;left:18px;bottom:18px;background:rgba(255,255,255,.95);color:var(--navy);font-weight:800;padding:12px 16px;border-radius:16px;font-size:.95rem}
+.ai-badge small{display:block;font-weight:600;color:var(--muted);font-size:.76rem}
+@media(min-width:960px){.ai-why-grid{grid-template-columns:.85fr 1.15fr!important}}
+.ai-clients{margin-top:64px}
+.ai-clients>p{font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:16px}
+.ai-cl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(160px,1fr);gap:14px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.ai-cl::-webkit-scrollbar{display:none}
+.ai-cl figure{margin:0;border-radius:18px;overflow:hidden;position:relative;aspect-ratio:4/5}
+.ai-cl img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.ai-cl figure:hover img{transform:scale(1.05)}
+.ai-cl figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 12px;background:linear-gradient(to top,rgba(14,36,63,.85),transparent);color:#fff;font-size:.8rem;font-weight:700}
+@media (prefers-reduced-motion:reduce){.aih-note,.vc-dots span{animation:none}}
+</style>
+<style>
 .ao-grid-3{display:grid;gap:18px;grid-template-columns:1fr;margin-top:36px}
 @media(min-width:760px){.ao-grid-3{grid-template-columns:1fr 1fr}}
 @media(min-width:1100px){.ao-grid-3{grid-template-columns:repeat(3,1fr)}}
@@ -597,11 +687,28 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
 .ai-faq summary:focus-visible{outline:2px solid #547EBC;outline-offset:4px}
 .ai-faq details p{margin-top:10px;font-size:15px;line-height:1.65;color:#4a5a70}
 </style>
-<section class="page-hero">
-    <div class="page-hero-inner">
-      <div class="eyebrow">AI consulting</div>
-      <h1>PUT AI TO <em>WORK</em></h1>
-      <p>Practical AI for trades and small businesses. Faster replies, quotes that follow themselves up and more Google reviews, set up around how you already work.</p>
+<section class="aih">
+    <div class="aih-in">
+      <div class="aih-copy">
+        <div class="eyebrow">AI consulting</div>
+        <h1>PUT AI TO <em>WORK</em></h1>
+        <p>Practical AI for trades and small businesses. Every enquiry answered in a minute, quotes that chase themselves and more Google reviews, set up around how you already work.</p>
+        <div class="aih-cta"><a href="/contact" class="btn-white">BOOK A DISCOVERY CALL</a><a href="#packages" class="aih-link">See packages</a></div>
+        <div class="aih-certs"><img src="/assets/cert-meta-media-buying.png" alt="Meta Certified Media Buying Professional" width="56" height="56"><img src="/assets/cert-google-ads-search.png" alt="Google Ads Search certified" width="56" height="56"><img src="/assets/cert-google-ads-performance.png" alt="Google Ads Measurement certified" width="56" height="56"><span>Meta and Google Ads certified</span></div>
+      </div>
+      <div class="aih-stage" aria-hidden="true">
+        <div class="aih-photo"><img src="/about-poster.jpg" alt="" width="800" height="1000"></div>
+        <div class="aih-phone">
+          <div class="ph-top"><b>New enquiry</b><span>Website form</span></div>
+          <div class="ph-card"><span class="ph-av">S</span><div><b>Sarah</b><small>Bathroom renovation, Caringbah</small></div></div>
+          <div class="ph-msg ph-in">Hi, looking for a quote on our bathroom.</div>
+          <div class="ph-msg ph-out"><em>Sent in 40 seconds</em>Hey Sarah, thanks for reaching out. Is it the full bathroom or just the vanity and shower?</div>
+          <div class="ph-msg ph-in ph-late">Full bathroom. Hoping to start in March.</div>
+          <div class="ph-flag"><i></i>Lead qualified and sent to your phone</div>
+        </div>
+        <div class="aih-note aih-n1"><i>★</i>Review request sent</div>
+        <div class="aih-note aih-n2"><i>↺</i>Quote follow-up, day 2</div>
+      </div>
     </div>
   </section>
 
@@ -614,22 +721,60 @@ src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
         </div>
         <p>No jargon and no robots answering your phone. Just the jobs that eat your nights, handled properly so you can get back on the tools.</p>
       </div>
-      <div class="ao-grid ao-grid-3 ai-uses"><article class="ao-card ao-hot reveal"><div class="ao-top"><span class="ao-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span></div><h3>Instant enquiry replies</h3><p>Every website or Facebook enquiry gets a reply in your name within a minute, asking the one question you would ask.</p><ul><li>Uses their name and the job</li><li>Qualifies the lead before you call</li><li>You get the answer, ready to quote</li></ul></article><article class="ao-card  reveal"><div class="ao-top"><span class="ao-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span></div><h3>Missed-call text back</h3><p>Miss a call on the tools and the caller gets a text straight away, so they do not ring the next business.</p><ul><li>Sent from your number</li><li>Works after hours</li><li>Logged so nothing slips</li></ul></article><article class="ao-card  reveal"><div class="ao-top"><span class="ao-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span></div><h3>Quotes and follow-ups</h3><p>Turn site notes into a clean, itemised quote, then follow it up automatically if you hear nothing.</p><ul><li>Quote drafts in your format</li><li>Follow-ups at 2 and 7 days</li><li>Stops the moment they reply</li></ul></article><article class="ao-card  reveal"><div class="ao-top"><span class="ao-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span></div><h3>Google review requests</h3><p>A review request goes out after every finished job, timed for when the customer is happiest.</p><ul><li>Text and email requests</li><li>Direct link to your Google profile</li><li>More reviews, less chasing</li></ul></article><article class="ao-card  reveal"><div class="ao-top"><span class="ao-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span></div><h3>Content in your voice</h3><p>Posts, job write-ups and emails drafted from your photos and notes, in the way you actually talk.</p><ul><li>Trained on your past posts</li><li>Captions from job photos</li><li>You approve before anything goes out</li></ul></article><article class="ao-card  reveal"><div class="ao-top"><span class="ao-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span></div><h3>Reports that write themselves</h3><p>The numbers you care about, pulled together and explained in plain English every week.</p><ul><li>Enquiries, calls and reviews</li><li>Ad spend and results</li><li>Sent to your phone or inbox</li></ul></article></div>
+      <div class="aiu">
+        <article class="aiu-card aiu-big reveal">
+          <div class="aiu-vis v-chat"><div class="vc vc-in">Do you do hot water systems?</div><div class="vc vc-out">Yes we do. Is it gas or electric, and is it leaking now?</div><div class="vc-dots"><span></span><span></span><span></span></div></div>
+          <div class="aiu-txt"><h3>Instant enquiry replies</h3><p>Every website, Facebook or Instagram enquiry gets a reply in your name within a minute, asking the one question you would ask. You get the answer, ready to quote.</p></div>
+        </article>
+        <article class="aiu-card reveal d1">
+          <div class="aiu-vis v-call"><div class="vcall"><span class="vcall-ico">✆</span><div><b>Missed call</b><small>0412 ••• 318</small></div></div><div class="vc vc-out vc-sm">Sorry I missed you, I'm on a job. What can I help with?</div></div>
+          <div class="aiu-txt"><h3>Missed-call text back</h3><p>Miss a call on the tools and the caller gets a text straight away, so they don't ring the next business.</p></div>
+        </article>
+        <article class="aiu-card reveal">
+          <div class="aiu-vis v-quote"><div class="vq"><div class="vq-h"><b>Quote #1042</b><span>Sent</span></div><div class="vq-r"><span>Day 2</span><i>Follow-up sent</i></div><div class="vq-r"><span>Day 7</span><i>Last check-in</i></div><div class="vq-ok">Accepted</div></div></div>
+          <div class="aiu-txt"><h3>Quotes that chase themselves</h3><p>Site notes turned into a clean, itemised quote, then followed up automatically until they reply.</p></div>
+        </article>
+        <article class="aiu-card reveal d1">
+          <div class="aiu-vis v-rev"><div class="vr"><div class="vr-stars">★★★★★</div><p>"Turned up on time and left it spotless."</p><small>New Google review</small></div></div>
+          <div class="aiu-txt"><h3>Google review requests</h3><p>A review request goes out after every finished job, timed for when the customer is happiest.</p></div>
+        </article>
+        <article class="aiu-card reveal">
+          <div class="aiu-vis v-post"><div class="vp"><div class="vp-img"><img src="/project-salroofing.jpg" alt=""></div><div class="vp-cap"><b>Caption drafted</b><span>Another one done in Cronulla. Full re-roof, gutters and downpipes...</span></div></div></div>
+          <div class="aiu-txt"><h3>Content in your voice</h3><p>Posts and job write-ups drafted from your photos and notes, in the way you actually talk. You approve before anything goes out.</p></div>
+        </article>
+        <article class="aiu-card aiu-wide reveal d1">
+          <div class="aiu-vis v-rep"><div class="vrep"><b>This week</b><div class="vrep-bars"><span style="--h:38%"></span><span style="--h:55%"></span><span style="--h:47%"></span><span style="--h:72%"></span><span style="--h:64%"></span><span style="--h:88%"></span><span style="--h:80%"></span></div><small>Enquiries, calls and reviews</small></div></div>
+          <div class="aiu-txt"><h3>Reports that write themselves</h3><p>The numbers you care about, pulled together and explained in plain English, sent to your phone every week.</p></div>
+        </article>
+      </div>
     </div>
   </section>
 
   <section class="cp-section ai-why">
     <div class="cp-inner ai-why-grid">
-      <div class="reveal">
-        <div class="section-eyebrow">Why Latitude</div>
-        <h2 class="display">BIG BRAND EXPERIENCE, <em>LOCAL</em> FOCUS</h2>
-        <p class="ai-lead">I'm Luke McGrath. I've run marketing for some of Australia's biggest sport and wagering brands, where every system had to be measured and every dollar accounted for. Latitude runs on AI every day: our websites are hand coded and shipped in days, our prospecting and outreach run automatically, and our client reports build themselves. You get the same setup, built for your business, by the person who uses it.</p>
+      <div class="ai-why-photo reveal"><img src="/hero-poster.jpg" alt="Luke McGrath, founder of Latitude Marketing" width="1280" height="720" loading="lazy"><span class="ai-badge">Luke McGrath<small>Founder, Latitude Marketing</small></span></div>
+      <div>
+        <div class="reveal">
+          <div class="section-eyebrow">Why Latitude</div>
+          <h2 class="display">BIG BRAND EXPERIENCE, <em>LOCAL</em> FOCUS</h2>
+          <p class="ai-lead">I've run marketing for some of Australia's biggest sport and wagering brands, where every system had to be measured and every dollar accounted for. Latitude runs on AI every day: our websites are hand coded and shipped in days, our outreach runs automatically and our client reports build themselves. You get the same setup, built for your business, by the person who uses it.</p>
+        </div>
+        <div class="ai-exp"><div class="ai-exp-item reveal"><b>Cronulla Sharks</b><span>Group Marketing Executive. Email, SMS, paid social, website and board reporting across the NRL, NRLW, community and leagues club brands.</span></div><div class="ai-exp-item reveal"><b>Tabcorp</b><span>Performance Marketing Specialist. Paid social, paid search and programmatic in one of the most regulated categories in the country.</span></div><div class="ai-exp-item reveal"><b>Australian Turf Club</b><span>Sponsor partnerships and race day activations.</span></div><div class="ai-exp-item reveal"><b>Certified</b><span>Meta Certified Media Buying Professional and Google Ads certified. Bachelor of Commerce, marketing and public relations, University of Wollongong.</span></div></div>
       </div>
-      <div class="ai-exp"><div class="ai-exp-item reveal"><b>Cronulla Sharks</b><span>Group Marketing Executive. Email, SMS, paid social, website and board reporting across the NRL, NRLW, community and leagues club brands.</span></div><div class="ai-exp-item reveal"><b>Tabcorp</b><span>Performance Marketing Specialist. Paid social, paid search and programmatic in one of the most regulated categories in the country.</span></div><div class="ai-exp-item reveal"><b>Australian Turf Club</b><span>Sponsor partnerships and race day activations.</span></div><div class="ai-exp-item reveal"><b>Certified</b><span>Meta Certified Media Buying Professional and Google Ads certified. Bachelor of Commerce, marketing and public relations, University of Wollongong.</span></div></div>
+    </div>
+    <div class="cp-inner ai-clients reveal">
+      <p>Local businesses we work with</p>
+      <div class="ai-cl">
+        <figure><img src="/project-salroofing.jpg" alt="SAL Roofing team" loading="lazy"><figcaption>SAL Roofing</figcaption></figure>
+        <figure><img src="/project-hvac.jpg" alt="REPAIR HVAC SERVICES owners" loading="lazy"><figcaption>REPAIR HVAC SERVICES</figcaption></figure>
+        <figure><img src="/project-lps.jpg" alt="Lewis Slatter, LPS Plumbing Group" loading="lazy"><figcaption>LPS Plumbing Group</figcaption></figure>
+        <figure><img src="/project-gymea.jpg" alt="The Gymea Lily team" loading="lazy"><figcaption>The Gymea Lily</figcaption></figure>
+        <figure><img src="/project-sportsgift.jpg" alt="SportsGift Trophies" loading="lazy"><figcaption>SportsGift Trophies</figcaption></figure>
+      </div>
     </div>
   </section>
 
-  <section class="pricing-section">
+  <section class="pricing-section" id="packages">
     <div class="pricing-inner">
       <div class="reveal">
         <div class="pricing-eyebrow">Packages</div>
