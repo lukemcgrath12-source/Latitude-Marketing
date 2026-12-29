@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q8HBWYGDDE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Q8HBWYGDDE');
+    gtag('config', 'AW-18508542142');
+  </script>
+  <title>AI Consulting for Small Business | Latitude Marketing</title>
+  <meta name="robots" content="index, follow" />
+
+  <link rel="canonical" href="https://www.latitudemarketing.au/ai-consulting" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.latitudemarketing.au/ai-consulting" />
+  <meta property="og:site_name" content="Latitude Marketing" />
+  <meta property="og:title" content="AI Consulting for Small Business | Latitude Marketing" />
+  <meta property="og:description" content="Practical AI set up for trades and small businesses in Sydney. Instant enquiry replies, quote follow-ups, review requests and content, built and run by Luke McGrath." />
+  <meta property="og:image" content="https://www.latitudemarketing.au/hero-poster.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI Consulting for Small Business | Latitude Marketing" />
+  <meta name="twitter:description" content="Practical AI set up for trades and small businesses in Sydney. Instant enquiry replies, quote follow-ups, review requests and content, built and run by Luke McGrath." />
+  <meta name="twitter:image" content="https://www.latitudemarketing.au/hero-poster.jpg" />
+  <meta name="description" content="Practical AI set up for trades and small businesses in Sydney. Instant enquiry replies, quote follow-ups, review requests and content, built and run by Luke McGrath." />
+  <link rel="icon" type="image/png" href="Latitude_Marketing_Monogram_Navy.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;0,6..12,800;0,6..12,900;1,6..12,600;1,6..12,700&display=swap" rel="stylesheet" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    :root{--navy:#0E243F;--blue:#547EBC;--blue-l:#7aa4d4;--cream:#F7F5F1;--cream2:#EFEDE8;--white:#ffffff;--muted:#6b7f96;--ease:cubic-bezier(0.16,1,0.3,1);}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Nunito Sans',sans-serif;background:var(--cream);color:var(--navy);overflow-x:hidden;letter-spacing:.02em;}
+    nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:1.5rem 4rem;background:rgba(255,255,255,0.96);backdrop-filter:blur(16px);box-shadow:0 1px 0 rgba(14,36,63,0.08);transition:padding .35s var(--ease),box-shadow .35s;}
+    nav.compact{padding:.85rem 4rem;box-shadow:0 2px 16px rgba(14,36,63,.1);}
+    .nav-logo img{height:34px;width:auto;display:block;}
+    .nav-right{display:flex;align-items:center;gap:2.5rem;}
+    .nav-links{display:flex;gap:2rem;list-style:none;}
+    .nav-links a{color:var(--navy);text-decoration:none;font-size:.82rem;font-weight:500;letter-spacing:.05em;opacity:.6;position:relative;transition:opacity .2s;}
+    .nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:var(--blue);transition:width .3s var(--ease);}
+    .nav-links a:hover,.nav-links a.active{opacity:1;}
+    .nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+    .nav-cta{display:inline-flex;align-items:center;background:var(--navy);color:var(--white);text-decoration:none;font-size:.78rem;font-weight:600;letter-spacing:.06em;padding:.6rem 1.35rem;border-radius:100px;transition:background .25s,transform .2s;white-space:nowrap;}
+    .nav-cta:hover{background:var(--blue);transform:translateY(-1px);}
+    .menu-toggle{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:38px;height:38px;background:none;border:1.5px solid rgba(14,36,63,.18);border-radius:50%;cursor:pointer;flex-shrink:0;}
+    .menu-toggle span{display:block;height:1.5px;background:var(--navy);border-radius:2px;transition:all .35s var(--ease);}
+    .menu-toggle span:nth-child(1){width:16px;} .menu-toggle span:nth-child(2){width:11px;}
+    .menu-toggle.open span:nth-child(1){transform:rotate(45deg) translate(4px,4px);width:16px;}
+    .menu-toggle.open span:nth-child(2){transform:rotate(-45deg) translate(4px,-4px);width:16px;}
+    #drawer-overlay{position:fixed;inset:0;background:rgba(14,36,63,.25);z-index:480;opacity:0;pointer-events:none;transition:opacity .4s;backdrop-filter:blur(4px);}
+    #drawer-overlay.open{opacity:1;pointer-events:all;}
+    #mobile-drawer{position:fixed;top:0;right:0;width:min(300px,90vw);height:100vh;background:var(--white);z-index:490;transform:translateX(100%);transition:transform .55s var(--ease);padding:6rem 2.5rem 3rem;display:flex;flex-direction:column;gap:1rem;box-shadow:-4px 0 40px rgba(14,36,63,.1);}
+    #mobile-drawer.open{transform:translateX(0);}
+    #mobile-drawer a{font-family:'Nunito Sans',sans-serif;font-size:2rem;font-weight:700;color:var(--navy);text-decoration:none;opacity:.2;line-height:1.2;transition:opacity .2s;}
+    #mobile-drawer a:hover{opacity:1;}
+    .drawer-cta{margin-top:auto;background:var(--navy);color:var(--white)!important;opacity:1!important;font-family:'Nunito Sans',sans-serif!important;font-size:.85rem!important;font-weight:600!important;padding:.85rem 1.5rem;border-radius:100px;letter-spacing:.05em;text-align:center;}
+
+    .page-hero{padding:9rem 4rem 3rem;background:var(--navy);position:relative;overflow:hidden;}
+    .page-hero::before{content:'';position:absolute;top:-100px;right:-100px;width:600px;height:600px;border:1px solid rgba(84,126,188,.1);border-radius:50%;pointer-events:none;}
+    .page-hero::after{content:'';position:absolute;top:0;right:-50px;width:400px;height:400px;border:1px solid rgba(84,126,188,.06);border-radius:50%;pointer-events:none;}
+    .page-hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1;}
+    .eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:.67rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--blue-l);margin-bottom:1.5rem;}
+    .eyebrow::before{content:'';display:block;width:22px;height:1.5px;background:var(--blue-l);border-radius:2px;}
+    .page-hero h1{font-family:'Nunito Sans',sans-serif;font-size:clamp(3rem,7vw,6rem);font-weight:800;text-transform:uppercase;letter-spacing:.04em;line-height:.93;letter-spacing:-.03em;color:var(--white);margin-bottom:1.75rem;}
+    .page-hero h1 em{color:var(--blue-l);font-style:normal;}
+    .page-hero p{font-size:1rem;color:rgba(255,255,255,.5);line-height:1.8;max-width:480px;font-weight:300;}
+
+    .section-wrap{max-width:1200px;margin:0 auto;}
+    .section-eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:.67rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);margin-bottom:1.4rem;}
+    .section-eyebrow::before{content:'';display:block;width:22px;height:1.5px;background:var(--blue);border-radius:2px;}
+    h2.display{font-family:'Nunito Sans',sans-serif;font-size:clamp(2rem,3.8vw,3.25rem);font-weight:800;line-height:1.07;letter-spacing:.04em;text-transform:uppercase;color:var(--navy);}
+    h2.display em{color:var(--blue);font-style:normal;}
+
+    /* SERVICE BLOCKS - alternating */
+    .service-block-section{padding:3rem 4rem;background:var(--cream);}
+    .service-block{display:grid;grid-template-columns:200px 1fr 260px;gap:2.5rem;align-items:center;padding-top:2rem;padding-bottom:3rem;border-bottom:1px solid rgba(14,36,63,.06);}
+    .svc-visual{background:var(--cream2);border:1px solid rgba(14,36,63,.07);border-radius:12px;padding:1.5rem;height:200px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;}
+    /* Visual 01 : browser mockup */
+    .mock-browser{background:var(--white);border-radius:8px;overflow:hidden;box-shadow:0 4px 16px rgba(14,36,63,.08);}
+    .mock-browser-bar{display:flex;align-items:center;gap:5px;padding:8px 10px;border-bottom:1px solid rgba(14,36,63,.06);}
+    .mock-browser-dot{width:6px;height:6px;border-radius:50%;background:rgba(14,36,63,.15);}
+    .mock-browser-url{margin-left:8px;height:8px;width:70px;background:rgba(14,36,63,.08);border-radius:4px;}
+    .mock-browser-body{padding:16px;}
+    .mock-line{height:8px;background:rgba(14,36,63,.1);border-radius:4px;margin-bottom:8px;}
+    .mock-line.short{width:55%;}
+    .mock-btn{margin-top:10px;display:inline-block;background:var(--blue);color:var(--white);font-size:.55rem;font-weight:700;letter-spacing:.05em;padding:6px 14px;border-radius:100px;}
+    /* Visual 02 : content grid */
+    .mock-social-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+    .mock-social-avatar{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--navy);display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:800;color:var(--navy);}
+    .mock-social-name{height:7px;width:80px;background:rgba(14,36,63,.12);border-radius:4px;}
+    .mock-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;}
+    .mock-grid div{aspect-ratio:1;border-radius:3px;}
+    /* Visual 03 : reach bars */
+    .mock-chart{display:flex;align-items:flex-end;gap:10px;height:130px;padding-top:10px;}
+    .mock-bar{flex:1;background:var(--blue-l);border-radius:4px 4px 0 0;}
+    .mock-bar.last{background:var(--blue);}
+    .mock-chart-label{position:absolute;top:16px;right:20px;font-size:.6rem;font-weight:700;letter-spacing:.05em;color:var(--muted);text-transform:uppercase;}
+    /* Visual 04 : brand board */
+    .mock-swatches{display:flex;gap:8px;margin-bottom:16px;}
+    .mock-swatch{width:28px;height:28px;border-radius:50%;}
+    .mock-type-sample{display:flex;align-items:baseline;gap:14px;}
+    .mock-type-a{font-family:'Nunito Sans',sans-serif;font-weight:900;color:var(--navy);}
+    .svc-left{padding-top:.15rem;}
+    .svc-left h2{margin-bottom:0;margin-top:.5rem;}
+    .svc-right p{font-size:.975rem;color:var(--muted);line-height:1.85;margin-bottom:1rem;}
+    .svc-right p strong{color:var(--navy);font-weight:600;}
+    
+    
+    .svc-tag{display:inline-flex;align-items:center;gap:.6rem;font-size:.65rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:1.25rem;}
+    .svc-tag::before{content:'';display:block;width:20px;height:1.5px;background:var(--blue);border-radius:2px;}
+    .service-block h2{font-family:'Nunito Sans',sans-serif;font-size:1.25rem;font-weight:800;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);margin-bottom:0;}
+    .service-block h2 em{color:var(--blue);font-style:normal;}
+    .service-block p{font-size:.975rem;color:var(--muted);line-height:1.85;margin-bottom:1rem;}
+    .service-block p strong{color:var(--navy);font-weight:600;}
+    .includes-list{margin-top:1.75rem;}
+    .includes-list h4{font-size:.65rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--navy);margin-bottom:1rem;}
+    .includes-list ul{list-style:none;display:flex;flex-direction:column;gap:.6rem;}
+    .includes-list li{font-size:.875rem;color:var(--muted);display:flex;align-items:flex-start;gap:.65rem;line-height:1.5;}
+    .includes-list li::before{content:'→';color:var(--blue);font-weight:700;flex-shrink:0;margin-top:1px;}
+
+    /* PRICING */
+    .pricing-section{padding:7rem 4rem;background:var(--navy);}
+    .pricing-inner{max-width:1200px;margin:0 auto;}
+    .pricing-eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:.67rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:1.4rem;}
+    .pricing-eyebrow::before{content:'';display:block;width:22px;height:1.5px;background:rgba(255,255,255,.2);border-radius:2px;}
+    .pricing-inner h2{font-family:'Nunito Sans',sans-serif;font-size:clamp(2rem,3.8vw,3.25rem);font-weight:800;line-height:1.07;letter-spacing:-.025em;color:var(--white);margin-bottom:3.5rem;}
+    .pricing-inner h2 em{color:var(--blue-l);font-style:normal;}
+    .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.08);border-radius:12px;overflow:hidden;}
+    .pricing-card{background:rgba(255,255,255,.04);padding:2.5rem;position:relative;transition:background .3s;}
+    .pricing-card:hover{background:rgba(255,255,255,.07);}
+    .pricing-card.featured{background:var(--blue);}
+    .pricing-card.featured:hover{background:#5f8dcc;}
+    .pricing-badge{font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:1.5rem;}
+    .pricing-card.featured .pricing-badge{color:rgba(255,255,255,.75);}
+    .pricing-card h3{font-family:'Nunito Sans',sans-serif;font-size:1.5rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--white);margin-bottom:.75rem;}
+    .pricing-card p{font-size:.875rem;color:rgba(255,255,255,.5);line-height:1.75;margin-bottom:2rem;}
+    .pricing-card.featured p{color:rgba(255,255,255,.85);}
+    .pricing-items{list-style:none;display:flex;flex-direction:column;gap:.6rem;margin-bottom:2rem;}
+    .pricing-items li{font-size:.875rem;color:rgba(255,255,255,.55);display:flex;gap:.6rem;align-items:flex-start;}
+    .pricing-items li::before{content:'✓';color:var(--blue-l);font-weight:700;flex-shrink:0;}
+    .pricing-card.featured .pricing-items li{color:rgba(255,255,255,.9);}
+    .pricing-card.featured .pricing-items li::before{color:var(--white);}
+    .pricing-link{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-l);text-decoration:none;transition:gap .2s;}
+    .pricing-card.featured .pricing-link{color:var(--white);}
+    .pricing-link:hover{gap:.7rem;}
+
+    /* CTA */
+    .cta-section{padding:7rem 4rem;background:var(--cream2);position:relative;overflow:hidden;}
+    .cta-section::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:900px;height:500px;border-radius:50%;border:1px solid rgba(84,126,188,.1);}
+    .cta-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:4rem;position:relative;z-index:1;}
+    .cta-text h2{font-family:'Nunito Sans',sans-serif;font-size:clamp(2rem,3.8vw,3.25rem);font-weight:900;line-height:1.05;color:var(--navy);letter-spacing:.04em;text-transform:uppercase;}
+    .cta-text h2 em{color:var(--blue);font-style:normal;}
+    .cta-text p{font-size:.93rem;color:var(--muted);line-height:1.75;max-width:360px;margin-top:.9rem;}
+    .cta-right{display:flex;flex-direction:column;align-items:flex-start;gap:.85rem;flex-shrink:0;}
+    .btn-dark{display:inline-flex;align-items:center;background:var(--navy);color:var(--white);text-decoration:none;font-size:.8rem;font-weight:700;letter-spacing:.05em;padding:.9rem 2rem;border-radius:100px;transition:background .25s,transform .2s;white-space:nowrap;}
+    .btn-dark:hover{background:var(--blue);transform:translateY(-2px);}
+    .mid-cta { background: var(--cream2); border-top: 1px solid rgba(14,36,63,.08); border-bottom: 1px solid rgba(14,36,63,.08); padding: 3rem 4rem; }
+
+    /* PROOF STRIP */
+    .proof-strip { background: var(--white); padding: 2rem 0; border-bottom: 1px solid rgba(14,36,63,.06); overflow: hidden; }
+    .proof-strip-label { display: block; text-align: center; font-family: 'Barlow Condensed', sans-serif; font-size: .68rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.5rem; }
+    .proof-marquee { position: relative; width: 100%; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+    .proof-marquee-track { display: flex; align-items: center; width: max-content; animation: proofScroll 28s linear infinite; }
+    .proof-marquee:hover .proof-marquee-track { animation-play-state: paused; }
+    .proof-set { display: flex; align-items: center; gap: 3.5rem; flex-shrink: 0; padding-right: 3.5rem; }
+    .proof-marquee-track span { font-family: 'Nunito Sans', sans-serif; font-size: .85rem; font-weight: 700; letter-spacing: .04em; color: var(--navy); opacity: .68; white-space: nowrap; }
+    .proof-logo-chip { display: flex; align-items: center; justify-content: center; height: 46px; width: 110px; flex-shrink: 0; opacity: .68; }
+    .proof-logo-chip img { max-height: 100%; max-width: 100%; object-fit: contain; }
+    @keyframes proofScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .proof-marquee-track { animation: none; } }
+
+    /* SERVICE PROOF LINK */
+    .svc-proof-link { display: inline-flex; align-items: center; gap: .4rem; margin-top: 1.25rem; font-size: .8rem; font-weight: 700; letter-spacing: .03em; color: var(--blue); text-decoration: none; }
+    .svc-proof-link:hover { gap: .65rem; }
+
+    /* PROCESS STRIP */
+
+    /* FAQ */
+    .faq-section { padding: 5rem 4rem; background: var(--white); }
+    .faq-inner { max-width: 800px; margin: 0 auto; }
+    .faq-inner h2 { font-family: 'Nunito Sans', sans-serif; font-size: clamp(1.6rem,2.6vw,2.2rem); font-weight: 800; color: var(--navy); margin-bottom: 2.5rem; text-align: center; }
+    .faq-item { border-bottom: 1px solid rgba(14,36,63,.08); padding: 1.5rem 0; }
+    .faq-item h3 { font-size: .95rem; font-weight: 700; color: var(--navy); margin-bottom: .6rem; }
+    .faq-item p { font-size: .875rem; color: var(--muted); line-height: 1.75; }
+
+    @media (max-width: 768px) {
+      .proof-strip { padding: 1.5rem 0; }
+      .faq-section { padding: 3.5rem 1.5rem; }
+    }
+    .mid-cta-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+    .mid-cta-text h3 { font-family: 'Nunito Sans', sans-serif; font-size: 1.35rem; font-weight: 800; color: var(--navy); letter-spacing: .01em; margin-bottom: .3rem; }
+    .mid-cta-text p { font-size: .88rem; color: var(--muted); }
+    @media (max-width: 768px) {
+      .mid-cta { padding: 2.25rem 1.5rem; }
+      .mid-cta-inner { flex-direction: column; align-items: flex-start; }
+    }
+    .cta-note{font-size:.72rem;color:var(--muted);letter-spacing:.04em;text-align:center;width:100%;}
+
+    footer{background:#07101c;padding:5rem 4rem 2.5rem;}
+    .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:5rem;padding-bottom:4rem;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:2.5rem;}
+    .footer-brand img{height:28px;width:auto;display:block;margin-bottom:1.35rem;;}
+    .footer-brand p{font-size:.865rem;color:rgba(255,255,255,.28);line-height:1.75;max-width:240px;margin-bottom:1.75rem;}
+    .footer-socials{display:flex;gap:.6rem;}
+    .footer-socials a{width:34px;height:34px;border:1px solid rgba(255,255,255,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.28);font-size:.68rem;font-weight:700;text-decoration:none;transition:border-color .2s,color .2s;}
+    .footer-socials a:hover{border-color:var(--blue);color:var(--blue);}
+    .footer-col h4{font-size:.6rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.18);margin-bottom:1.35rem;}
+    .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.65rem;}
+    .footer-col a{color:rgba(255,255,255,.38);font-size:.865rem;text-decoration:none;transition:color .2s;}
+    .footer-col a:hover{color:var(--white);}
+    .footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:1rem;}
+    .footer-bottom p{font-size:.72rem;color:rgba(255,255,255,.14);}
+
+    .reveal{opacity:0;transform:translateY(26px);transition:opacity .75s var(--ease),transform .75s var(--ease);}
+    .reveal.in{opacity:1;transform:translateY(0);}
+    .d1{transition-delay:.1s} .d2{transition-delay:.2s} .d3{transition-delay:.3s}
+
+    #page-transition {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease;
+    }
+    #page-transition.show {
+      opacity: 1;
+      pointer-events: all;
+    }
+    #page-transition.instant .pt-bar-top,
+    #page-transition.instant .pt-bar-bottom,
+    #page-transition.instant .pt-logo-wrap,
+    #page-transition.instant .pt-rule-top,
+    #page-transition.instant .pt-rule-bottom { transition: none !important; }
+
+    /* Curtain panels */
+    .pt-bar-top,
+    .pt-bar-bottom {
+      position: absolute;
+      left: 0; right: 0;
+      height: 50%;
+      background: #0a1829;
+      transition: transform 0.6s cubic-bezier(0.83, 0, 0.17, 1);
+      z-index: 1;
+    }
+    .pt-bar-top  { top: 0;    transform: translateY(-100%); }
+    .pt-bar-bottom { bottom: 0; transform: translateY(100%); }
+    #page-transition.show .pt-bar-top    { transform: translateY(0); }
+    #page-transition.show .pt-bar-bottom { transform: translateY(0); }
+
+    /* Subtle horizontal rule. top and bottom of screen */
+    .pt-rule-top,
+    .pt-rule-bottom {
+      position: absolute;
+      left: 0; right: 0;
+      height: 1px;
+      background: rgba(255,255,255,0.07);
+      z-index: 3;
+      opacity: 0;
+      transition: opacity 0.35s 0.3s ease;
+    }
+    .pt-rule-top    { top: 0; }
+    .pt-rule-bottom { bottom: 0; }
+    #page-transition.show .pt-rule-top,
+    #page-transition.show .pt-rule-bottom { opacity: 1; }
+
+    /* Centre content */
+    .pt-logo-wrap {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.25rem;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.45s 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.55s 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #page-transition.show .pt-logo-wrap {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Monogram. large and considered */
+    .pt-logo-wrap img { width: 240px; height: 240px; object-fit: contain; filter: drop-shadow(0 0 18px rgba(255,255,255,.18)); opacity: 1; }
+
+    /* Wordmark beneath monogram */
+    .pt-wordmark {
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+    }
+
+    /* Thin single line. no bar, just a quiet mark */
+    .pt-line {
+      width: 32px;
+      height: 1px;
+      background: rgba(255,255,255,0.4);
+    }
+
+    /* Exit */
+    #page-transition.hide .pt-bar-top    { transform: translateY(-100%); }
+    #page-transition.hide .pt-bar-bottom { transform: translateY(100%);  }
+    #page-transition.hide .pt-logo-wrap {
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 0.25s cubic-bezier(0.7, 0, 1, 1),
+                  transform 0.25s cubic-bezier(0.7, 0, 1, 1);
+    }
+    #page-transition.hide .pt-rule-top,
+    #page-transition.hide .pt-rule-bottom { opacity: 0; transition: opacity 0.2s ease; }
+
+    @media(max-width:1024px){
+      .service-block{grid-template-columns:1fr;gap:3.5rem;}
+      .svc-visual{order:2 !important;height:170px;}
+      .svc-right{order:1 !important;}
+      
+      .pricing-grid{grid-template-columns:1fr;}
+      .cta-inner{flex-direction:column;align-items:flex-start;}
+      .footer-top{grid-template-columns:1fr 1fr;gap:3rem;}
+    }
+    @media(max-width:768px){
+      nav{padding:1rem 1.5rem;} nav.compact{padding:.75rem 1.5rem;}
+      .nav-links,.nav-cta{display:none;} .menu-toggle{display:flex;}
+      .page-hero{padding:7rem 1.5rem 4rem;}
+      .service-block-section{padding:3rem 4rem;}
+      .pricing-section,.cta-section{padding:4rem 1.5rem;}
+      footer{padding:4rem 1.5rem 2rem;}
+      .footer-top{grid-template-columns:1fr;gap:2.5rem;}
+      .footer-bottom{flex-direction:column;text-align:center;}
+    }
+
+    /* Service block enhancements */
+    .service-block-section {
+      position: relative;
+    }
+    .service-block {
+      position: relative;
+    }
+    .svc-ghost-num {
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 5rem;
+      font-weight: 900;
+      color: rgba(14,36,63,0.05);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      margin-bottom: 0.5rem;
+      margin-top: -0.5rem;
+    }
+  
+    .pref-source { display: inline-flex; align-items: center; gap: .6rem; margin-top: 1.4rem; padding: .62rem 1rem .62rem .8rem; background: #fff; border-radius: 999px; color: #1f1f1f; font-size: .78rem; font-weight: 600; text-decoration: none; line-height: 1.2; box-shadow: 0 6px 18px -8px rgba(0,0,0,.45); transition: transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s; }
+    .pref-source:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgba(84,126,188,.6); }
+    .pref-source:active { transform: scale(.97); }
+    .pref-source:focus-visible { outline: 2px solid #547EBC; outline-offset: 3px; }
+    .pref-source svg { flex: none; }
+  
+    .call-fab { display:none; }
+    @media (max-width: 768px) {
+      .call-fab { position:fixed; right:16px; bottom:16px; z-index:90; display:inline-flex; align-items:center; gap:.5rem; padding:.8rem 1.15rem; border-radius:999px; background:linear-gradient(180deg,#1b3a63 0%,#0E243F 100%); color:#fff; font-size:.8rem; font-weight:600; letter-spacing:.04em; text-decoration:none; box-shadow:0 2px 4px rgba(14,36,63,.25),0 14px 28px -8px rgba(14,36,63,.55); transition:transform .25s cubic-bezier(.34,1.56,.64,1),opacity .25s; }
+      .call-fab:hover { transform:translateY(-2px); }
+      .call-fab:active { transform:scale(.96); }
+      .call-fab:focus-visible { outline:2px solid #547EBC; outline-offset:3px; }
+    }
+    .ao-card.ao-span{grid-column:1/-1;display:grid;grid-template-columns:auto auto auto 1fr auto;gap:0 1.75rem;align-items:center;padding:1.4rem 1.75rem}
+  .ao-card.ao-span .ao-top,.ao-card.ao-span h3,.ao-card.ao-span .ao-price,.ao-card.ao-span p,.ao-card.ao-span .addon-buy{margin:0}
+  .ao-card.ao-span ul{display:none}
+  .ao-card.ao-span h3{white-space:nowrap}
+  @media (max-width:900px){.ao-card.ao-span{grid-column:auto;display:flex;flex-direction:column;align-items:stretch;padding:1.75rem}.ao-card.ao-span ul{display:block}.ao-card.ao-span .ao-top,.ao-card.ao-span h3,.ao-card.ao-span .ao-price,.ao-card.ao-span p{margin-bottom:.75rem}}
+</style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Digital Marketing Services Sydney",
+    "provider": {
+      "@type": "LocalBusiness",
+      "name": "Latitude Marketing",
+      "url": "https://www.latitudemarketing.au",
+      "telephone": "+61435547317",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Sutherland Shire",
+        "addressRegion": "NSW",
+        "addressCountry": "AU"
+      }
+    },
+    "areaServed": "Sydney, NSW, Australia",
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Digital Marketing Services",
+      "itemListElement": [
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Website Development Sydney"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Social Media Management Sydney"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Meta Ads Sydney"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Google Ads Sydney"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Brand Strategy Sydney"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Google Business Profile Setup"}}
+      ]
+    }
+  }
+  </script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1934768477184404');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1934768477184404&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+  <style>
+    .cp-section{padding:6rem 4rem;background:var(--cream);}
+    .cp-inner{max-width:1200px;margin:0 auto;}
+    .price{font-size:2.6rem;font-weight:900;color:var(--white);letter-spacing:-.02em;margin:-.25rem 0 1rem;line-height:1}
+    .price small{font-size:.85rem;font-weight:600;opacity:.6;letter-spacing:.02em}
+    .ao-head{display:flex;justify-content:space-between;align-items:flex-end;gap:3rem;margin-bottom:1rem}
+    .ao-head p{max-width:24rem;font-size:1rem;line-height:1.7;color:var(--muted)}
+    .ao-group{margin-top:3.5rem}
+    .ao-label{display:flex;align-items:baseline;gap:1rem;padding-bottom:1rem;margin-bottom:1.5rem;border-bottom:1px solid rgba(14,36,63,.1)}
+    .ao-label span{font-size:1.05rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+    .ao-label small{font-size:.85rem;color:var(--muted);letter-spacing:.02em}
+    .ao-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+    .ao-grid-2,.ao-grid-4{grid-template-columns:repeat(4,1fr)}
+    .ao-card{position:relative;background:var(--white);border-radius:16px;padding:1.75rem;display:flex;flex-direction:column;border:1px solid rgba(14,36,63,.06);box-shadow:0 1px 2px rgba(14,36,63,.04),0 10px 30px -12px rgba(14,36,63,.12);transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+    .ao-card::after{content:'';position:absolute;inset:0;border-radius:16px;box-shadow:0 24px 48px -16px rgba(84,126,188,.35);opacity:0;transition:opacity .35s;pointer-events:none}
+    .ao-card:hover{transform:translateY(-4px)}
+    .ao-card:hover::after{opacity:1}
+    .ao-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.4rem}
+    .ao-ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(84,126,188,.16),rgba(84,126,188,.06));color:var(--blue)}
+    .ao-ico svg{width:22px;height:22px}
+    .ao-pill{font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:.4rem .7rem;border-radius:100px;background:rgba(84,126,188,.12);color:var(--blue)}
+    .ao-card h3{font-size:1.05rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.5rem}
+    .ao-price{font-size:2.1rem;font-weight:900;letter-spacing:-.03em;color:var(--navy);margin-bottom:.75rem;line-height:1}
+    .ao-price span{font-size:.85rem;font-weight:600;letter-spacing:0;color:var(--muted);margin-left:.25rem}
+    .ao-card p{font-size:.9rem;line-height:1.7;color:var(--muted);margin-bottom:1.1rem}
+    .ao-card ul{list-style:none;display:flex;flex-direction:column;gap:.5rem;margin:auto 0 0}
+    .ao-card li{font-size:.85rem;line-height:1.45;display:flex;gap:.6rem}
+    .ao-card li::before{content:'';flex:0 0 16px;height:16px;margin-top:.1rem;border-radius:50%;background:rgba(84,126,188,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%23547EBC' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+    .addon-buy{margin-top:1.5rem;display:flex;align-items:center;justify-content:center;padding:.9rem 1.2rem;border-radius:10px;background:var(--cream);color:var(--navy);border:1px solid rgba(14,36,63,.12);font-size:.76rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .2s}
+    .addon-buy:hover{transform:translateY(-2px)}
+    .addon-buy:active{transform:translateY(0);opacity:.8}
+    .addon-buy:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+    .ao-grid-2 .addon-buy{background:var(--navy);color:var(--white);border-color:var(--navy)}
+    .ao-card.ao-hot{background:linear-gradient(180deg,#f4f8fd,#fff 40%);border:1.5px solid rgba(84,126,188,.45)}
+    .ao-card.ao-hot .ao-pill{background:var(--blue);color:var(--white)}
+    .ao-card.ao-hot .addon-buy{background:var(--blue);border-color:var(--blue);color:var(--white)}
+    .ao-from{display:block;font-style:normal;font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}
+    .ao-bundle{position:relative;overflow:hidden;margin-top:2.5rem;border-radius:20px;padding:3rem;color:var(--white);display:grid;grid-template-columns:1.2fr 1fr .9fr;gap:2.5rem;align-items:center;background:radial-gradient(600px 300px at 90% 0%,rgba(122,164,212,.35),transparent 60%),radial-gradient(500px 280px at 0% 100%,rgba(84,126,188,.28),transparent 60%),var(--navy);box-shadow:0 30px 60px -24px rgba(14,36,63,.55)}
+    .ao-bundle::before{content:'';position:absolute;inset:0;opacity:.08;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+    .ao-bundle>*{position:relative}
+    .ao-pill-light{background:rgba(255,255,255,.14);color:var(--white)}
+    .ao-bundle h3{font-size:2.2rem;font-weight:900;letter-spacing:-.02em;text-transform:uppercase;margin:1rem 0 .75rem;line-height:1.05}
+    .ao-bundle p{color:rgba(255,255,255,.72);line-height:1.7;font-size:.95rem}
+    .ao-b-list{list-style:none;display:flex;flex-direction:column;gap:.9rem}
+    .ao-b-list li{display:flex;justify-content:space-between;gap:1rem;padding-bottom:.9rem;border-bottom:1px solid rgba(255,255,255,.12);font-size:.92rem}
+    .ao-b-list b{font-weight:700;color:rgba(255,255,255,.6)}
+    .ao-b-price s{color:rgba(255,255,255,.5);font-size:1.1rem}
+    .ao-b-now{font-size:3.4rem;font-weight:900;letter-spacing:-.04em;line-height:1;margin:.2rem 0 .6rem}
+    .ao-b-now span{font-size:1rem;font-weight:600;letter-spacing:0;color:rgba(255,255,255,.6);margin-left:.3rem}
+    .ao-save{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:.45rem .8rem;border-radius:100px;background:rgba(122,164,212,.25);color:#cfe0f3}
+    .ao-bundle .addon-buy{background:var(--white);color:var(--navy);border-color:var(--white)}
+    .addon-note{margin-top:1.25rem;font-size:.82rem;color:var(--muted)}
+    @media(max-width:1100px){.ao-grid-2,.ao-grid-4{grid-template-columns:1fr 1fr}.ao-bundle{grid-template-columns:1fr 1fr}.ao-b-price{grid-column:1/-1}}
+    @media(max-width:860px){.ao-grid{grid-template-columns:1fr 1fr}.ao-head{flex-direction:column;align-items:flex-start;gap:1rem}}
+    @media(max-width:600px){.ao-grid,.ao-grid-2,.ao-grid-4{grid-template-columns:1fr}.ao-bundle{grid-template-columns:1fr;padding:2rem 1.5rem}.ao-bundle h3{font-size:1.8rem}.ao-label{flex-direction:column;gap:.25rem}}
+    @media(prefers-reduced-motion:reduce){.ao-card,.addon-buy{transition:none}}
+    .addon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3rem}
+    .addon{background:var(--white);border:1px solid rgba(14,36,63,.08);border-radius:12px;padding:2rem;box-shadow:0 1px 2px rgba(14,36,63,.04),0 8px 24px rgba(14,36,63,.05);display:flex;flex-direction:column}
+    .addon .tag{font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:1rem}
+    .addon h3{font-size:1.15rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.6rem}
+    .addon .aprice{font-size:1.6rem;font-weight:900;margin-bottom:.9rem;letter-spacing:-.01em}
+    .addon .aprice small{font-size:.8rem;font-weight:600;color:var(--muted)}
+    .addon p{font-size:.92rem;color:var(--muted);line-height:1.75;margin-bottom:1rem}
+    .addon ul{list-style:none;display:flex;flex-direction:column;gap:.45rem;margin-top:auto}
+    .addon li{font-size:.86rem;color:var(--navy);display:flex;gap:.55rem}
+    .addon li::before{content:'✓';color:var(--blue);font-weight:800}
+    .ref{margin-top:3rem;background:var(--navy);color:#fff;border-radius:12px;padding:2.5rem 3rem;display:flex;justify-content:space-between;align-items:center;gap:2rem}
+    .ref h3{font-size:1.4rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.4rem}
+    .ref p{color:rgba(255,255,255,.65);font-size:.95rem;line-height:1.7;max-width:620px}
+    .ref a{flex-shrink:0;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:.8rem;letter-spacing:.06em;padding:.9rem 1.6rem;border-radius:100px;transition:transform .3s var(--ease),background .2s}
+    .ref a:hover{background:var(--blue-l);transform:translateY(-2px)}
+    .ref a:focus-visible,.pricing-link:focus-visible,.btn-dark:focus-visible{outline:2px solid var(--blue-l);outline-offset:3px}
+    .fine{font-size:.82rem;color:var(--muted);margin-top:1.5rem}
+    .pricing-section .fine{color:rgba(255,255,255,.4)}
+    @media(max-width:1024px){.addon-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:768px){.cp-section{padding:4rem 1.25rem}.addon-grid{grid-template-columns:1fr}.ref{flex-direction:column;align-items:flex-start;padding:2rem 1.5rem}}
+  </style>
+  <script async preferred-sources-control="manual" src="https://news.google.com/swg/js/v1/publisher.js"></script>
+  <script>
+    (self.PREFERRED_SOURCE = self.PREFERRED_SOURCE || []).push(function (ps) {
+      ps.init({ theme: 'dark', lang: 'en' });
+      function wire() {
+        document.querySelectorAll('.pref-source').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            try { e.preventDefault(); ps.addPreferredSource(); }
+            catch (err) { window.open(a.href, '_blank', 'noopener'); }
+          });
+        });
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
+    });
+  </script>
+  <script defer src="/ga-events.js"></script>
+</head>
+<body>
+
+  <div id="page-transition" aria-hidden="true">
+    <div class="pt-bar-top"></div>
+    <div class="pt-bar-bottom"></div>
+    <div class="pt-rule-top"></div>
+    <div class="pt-rule-bottom"></div>
+    <div class="pt-logo-wrap">
+      <img src="Latitude_Marketing_Monogram_White.png" alt="Latitude Marketing" width="200" height="200" />
+      <div class="pt-line"></div>
+      <div class="pt-wordmark">Latitude Marketing</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      try {
+        if (sessionStorage.getItem('lat-nav')) {
+          sessionStorage.removeItem('lat-nav');
+          var el = document.getElementById('page-transition');
+          if (el) { el.className = 'instant show'; el.style.opacity = '1'; }
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <nav id="nav">
+    <a href="/" class="nav-logo"><img src="Latitude_Marketing_Horizontal_Navy.png" alt="Latitude Marketing" width="86" height="34" /></a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="/about">About</a></li>
+          <li><a href="/work">Our Work</a></li>
+        <li><a href="/services">Services</a></li>
+        <li><a href="/tradie-websites">Tradie Websites</a></li>
+      </ul>
+      <a href="/contact" class="nav-cta">BOOK A DISCOVERY CALL</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </nav>
+  <div id="drawer-overlay"></div>
+  <div id="mobile-drawer">
+    <a href="/">Home</a><a href="/about">About</a>
+    <a href="/services">Services</a><a href="/contact">Contact</a>
+    <a href="/contact" class="drawer-cta">BOOK A DISCOVERY CALL</a>
+  </div>
+
+  <style>
+.ao-grid-3{display:grid;gap:18px;grid-template-columns:1fr;margin-top:36px}
+@media(min-width:760px){.ao-grid-3{grid-template-columns:1fr 1fr}}
+@media(min-width:1100px){.ao-grid-3{grid-template-columns:repeat(3,1fr)}}
+.ai-why{background:#F3F3F4}
+.ai-why-grid{display:grid;gap:40px;align-items:start}
+@media(min-width:960px){.ai-why-grid{grid-template-columns:1.1fr .9fr;gap:72px}}
+.ai-lead{font-size:17px;line-height:1.7;color:#0E243F;margin-top:20px;max-width:62ch}
+.ai-exp{display:grid;gap:0;border-top:1px solid rgba(14,36,63,.14)}
+.ai-exp-item{padding:20px 0;border-bottom:1px solid rgba(14,36,63,.14);display:grid;gap:6px}
+.ai-exp-item b{font-size:17px;color:#0E243F;font-weight:800}
+.ai-exp-item span{font-size:15px;line-height:1.6;color:#4a5a70}
+.ai-steps{display:grid;gap:18px;margin-top:36px}
+@media(min-width:900px){.ai-steps{grid-template-columns:repeat(3,1fr)}}
+.ai-step{background:#fff;border:1px solid rgba(14,36,63,.12);border-radius:20px;padding:28px}
+.ai-step b{display:inline-flex;width:38px;height:38px;border-radius:50%;background:#0E243F;color:#fff;align-items:center;justify-content:center;font-weight:800;margin-bottom:16px}
+.ai-step h3{font-size:19px;color:#0E243F;margin-bottom:8px}
+.ai-step p{font-size:15px;line-height:1.6;color:#4a5a70}
+.ai-faq{margin-top:56px;border-top:1px solid rgba(14,36,63,.14);max-width:860px}
+.ai-faq details{border-bottom:1px solid rgba(14,36,63,.14);padding:18px 0}
+.ai-faq summary{cursor:pointer;font-weight:700;color:#0E243F;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.ai-faq summary::after{content:'+';color:#547EBC;font-size:22px;line-height:1;transition:transform .3s ease}
+.ai-faq details[open] summary::after{transform:rotate(45deg)}
+.ai-faq summary:focus-visible{outline:2px solid #547EBC;outline-offset:4px}
+.ai-faq details p{margin-top:10px;font-size:15px;line-height:1.65;color:#4a5a70}
+</style>
+<section class="page-hero">
+    <div class="page-hero-inner">
+      <div class="eyebrow">AI consulting</div>
+      <h1>PUT AI TO <em>WORK</em></h1>
+      <p>Practical AI for trades and small businesses. Faster replies, quotes that follow themselves up and more Google reviews, set up around how you already work.</p>
+    </div>
+  </section>
+
+  <section class="cp-section">
+    <div class="cp-inner">
+      <div class="ao-head reveal">
+        <div>
+          <div class="section-eyebrow">What we set up</div>
+          <h2 class="display">LESS ADMIN, <em>MORE JOBS</em></h2>
+        </div>
+        <p>No jargon and no robots answering your phone. Just the jobs that eat your nights, handled properly so you can get back on the tools.</p>
+      </div>
+      <div class="ao-grid ao-grid-3 ai-uses"><article class="ao-card ao-hot reveal"><div class="ao-top"><span class="ao-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span></div><h3>Instant enquiry replies</h3><p>Every website or Facebook enquiry gets a reply in your name within a minute, asking the one question you would ask.</p><ul><li>Uses their name and the job</li><li>Qualifies the lead before you call</li><li>You get the answer, ready to quote</li></ul></article><article class="ao-card  reveal"><div class="ao-top"><span class="ao-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span></div><h3>Missed-call text back</h3><p>Miss a call on the tools and the caller gets a text straight away, so they do not ring the next business.</p><ul><li>Sent from your number</li><li>Works after hours</li><li>Logged so nothing slips</li></ul></article><article class="ao-card  reveal"><div class="ao-top"><span class="ao-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span></div><h3>Quotes and follow-ups</h3><p>Turn site notes into a clean, itemised quote, then follow it up automatically if you hear nothing.</p><ul><li>Quote drafts in your format</li><li>Follow-ups at 2 and 7 days</li><li>Stops the moment they reply</li></ul></article><article class="ao-card  reveal"><div class="ao-top"><span class="ao-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span></div><h3>Google review requests</h3><p>A review request goes out after every finished job, timed for when the customer is happiest.</p><ul><li>Text and email requests</li><li>Direct link to your Google profile</li><li>More reviews, less chasing</li></ul></article><article class="ao-card  reveal"><div class="ao-top"><span class="ao-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span></div><h3>Content in your voice</h3><p>Posts, job write-ups and emails drafted from your photos and notes, in the way you actually talk.</p><ul><li>Trained on your past posts</li><li>Captions from job photos</li><li>You approve before anything goes out</li></ul></article><article class="ao-card  reveal"><div class="ao-top"><span class="ao-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span></div><h3>Reports that write themselves</h3><p>The numbers you care about, pulled together and explained in plain English every week.</p><ul><li>Enquiries, calls and reviews</li><li>Ad spend and results</li><li>Sent to your phone or inbox</li></ul></article></div>
+    </div>
+  </section>
+
+  <section class="cp-section ai-why">
+    <div class="cp-inner ai-why-grid">
+      <div class="reveal">
+        <div class="section-eyebrow">Why Latitude</div>
+        <h2 class="display">BIG BRAND EXPERIENCE, <em>LOCAL</em> FOCUS</h2>
+        <p class="ai-lead">I'm Luke McGrath. I've run marketing for some of Australia's biggest sport and wagering brands, where every system had to be measured and every dollar accounted for. Latitude runs on AI every day: our websites are hand coded and shipped in days, our prospecting and outreach run automatically, and our client reports build themselves. You get the same setup, built for your business, by the person who uses it.</p>
+      </div>
+      <div class="ai-exp"><div class="ai-exp-item reveal"><b>Cronulla Sharks</b><span>Group Marketing Executive. Email, SMS, paid social, website and board reporting across the NRL, NRLW, community and leagues club brands.</span></div><div class="ai-exp-item reveal"><b>Tabcorp</b><span>Performance Marketing Specialist. Paid social, paid search and programmatic in one of the most regulated categories in the country.</span></div><div class="ai-exp-item reveal"><b>Australian Turf Club</b><span>Sponsor partnerships and race day activations.</span></div><div class="ai-exp-item reveal"><b>Certified</b><span>Meta Certified Media Buying Professional and Google Ads certified. Bachelor of Commerce, marketing and public relations, University of Wollongong.</span></div></div>
+    </div>
+  </section>
+
+  <section class="pricing-section">
+    <div class="pricing-inner">
+      <div class="reveal">
+        <div class="pricing-eyebrow">Packages</div>
+        <h2>PICK YOUR <em>STARTING POINT</em></h2>
+      </div>
+      <div class="pricing-grid"><div class="pricing-card  reveal"><div class="pricing-badge">START HERE</div><h3>AI KICK-START</h3><div class="price">$490<small>  one-off</small></div><p>One session to find where AI saves you the most time, then set it up so you use it from day one.</p><ul class="pricing-items"><li>90 minute session, on site or online</li><li>Review of where your week actually goes</li><li>ChatGPT or Claude set up with your business details, prices and tone</li><li>10 ready-to-use prompts for quotes, replies and posts</li><li>One quick-win automation built on the day</li><li>Recording and a one-page cheat sheet</li></ul><a href="/contact" class="pricing-link">Book a discovery call →</a></div><div class="pricing-card featured reveal"><div class="pricing-badge">MOST POPULAR</div><h3>AI SYSTEMS</h3><div class="price">$1,490<small>  from, one-off</small></div><p>Three working automations built, connected to your phone, inbox and website, and tested before handover.</p><ul class="pricing-items"><li>Everything in Kick-start</li><li>Three automations of your choice from the list above</li><li>Connected to your website, phone and email</li><li>Tested with real enquiries before go-live</li><li>Step-by-step guide for you and your team</li><li>30 days of support after handover</li></ul><a href="/contact" class="pricing-link">Book a discovery call →</a></div><div class="pricing-card  reveal"><div class="pricing-badge">ONGOING</div><h3>AI PARTNER</h3><div class="price">$99<small>  /week</small></div><p>An AI and marketing head in your corner, keeping everything running and adding something new each month.</p><ul class="pricing-items"><li>Monthly strategy call</li><li>One new automation or upgrade each month</li><li>Systems checked and fixed when tools change</li><li>Training for new staff</li><li>Priority support by text</li><li>Billed monthly, cancel any time</li></ul><a href="/contact" class="pricing-link">Book a discovery call →</a></div></div>
+      <p class="fine">Prices exclude GST. Software subscriptions such as ChatGPT, Claude or SMS credits sit on your own account at cost, with no markup.</p>
+    </div>
+  </section>
+
+  <section class="cp-section">
+    <div class="cp-inner">
+      <div class="ao-head reveal"><div><div class="section-eyebrow">How it works</div><h2 class="display">THREE <em>STEPS</em></h2></div><p>Most businesses have their first automation running within a week of the first call.</p></div>
+      <div class="ai-steps">
+        <div class="ai-step reveal"><b>1</b><h3>Discovery call</h3><p>A free 20 minute chat about your business, where your time goes and what is worth fixing first.</p></div>
+        <div class="ai-step reveal d1"><b>2</b><h3>Build and test</h3><p>We set it up on your accounts, connect it to your phone, inbox and website, and test it with real enquiries.</p></div>
+        <div class="ai-step reveal d2"><b>3</b><h3>Hand over</h3><p>You get a simple guide and support. Stay on AI Partner if you want it looked after and improved every month.</p></div>
+      </div>
+      <div class="ai-faq">
+        <details class="reveal"><summary>Do I need to be good with tech?</summary><p>No. If you can use a phone, you can use what we set up. We build it, test it and show you how it works.</p></details>
+        <details class="reveal"><summary>Will it sound like a robot?</summary><p>No. Everything is written in your voice from your own messages and posts, and nothing goes out to customers until you have approved how it reads.</p></details>
+        <details class="reveal"><summary>What does it cost to run?</summary><p>Most setups run on tools that cost between nothing and a few dollars a week. They sit on your account, so you can see every cost.</p></details>
+        <details class="reveal"><summary>Is my customer information safe?</summary><p>Your data stays in your own accounts. We use business plans of each tool, set up access properly and hand every login back to you.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta-inner reveal">
+      <div class="cta-text">
+        <div class="section-eyebrow">Ready to start?</div>
+        <h2>LET'S FIND YOUR QUICK WIN</h2>
+        <p>Book a free discovery call and walk away with at least one thing AI can take off your plate this week.</p>
+      </div>
+      <div class="cta-right">
+        <a href="/contact" class="btn-dark">BOOK A DISCOVERY CALL</a>
+        <span class="cta-note" style="text-align:center;width:100%;">Month to month &middot; No lock-in</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="section-wrap footer-top">
+      <div class="footer-brand">
+        <img src="Latitude_Marketing_Horizontal_White.png" alt="Latitude Marketing" width="86" height="34" />
+        <p>A Sutherland Shire marketing agency helping local businesses grow through websites, content, and paid advertising.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/latitude.marketing/" target="_blank" rel="noopener">IG</a>
+          <a href="https://www.facebook.com/people/Latitude-Marketing/61582331022300/" target="_blank" rel="noopener">FB</a>
+          <a href="https://www.linkedin.com/company/latitude-marketing-au/" target="_blank" rel="noopener">LI</a>
+        </div>
+        <a class="pref-source" href="https://www.google.com/preferences/source?q=latitudemarketing.au" target="_blank" rel="noopener" aria-label="Add Latitude Marketing as a preferred source on Google"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Add us as a preferred source on Google</span></a>
+      </div>
+      <div class="footer-col"><h4>Pages</h4><ul><li><a href="/">Home</a></li><li><a href="/about">About</a></li>
+          <li><a href="/work">Our Work</a></li><li><a href="/services">Services</a></li><li><a href="/contact">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Services</h4><ul>
+        <li><a href="/services/website-development">Website Development</a></li>
+        <li><a href="/services/social-media">Social Media</a></li>
+        <li><a href="/services/paid-advertising">Paid Advertising</a></li>
+        <li><a href="/services/brand-strategy">Brand Strategy</a></li>
+        <li><a href="/services/google-business-profile">Google Business Profile</a></li>
+        <li><a href="/services/performance-marketing">Performance Marketing</a></li>
+        <li><a href="/services/ai-search-visibility">AI Search Visibility</a></li>
+        <li><a href="/services/ai-setup-management">AI Setup and Management</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:info@latitudemarketing.au">info@latitudemarketing.au</a></li><li><a href="tel:+61435547317">(+61) 435 547 317</a></li><li><a href="/contact">Book a Call</a></li></ul></div>
+    </div>
+    <div class="section-wrap footer-bottom">
+      <p>&copy; 2026 Latitude Marketing. All rights reserved.</p>
+      <p>Sutherland Shire, Sydney NSW</p>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const track = document.getElementById('proofTrack');
+      const original = document.getElementById('proofSet');
+      if(!track||!original) return;
+      const wrap = track.parentElement;
+      function build(){
+        track.querySelectorAll('.proof-set').forEach((el,i)=>{ if(i>0) el.remove(); });
+        const setWidth = original.getBoundingClientRect().width || 1;
+        const wrapWidth = wrap.getBoundingClientRect().width || window.innerWidth;
+        const copies = Math.max(1, Math.ceil(wrapWidth / setWidth) + 1);
+        for(let i=1;i<copies;i++){ track.appendChild(original.cloneNode(true)); }
+        track.querySelectorAll('.proof-set').forEach(set=>track.appendChild(set.cloneNode(true)));
+      }
+      build();
+      let t; window.addEventListener('resize',()=>{ clearTimeout(t); t=setTimeout(build,200); });
+    })();
+    const nav=document.getElementById('nav');
+    window.addEventListener('scroll',()=>nav.classList.toggle('compact',window.scrollY>40),{passive:true});
+    const toggle=document.getElementById('menuToggle'),drawer=document.getElementById('mobile-drawer'),overlay=document.getElementById('drawer-overlay');
+    let open=false;
+    function setDrawer(v){open=v;toggle.classList.toggle('open',open);drawer.classList.toggle('open',open);overlay.classList.toggle('open',open);document.body.style.overflow=open?'hidden':'';}
+    toggle.addEventListener('click',()=>setDrawer(!open));
+    overlay.addEventListener('click',()=>setDrawer(false));
+    drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setDrawer(false)));
+    const ro=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}})},{threshold:0.1});
+    document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+    /* PAGE TRANSITION */
+    (function () {
+      var pt = document.getElementById('page-transition');
+      if (!pt) return;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var CURTAIN = 600;
+
+      function openCurtain() {
+        pt.classList.remove('instant');
+        pt.classList.add('hide');
+        window.setTimeout(function () {
+          pt.classList.remove('show', 'hide');
+          pt.style.opacity = '0';
+          pt.style.pointerEvents = 'none';
+        }, CURTAIN + 40);
+      }
+
+      function closeCurtain(done) {
+        pt.classList.remove('hide', 'instant');
+        pt.style.opacity = '';
+        pt.style.pointerEvents = '';
+        pt.classList.add('show');
+        if (done) { window.setTimeout(done, CURTAIN); }
+      }
+
+      document.querySelectorAll('a[href]').forEach(function (a) {
+        var href = a.getAttribute('href');
+        if (!href) return;
+        if (href.charAt(0) === '#') return;
+        if (/^(https?:|mailto:|tel:)/.test(href)) return;
+        if (a.target === '_blank' || a.hasAttribute('download')) return;
+
+        a.addEventListener('click', function (e) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          e.preventDefault();
+          var dest = this.getAttribute('href');
+          try { sessionStorage.setItem('lat-nav', '1'); } catch (err) {}
+          if (reduce) { window.location.href = dest; return; }
+          closeCurtain(function () { window.location.href = dest; });
+          window.setTimeout(function () { window.location.href = dest; }, 1600);
+        });
+      });
+
+      window.addEventListener('pageshow', function (e) {
+        if (e.persisted) {
+          pt.classList.remove('show', 'hide', 'instant');
+          pt.style.opacity = '0';
+          pt.style.pointerEvents = 'none';
+        }
+      });
+
+      if (pt.classList.contains('show')) {
+        window.requestAnimationFrame(function () {
+          window.requestAnimationFrame(openCurtain);
+        });
+      } else if (!reduce) {
+        closeCurtain(null);
+        window.setTimeout(openCurtain, 900);
+      }
+    })();
+  </script>
+  <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"ab95e155df1ceeec83139e0346d2b823"})});</script>
+  <img src="https://tracker.metricool.com/c3po.jpg?hash=ab95e155df1ceeec83139e0346d2b823" style="display:none" alt="" />
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+<script src="/assets/lm-convert.js" defer></script>
+  <a class="call-fab" href="tel:+61435547317" aria-label="Call Luke on 0435 547 317"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call Luke</a>
+<style>
+  .os-back{position:fixed;inset:0;z-index:2000;background:rgba(14,36,63,.55);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .3s var(--ease)}
+  .os-back.open{opacity:1;pointer-events:auto}
+  .os{position:fixed;z-index:2001;left:50%;bottom:0;width:min(560px,100%);max-height:92vh;overflow-y:auto;background:var(--white);border-radius:24px 24px 0 0;padding:2rem 2rem 2.25rem;box-shadow:0 -2px 8px rgba(14,36,63,.08),0 -30px 80px -20px rgba(14,36,63,.45);transform:translate(-50%,105%);transition:transform .45s cubic-bezier(.34,1.3,.64,1)}
+  @media(min-width:700px){.os{bottom:auto;top:50%;border-radius:24px;transform:translate(-50%,-44%) scale(.96);opacity:0;pointer-events:none;transition:transform .4s cubic-bezier(.34,1.3,.64,1),opacity .25s}}
+  .os.open{transform:translate(-50%,0)}
+  @media(min-width:700px){.os.open{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}}
+  .os-x{position:absolute;top:1rem;right:1rem;width:40px;height:40px;border-radius:50%;border:1px solid rgba(14,36,63,.12);background:var(--white);color:var(--navy);font-size:1.3rem;line-height:1;cursor:pointer;transition:transform .2s}
+  .os-x:hover{transform:rotate(90deg)}.os-x:active{opacity:.7}.os-x:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .os-sum{background:var(--cream);border-radius:16px;padding:1.1rem 1.25rem;margin:1rem 0 1.5rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+  .os-sum b{display:block;color:var(--navy);font-size:1.05rem}.os-sum small{color:var(--muted);font-size:.8rem}
+  .os-sum .os-p{font-size:1.5rem;font-weight:800;color:var(--navy);white-space:nowrap}.os-sum .os-p span{font-size:.75rem;font-weight:600;color:var(--muted)}
+  .os h2{font-size:1.45rem;color:var(--navy);margin:0;letter-spacing:-.02em;padding-right:3rem}
+  .os label{display:block;font-size:.78rem;font-weight:700;color:var(--navy);margin:0 0 .35rem}
+  .os input,.os textarea{width:100%;box-sizing:border-box;padding:.85rem 1rem;border:1px solid rgba(14,36,63,.15);border-radius:10px;font:inherit;font-size:16px;color:var(--navy);background:var(--white);margin-bottom:1rem}
+  .os input:focus,.os textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(84,126,188,.18)}
+  .os-row{display:grid;grid-template-columns:1fr 1fr;gap:0 .9rem}
+  @media(max-width:520px){.os-row{grid-template-columns:1fr}.os{padding:1.75rem 1.25rem 2rem}}
+  .os-start{display:flex;gap:.5rem;margin-bottom:1rem}
+  .os-start label{flex:1;margin:0;padding:.8rem;border:1px solid rgba(14,36,63,.15);border-radius:10px;text-align:center;cursor:pointer;font-weight:600;font-size:.85rem}
+  .os-start input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+  .os-start label:has(input:checked){background:var(--navy);color:var(--white);border-color:var(--navy)}
+  .os-start label:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+  .os-go{width:100%;padding:1.05rem;border:0;border-radius:12px;background:var(--navy);color:var(--white);font:inherit;font-size:.85rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 24px -10px rgba(14,36,63,.6);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+  .os-go:hover{transform:translateY(-2px)}.os-go:active{transform:translateY(0);opacity:.85}.os-go:focus-visible{outline:2px solid var(--blue);outline-offset:3px}.os-go[disabled]{opacity:.6}
+  .os-note{font-size:.78rem;color:var(--muted);text-align:center;margin:.85rem 0 0}
+  .os-steps{list-style:none;padding:0;margin:1.25rem 0 0;counter-reset:s}
+  .os-steps li{counter-increment:s;position:relative;padding:0 0 1rem 2.5rem;font-size:.9rem;color:#3d4a5e;line-height:1.55}
+  .os-steps li::before{content:counter(s);position:absolute;left:0;top:0;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:.8rem;display:grid;place-items:center}
+  .os-steps b{color:var(--navy)}
+  .os-err{color:#b42318;font-size:.85rem;margin:-.25rem 0 1rem;display:none}
+  .os-done{display:none}.os.sent .os-form{display:none}.os.sent .os-done{display:block}
+  .os-alt{display:block;margin-top:.75rem;text-align:center;font-size:.85rem;color:var(--blue);font-weight:700}
+  @media(prefers-reduced-motion:reduce){.os,.os-back,.os-go,.os-x{transition:none}}
+</style>
+<div class="os-back" id="osBack"></div>
+<div class="os" id="os" role="dialog" aria-modal="true" aria-labelledby="osTitle" aria-hidden="true">
+  <button class="os-x" type="button" aria-label="Close" data-os-close>&times;</button>
+  <div class="os-form">
+    <h2 id="osTitle">Let's get you started</h2>
+    <div class="os-sum"><div><b id="osName"></b><small id="osKind"></small></div><div class="os-p" id="osPrice"></div></div>
+    <form id="osForm" action="https://formspree.io/f/mjglroqj" method="POST" novalidate>
+      <input type="hidden" name="_subject" id="osSubject">
+      <input type="hidden" name="offer" id="osOffer">
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
+      <div class="os-row">
+        <div><label for="osN">Your name</label><input id="osN" name="name" autocomplete="name" required></div>
+        <div><label for="osB">Business</label><input id="osB" name="business" autocomplete="organization" required></div>
+      </div>
+      <div class="os-row">
+        <div><label for="osPh">Mobile</label><input id="osPh" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+        <div><label for="osE">Email</label><input id="osE" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div id="osStartWrap"><label>When do you want to start?</label>
+        <div class="os-start"><label><input type="radio" name="start" value="This month" checked>This month</label><label><input type="radio" name="start" value="Next month">Next month</label></div>
+      </div>
+      <label for="osM">Anything I should know? <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+      <textarea id="osM" name="message" rows="2"></textarea>
+      <p class="os-err" id="osErr">Add your name, business and a mobile or email so I can confirm.</p>
+      <button class="os-go" type="submit" id="osGo">Confirm and get my invoice</button>
+      <p class="os-note">Nothing is charged now. I'll confirm the details and send a Square invoice.</p>
+    </form>
+  </div>
+  <div class="os-done" aria-live="polite">
+    <h2>You're in, <span id="osFirst"></span>.</h2>
+    <ol class="os-steps">
+      <li><b>I'll confirm by text today.</b> Check your phone for a message from Latitude.</li>
+      <li><b>Square invoice to your email.</b> <span id="osPayLine">Pay by card in a minute.</span></li>
+      <li><b>We get to work.</b> <span id="osWorkLine"></span></li>
+    </ol>
+    <a class="os-go" id="osPay" href="#" target="_blank" rel="noopener" style="display:none;text-align:center;text-decoration:none">Pay now</a>
+    <a class="os-go" id="osCal" href="https://calendar.app.google/sny8ZdgEvymqWDHA6" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Book a kick-off call</a>
+    <a class="os-alt" href="#" data-os-close>Back to the plans</a>
+  </div>
+</div>
+<script>
+(function(){
+  /* Square payment links: add a URL against a key and its button can also take payment after the order. */
+  var PAY={};
+  var P={
+    website:['Website build','From $695','One-off',0],profile:['Social profile enhancer','$149','One-off',0],
+    setup:['Social and Google setup','$295','One-off',0],tracking:['Tracking setup','$295','One-off',0],
+    page:['Extra landing page','$349','One-off',0],reviews:['Google review kit','$99','One-off',0],
+    listings:['Get listed everywhere','$249','One-off',0],reel:['Extra reels','$75 each','One-off',0],print:['Print and brand','Quoted','One-off',0],
+    'social-starter':['Social Starter','$249','Monthly',1],'social-growth':['Social Growth','$449','Monthly',1],
+    'ads-one':['Ads management','$349','Monthly, plus ad spend',1],'ads-two':['Google and Meta ads','$549','Monthly, plus ad spend',1],
+    bundle:['Visibility bundle','$749','Monthly',1],care:['Care plan','$49','Monthly',1],
+    'care-plus':['Care Plus','$99','Monthly',1],'care-growth':['Care Growth','$199','Monthly',1]
+  };
+  var os=document.getElementById('os'),back=document.getElementById('osBack'),f=document.getElementById('osForm'),go=document.getElementById('osGo'),cur=null,last=null;
+  function $(i){return document.getElementById(i)}
+  function open(k,btn){
+    var d=P[k];if(!d)return false;cur=k;last=btn;os.classList.remove('sent');
+    $('osName').textContent=d[0];$('osKind').textContent=d[2]+(d[3]?', month to month':'')+'. Prices exclude GST.';
+    $('osPrice').innerHTML=d[1]+(d[3]&&d[1].charAt(0)==='$'?' <span>/month</span>':'');
+    $('osSubject').value='New order: '+d[0];$('osOffer').value=d[0]+' ('+d[1]+(d[3]?'/month':'')+')';
+    $('osStartWrap').style.display=d[3]?'':'none';
+    $('osTitle').textContent=d[3]?"Let's get you started":"Let's book it in";
+    go.textContent=d[1]==='Quoted'?'Request a quote':'Confirm and get my invoice';
+    $('osWorkLine').textContent=d[3]?'Your first month starts on the date you picked. You can cancel any time.':'Most one-off jobs are done within the week.';
+    os.setAttribute('aria-hidden','false');os.classList.add('open');back.classList.add('open');document.body.style.overflow='hidden';
+    setTimeout(function(){$('osN').focus()},350);return true;
+  }
+  function close(){os.classList.remove('open');back.classList.remove('open');os.setAttribute('aria-hidden','true');document.body.style.overflow='';if(last)last.focus();}
+  document.querySelectorAll('[data-pay]').forEach(function(a){a.addEventListener('click',function(e){if(open(a.getAttribute('data-pay'),a))e.preventDefault();});});
+  document.querySelectorAll('[data-os-close]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();close();});});
+  back.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&os.classList.contains('open'))close();});
+  f.addEventListener('submit',async function(e){
+    e.preventDefault();
+    var n=f.name.value.trim(),b=f.business.value.trim(),ph=f.phone.value.trim(),em=f.email.value.trim();
+    if(!n||!b||(!ph&&!em)){$('osErr').style.display='block';return;}
+    $('osErr').style.display='none';go.disabled=true;go.textContent='Sending...';
+    try{
+      var r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
+      if(!r.ok)throw 0;
+      try{fetch('/api/lead-sms',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'order',name:n,business:b,phone:ph,plan:P[cur][0]})});}catch(_){}
+      $('osFirst').textContent=n.split(' ')[0];
+      var u=PAY[cur];
+      if(u){$('osPay').href=u;$('osPay').style.display='block';$('osPayLine').textContent='Or pay now below and skip the wait.';$('osCal').style.display='none';}
+      else{$('osPay').style.display='none';$('osCal').style.display='block';$('osPayLine').textContent=P[cur][1]==='Quoted'?'You\'ll get a quote first, then an invoice once you\'re happy.':'Pay by card in a minute.';}
+      os.classList.add('sent');f.reset();
+    }catch(_){$('osErr').textContent='That didn\'t send. Call or text Luke on 0435 547 317.';$('osErr').style.display='block';}
+    go.disabled=false;go.textContent='Confirm and get my invoice';
+  });
+})();
+</script>
+<script src="/autoreply.js" defer></script>
+
+</body>
+</html>
