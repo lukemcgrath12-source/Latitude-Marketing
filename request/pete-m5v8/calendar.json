@@ -2,6 +2,7 @@
  "updated": "2027-01-01",
  "posts": [
   {
+   "id": "gl-01-01-happy-new-year",
    "date": "2027-01-01",
    "time": "9am",
    "title": "Happy New Year",
@@ -15,6 +16,7 @@
    "shop": "The Gymea Lily"
   },
   {
+   "id": "gl-01-11-new-year-ads",
    "date": "2027-01-11",
    "title": "New Year ads",
    "text": "Two videos, the store tour and your local shop, shown to people near Gymea. They run from 11 to 31 January.",
@@ -28,6 +30,7 @@
    "kind": "Ads"
   },
   {
+   "id": "sg-01-13-open-again-for-2027",
    "date": "2027-01-13",
    "time": "10am",
    "title": "Open again for 2027",
@@ -40,6 +43,7 @@
    "shop": "SportsGift Trophies"
   },
   {
+   "id": "sg-01-13-were-back",
    "date": "2027-01-13",
    "time": "12.30pm",
    "title": "We’re back",
@@ -52,6 +56,7 @@
    "shop": "SportsGift Trophies"
   },
   {
+   "id": "sg-01-15-the-best-award-your-club-gives-out",
    "date": "2027-01-15",
    "time": "12.30pm",
    "title": "The best award your club gives out",
@@ -64,6 +69,7 @@
    "shop": "SportsGift Trophies"
   },
   {
+   "id": "sg-01-18-boot-ball-cup-or-batsman",
    "date": "2027-01-18",
    "time": "12.30pm",
    "title": "Boot, ball, cup or batsman?",
@@ -77,6 +83,7 @@
    "kind": "Reel"
   },
   {
+   "id": "sg-01-20-club-presentation-nights",
    "date": "2027-01-20",
    "time": "10am",
    "title": "Club presentation nights",
@@ -89,6 +96,7 @@
    "shop": "SportsGift Trophies"
   },
   {
+   "id": "sg-01-20-before-your-presentation-night",
    "date": "2027-01-20",
    "time": "12.30pm",
    "title": "Before your presentation night",
@@ -101,6 +109,7 @@
    "shop": "SportsGift Trophies"
   },
   {
+   "id": "sg-01-22-medals-trophies-or-a-shield",
    "date": "2027-01-22",
    "time": "12.30pm",
    "title": "Medals, trophies or a shield?",
@@ -113,6 +122,7 @@
    "shop": "SportsGift Trophies"
   },
   {
+   "id": "sg-01-26-happy-australia-day",
    "date": "2027-01-26",
    "time": "10am",
    "title": "Happy Australia Day",
@@ -122,9 +132,11 @@
     "Instagram"
    ],
    "status": "booked",
-   "shop": "SportsGift Trophies"
+   "shop": "SportsGift Trophies",
+   "mid": 479545318
   },
   {
+   "id": "sg-01-27-staff-and-glass-awards",
    "date": "2027-01-27",
    "time": "10am",
    "title": "Staff and glass awards",
@@ -137,6 +149,7 @@
    "shop": "SportsGift Trophies"
   },
   {
+   "id": "sg-01-28-the-strangest-thing-weve-engraved",
    "date": "2027-01-28",
    "time": "12.30pm",
    "title": "The strangest thing we’ve engraved",
@@ -147,9 +160,11 @@
    "status": "need",
    "need": "Film this one by Monday 18 January",
    "shop": "SportsGift Trophies",
-   "kind": "Reel"
+   "kind": "Reel",
+   "send": true
   },
   {
+   "id": "sg-01-30-thanks-forest-rangers",
    "date": "2027-01-30",
    "time": "10am",
    "title": "Thanks, Forest Rangers",
@@ -162,6 +177,7 @@
    "shop": "SportsGift Trophies"
   },
   {
+   "id": "gl-02-01-valentines-day-ads",
    "date": "2027-02-01",
    "title": "Valentine’s Day ads",
    "text": "Runs from 1 to 13 February.",
@@ -175,6 +191,7 @@
    "kind": "Ads"
   },
   {
+   "id": "gl-02-06-filming-day",
    "date": "2027-02-06",
    "title": "Filming day",
    "text": "Videos for the shop, all in one go.",
@@ -183,6 +200,7 @@
    "kind": "Filming"
   },
   {
+   "id": "sg-02-06-filming-day",
    "date": "2027-02-06",
    "title": "Filming day",
    "text": "Videos for the shop, all in one go.",
@@ -269,5 +287,8 @@
    "ask": "Ask the club for a team photo and an OK to post it.",
    "shop": "SportsGift Trophies"
   }
+ ],
+ "skip": [
+  479566936
  ]
 }

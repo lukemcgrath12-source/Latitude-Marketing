@@ -2,6 +2,7 @@
  "updated": "2027-01-01",
  "posts": [
   {
+   "id": "nla-01-01-happy-new-year",
    "date": "2027-01-01",
    "time": "9am",
    "title": "Happy New Year",
@@ -11,9 +12,11 @@
     "Instagram"
    ],
    "status": "posted",
-   "kind": "Reel"
+   "kind": "Reel",
+   "mid": 464809708
   },
   {
+   "id": "nla-01-04-council-chambers-sydney-cbd",
    "date": "2027-01-04",
    "time": "6pm",
    "title": "Council chambers, Sydney CBD",
@@ -26,6 +29,7 @@
    "status": "planned"
   },
   {
+   "id": "nla-01-07-double-bay-office",
    "date": "2027-01-07",
    "time": "6pm",
    "title": "Double Bay office",
@@ -36,9 +40,11 @@
    ],
    "status": "need",
    "need": "Happy for this to go up? Can we tag the builder?",
-   "kind": "Reel"
+   "kind": "Reel",
+   "yes": "Yes, go ahead"
   },
   {
+   "id": "nla-01-11-neat-outdoor-unit-sutherland",
    "date": "2027-01-11",
    "time": "6pm",
    "title": "Neat outdoor unit, Sutherland",
@@ -51,6 +57,7 @@
    "status": "planned"
   },
   {
+   "id": "nla-01-14-what-i-do-on-a-service",
    "date": "2027-01-14",
    "time": "6pm",
    "title": "What I do on a service",
@@ -61,9 +68,11 @@
    ],
    "status": "need",
    "need": "Film 20 to 30 seconds by Tuesday 12 January",
-   "kind": "Reel"
+   "kind": "Reel",
+   "send": true
   },
   {
+   "id": "nla-01-18-what-size-do-you-need",
    "date": "2027-01-18",
    "time": "6pm",
    "title": "What size do you need?",
@@ -76,6 +85,7 @@
    "status": "planned"
   },
   {
+   "id": "nla-01-21-double-bay-stage-by-stage",
    "date": "2027-01-21",
    "time": "6pm",
    "title": "Double Bay, stage by stage",
@@ -85,9 +95,11 @@
     "Instagram"
    ],
    "status": "need",
-   "need": "Send finished photos by Tuesday 19 January, if it’s done"
+   "need": "Send finished photos by Tuesday 19 January, if it’s done",
+   "send": true
   },
   {
+   "id": "nla-01-25-job-of-the-month",
    "date": "2027-01-25",
    "time": "6pm",
    "title": "Job of the month",
@@ -97,9 +109,11 @@
     "Instagram"
    ],
    "status": "need",
-   "need": "Send photos from two or three jobs by Friday 22 January"
+   "need": "Send photos from two or three jobs by Friday 22 January",
+   "send": true
   },
   {
+   "id": "nla-01-28-customer-review",
    "date": "2027-01-28",
    "time": "6pm",
    "title": "Customer review",

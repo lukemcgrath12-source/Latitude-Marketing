@@ -51,10 +51,14 @@
 
   /* Calendar and ideas */
   var CAL = { posts: [], ideas: [] }, tab = C.shops ? Object.keys(C.shops)[0] : '', month = today().slice(0, 7);
-  var ST = { posted: 'Posted', booked: 'Booked in', planned: 'Planned', ok: 'Waiting on your OK' };
+  var ST = { posted: 'Posted', booked: 'Booked in', planned: 'Planned', ok: 'Waiting on your OK', yes: 'You’re happy with this', sent: 'Done, Luke’s got it', change: 'Change sent to Luke' };
+  var ANS = {};
+  // What they last told us. A booking or a week going by clears it.
+  function said(p) { var x = ANS[p.id]; if (!x || p.status === 'posted') return ''; if (x.a === 'change') return Date.now() - x.at < 6048e5 ? 'change' : ''; return p.status === 'booked' ? '' : x.a === 'ok' ? 'yes' : 'sent'; }
+  function waiting(p) { var s = said(p); return p.status === 'ok' ? !s : p.status === 'need' && (!s || s === 'change'); }
   function mine(x) { return !x.shop || x.shop === tab; }
   function short(v) { return new Date(v + 'T00:00:00').toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', ''); }
-  function state(p) { return p.status === 'booked' && !p.end && p.date < today() ? 'posted' : p.status; }
+  function state(p) { return p.status === 'booked' && !p.end && p.date < today() ? 'posted' : said(p) || p.status; }
   function stamp(p) { return short(p.date) + (p.end ? ' to ' + short(p.end) : p.time ? ', ' + p.time : ''); }
   function shot(p) { var i = el('img'); i.src = p.img; i.alt = ''; return i; }
 
@@ -62,12 +66,61 @@
   function post(all, i) {
     var p = all[i], st = state(p), box = $('shIn'), h = el('h2', '', p.title); box.textContent = ''; h.id = 'shT'; h.tabIndex = -1;
     if (p.img) box.append(shot(p));
-    box.append(el('span', 'st ' + st, st === 'need' ? p.need : ST[st]), h, el('p', '', p.text || ''));
+    box.append(el('span', 'st ' + st, st === 'need' ? p.need : p.status === 'need' && st === 'change' ? 'Message sent to Luke' : ST[st]), h, el('p', '', p.text || ''));
     if (p.on && p.on.length) box.append(el('p', 'on', (p.kind ? p.kind + ' on ' : 'Goes on ') + p.on.join(' and ')));
+    answer(p, all, box);
     $('shN').textContent = stamp(p);
     $('shP').disabled = i === 0; $('shF').disabled = i === all.length - 1;
     $('shP').onclick = function () { post(all, i - 1); }; $('shF').onclick = function () { post(all, i + 1); };
     if (!$('sheet').open) $('sheet').showModal(); $('sheet').scrollTop = 0; h.focus({ preventScroll: true });
+  }
+  /* Happy with it, done, or change it */
+  function answer(p, all, box) {
+    if (p.date < today() || p.status === 'posted' || p.kind === 'Ads' || p.kind === 'Filming') return;
+    var wrap = el('div', 'ans'), now = said(p), pics = [], sending = false, err = el('p', 'err'); err.hidden = true; err.setAttribute('role', 'alert');
+    var btn = function (cls, t, fn) { var b = el('button', cls, t); b.type = 'button'; b.onclick = fn; return b; };
+    var left = all.filter(function (x) { return x !== p && waiting(x); })[0];
+    box.append(wrap);
+    function start() {
+      wrap.textContent = '';
+      if (p.status === 'need' && p.send) {
+        var lab = el('label', 'btn up', 'Send photos or video'), inp = el('input'); inp.type = 'file'; inp.multiple = true; inp.accept = 'image/*,video/*';
+        inp.onchange = function () { pics = [].slice.call(inp.files); if (!pics.length) return; if (pics.some(function (f) { return f.size > MAX; })) { err.textContent = 'That video is too big to send here. Send it to Luke another way.'; err.hidden = false; return; } go('done', ''); };
+        lab.append(inp); wrap.append(lab, btn('btn line', 'Already done', function () { go('done', ''); }));
+      } else if (p.status !== 'booked') wrap.append(btn('btn', p.yes || (p.status === 'need' ? 'Done' : 'Happy with this'), function () { go(p.status === 'need' ? 'done' : 'ok', ''); }));
+      wrap.append(btn('btn line', p.status === 'need' ? 'Tell Luke something' : 'Change it', write), err);
+    }
+    function write() {
+      wrap.textContent = ''; var l = el('label', 'q', p.status === 'need' ? 'What should Luke know?' : 'What should change?'), t = el('textarea'); l.htmlFor = t.id = 'ansNote'; t.maxLength = 2000; t.oninput = function () { err.hidden = true; };
+      wrap.append(l, t, err, btn('btn', 'Send to Luke', function () { if (!t.value.trim()) { err.textContent = 'Type what you’d like changed.'; if (p.status === 'need') err.textContent = 'Type your message first.'; err.hidden = false; t.focus(); return; } go('change', t.value.trim()); }), btn('btn line', 'Cancel', function () { err.hidden = true; now ? thanks() : start(); }));
+      t.focus(); wrap.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+    function thanks() {
+      wrap.textContent = ''; if (left) wrap.append(btn('btn', 'Next one to check', function () { post(all, all.indexOf(left)); }));
+      wrap.append(btn('btn line', 'Change my answer', function () { now = ''; start(); }));
+    }
+    async function go(a, note) {
+      if (sending) return; sending = true; err.hidden = true;
+      var all3 = wrap.querySelectorAll('button,input,textarea'), b = wrap.querySelector('.btn'), was = b.firstChild.data; all3.forEach(function (x) { x.disabled = true; });
+      if (a === 'change') b = wrap.querySelectorAll('.btn')[0]; b.firstChild.data = 'Sending…';
+      try {
+        var urls = [];
+        if (pics.length) {
+          var up = (await import('https://esm.sh/@vercel/blob@2.9.0/client')).upload;
+          for (var i = 0; i < pics.length; i++) urls.push((await up(FOLDER + pics[i].name.replace(/[^\w.\-]+/g, '_'), pics[i], { access: 'public', handleUploadUrl: '/api/upload', clientPayload: JSON.stringify({ code: CODE }), multipart: pics[i].size > 2e7, onUploadProgress: function (e) { b.firstChild.data = 'Sending ' + (i + 1) + ' of ' + pics.length + ', ' + Math.round(e.percentage) + '%'; } })).url);
+        }
+        var d = { code: CODE, name: C.name, id: p.id, answer: a, note: note, files: urls }; if (TEST) d.test = true;
+        var r = await fetch('/api/content-answer', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+        if (!r.ok) throw 0; var j = await r.json();
+        if (!j.emailed) {
+          var fd = new FormData(); fd.append('_subject', (TEST ? 'TEST ' : '') + (p.shop || C.name) + ': ' + { ok: 'happy with it', done: 'done', change: 'wants a change' }[a] + ', ' + p.title);
+          [['Post', p.title], ['Goes out', stamp(p)], ['We asked', p.need], ['They said', note], ['Files', urls.join('\n')]].forEach(function (x) { if (x[1]) fd.append(x[0], x[1]); });
+          if (!(await fetch('https://formspree.io/f/mjglroqj', { method: 'POST', body: fd, headers: { Accept: 'application/json' } })).ok) throw 0;
+        }
+        ANS[p.id] = { a: a, at: j.at || Date.now() }; home(); post(all, all.indexOf(p));
+      } catch (e) { sending = false; pics = []; all3.forEach(function (x) { x.disabled = false; }); b.firstChild.data = was; err.textContent = 'That didn’t send. Check your signal and try again.'; err.hidden = false; }
+    }
+    now ? thanks() : start();
   }
   $('shX').onclick = function () { $('sheet').close(); };
   $('sheet').onclick = function (e) { if (e.target === this) this.close(); };
@@ -81,7 +134,7 @@
     up.hidden = !first; $('none').hidden = !!first || !CAL.updated; up.textContent = '';
     if (first) { var cap = el('span', 'cap'); cap.append(el('span', '', 'Next up: ' + stamp(first)), el('b', '', first.title)); if (first.img) up.append(shot(first)); up.append(cap); up.onclick = view(first); }
 
-    var ul = $('needs'), ok = coming.filter(function (p) { return p.status === 'ok'; }), need = coming.filter(function (p) { return p.status === 'need'; }); ul.textContent = '';
+    var ul = $('needs'), ok = coming.filter(function (p) { return p.status === 'ok' && waiting(p); }), need = coming.filter(function (p) { return p.status === 'need' && waiting(p); }); ul.textContent = '';
     var ask = function (t, sub, fn) { var li = el('li'), b = el('button', 'go'), s = el('span', '', t); b.type = 'button'; s.append(el('small', '', sub)); b.append(s); b.onclick = fn; li.append(b); ul.append(li); };
     if (ok.length) ask('Your OK on ' + (ok.length === 1 ? 'one post' : ok.length + ' posts'), 'First one goes out ' + short(ok[0].date), view(ok[0]));
     need.forEach(function (p) { ask(p.need, p.title + ', ' + short(p.date), view(p)); });
@@ -99,7 +152,7 @@
     for (var day = 1, n = new Date(y, m + 1, 0).getDate(); day <= n; day++) (function (v) {
       var on = list.filter(function (p) { return p.date === v; }), c;
       if (on.length) {
-        var wait = on.filter(function (p) { return p.status === 'need' || p.status === 'ok'; })[0], face = on.filter(function (p) { return p.img; })[0];
+        var wait = on.filter(waiting)[0], face = on.filter(function (p) { return p.img; })[0];
         if (wait) flag = true;
         c = el('button', 'day on ' + state(wait || on[0])); c.type = 'button'; c.setAttribute('aria-label', nice(v) + ': ' + on.map(function (p) { return p.title; }).join(', '));
         c.append(face ? shot(face) : el('i', '', on[0].kind || 'Post')); c.onclick = view(on[0]);
@@ -275,4 +328,5 @@
   $('later').checked = S.later && !!C.group; $('again').textContent = TRADE ? 'Send another one' : 'Push something else';
   history.replaceState({ n: 0 }, ''); show(0);
   fetch('/request/' + CODE + '/calendar.json').then(function (r) { return r.json(); }).then(function (j) { CAL = j; if (step === 0) home(); }).catch(function () {});
+  fetch('/api/content-answer?code=' + CODE + (TEST ? '&test=1' : '')).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { ANS = Object.assign(j.answers, ANS); if (step === 0 && !$('sheet').open) home(); }).catch(function () {});
 })();

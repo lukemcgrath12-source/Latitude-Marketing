@@ -132,6 +132,13 @@ h2{font-size:24px;font-weight:800;line-height:1.15;letter-spacing:-.01em}
 .st{display:inline-block;font-size:16px;font-weight:700;line-height:1.25;border-radius:10px;padding:7px 13px;margin-bottom:14px;background:#E3ECF8;color:#234B75}
 .st.booked{background:#DDF1E5;color:#0B5A31}.st.posted{background:#E9EBEF;color:#4B5A70}.st.need,.st.ok{background:#FFE9C7;color:#6B3B00}
 .shin .on{margin-top:16px;color:var(--muted);font-weight:600;font-size:16px}
+.st.yes,.st.sent{background:#DDF1E5;color:#0B5A31}.st.change{background:#E3ECF8;color:#234B75}
+.ans{margin-top:22px}
+.ans .btn+.btn,.ans textarea+.btn,.ans .err+.btn{margin-top:10px}
+.ans .err{margin:12px 0 0}
+.up{position:relative;cursor:pointer}
+.up input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+.up:has(:focus-visible){outline:3px solid var(--blue);outline-offset:3px}
 .shnav{position:sticky;bottom:0;display:flex;gap:10px;background:#fff;border-top:1px solid var(--hair);padding:12px 20px max(14px,env(safe-area-inset-bottom))}
 .shnav button{flex:1;min-height:52px;border-radius:13px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:17px}
 .shnav button[disabled]{opacity:.35;cursor:default}

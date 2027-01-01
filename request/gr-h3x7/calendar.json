@@ -2,6 +2,7 @@
  "updated": "2027-01-01",
  "posts": [
   {
+   "id": "gr-01-05-back-on-the-tools",
    "date": "2027-01-05",
    "time": "7am",
    "title": "Back on the tools",
@@ -11,9 +12,11 @@
     "Facebook",
     "Instagram"
    ],
-   "status": "booked"
+   "status": "booked",
+   "mid": 497340498
   },
   {
+   "id": "gr-01-08-low-water-pressure",
    "date": "2027-01-08",
    "time": "7am",
    "title": "Low water pressure?",
@@ -23,9 +26,11 @@
     "Facebook",
     "Instagram"
    ],
-   "status": "booked"
+   "status": "booked",
+   "mid": 497340702
   },
   {
+   "id": "gr-01-12-no-hot-water",
    "date": "2027-01-12",
    "time": "7am",
    "title": "No hot water?",
@@ -35,9 +40,11 @@
     "Facebook",
     "Instagram"
    ],
-   "status": "booked"
+   "status": "booked",
+   "mid": 497340709
   },
   {
+   "id": "gr-01-15-one-bad-section-of-pipe",
    "date": "2027-01-15",
    "time": "7am",
    "title": "One bad section of pipe",
@@ -48,9 +55,11 @@
     "Instagram"
    ],
    "status": "need",
-   "need": "Is this photo from one of your jobs?"
+   "need": "Is this photo from one of your jobs?",
+   "yes": "Yes, that’s ours"
   },
   {
+   "id": "gr-01-19-water-bill-up-try-this",
    "date": "2027-01-19",
    "time": "7am",
    "title": "Water bill up? Try this",
@@ -60,9 +69,11 @@
     "Facebook",
     "Instagram"
    ],
-   "status": "booked"
+   "status": "booked",
+   "mid": 497340721
   },
   {
+   "id": "gr-01-22-under-the-garden",
    "date": "2027-01-22",
    "time": "7am",
    "title": "Under the garden",
@@ -73,9 +84,11 @@
     "Instagram"
    ],
    "status": "need",
-   "need": "Is this photo from one of your jobs?"
+   "need": "Is this photo from one of your jobs?",
+   "yes": "Yes, that’s ours"
   },
   {
+   "id": "gr-01-27-keep-these-out-of-your-drains",
    "date": "2027-01-27",
    "time": "7am",
    "title": "Keep these out of your drains",
@@ -85,9 +98,11 @@
     "Facebook",
     "Instagram"
    ],
-   "status": "booked"
+   "status": "booked",
+   "mid": 497340732
   },
   {
+   "id": "gr-01-29-text-a-photo-get-a-price",
    "date": "2027-01-29",
    "time": "7am",
    "title": "Text a photo, get a price",
@@ -97,7 +112,8 @@
     "Facebook",
     "Instagram"
    ],
-   "status": "booked"
+   "status": "booked",
+   "mid": 497340747
   }
  ],
  "ideas": [
