@@ -6,190 +6,255 @@
 <meta name="robots" content="noindex,nofollow">
 <title>What do you want to push?</title>
 <meta property="og:title" content="What do you want to push?">
-<meta property="og:description" content="The Gymea Lily and SportsGift Trophies. Fill it in and Luke gets it straight away.">
+<meta property="og:description" content="The Gymea Lily and SportsGift Trophies. Takes a minute.">
+<meta name="apple-mobile-web-app-title" content="Push it">
 <link rel="icon" href="/Latitude_Marketing_Monogram_Navy.png">
 <link rel="apple-touch-icon" href="/Latitude_Marketing_Monogram_Navy.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
 <style>
-:root{--navy:#0E243F;--blue:#547EBC;--soft:#EAF0F8;--line:#C5CEDB;--muted:#51617A;--bad:#B3261E}
+:root{--ink:#0E243F;--c:#0E243F;--tint:#EEF2F8;--line:#C5CEDB;--hair:#E3E8EF;--muted:#51617A;--bad:#B3261E}
+body[data-shop="The Gymea Lily"]{--c:#14707A;--tint:#EAF7F8}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Nunito Sans',Arial,sans-serif;background:#fff;color:var(--navy);line-height:1.45;font-size:18px;-webkit-text-size-adjust:100%}
-.wrap{max-width:600px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
-header{padding:28px 0 6px}
-h1{font-size:32px;line-height:1.12;font-weight:800;letter-spacing:-.01em}
-fieldset{border:0;padding:24px 0;border-bottom:1px solid #E3E8EF;min-width:0}
-legend,.q{display:block;font-weight:800;font-size:20px;line-height:1.25;padding:0;margin-bottom:12px}
-legend{float:left;width:100%}legend+*{clear:both}
+html,body{height:100%}
+body{font-family:'Nunito Sans',Arial,sans-serif;background:#fff;color:var(--ink);line-height:1.4;font-size:18px;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+.app{max-width:560px;min-height:100vh;min-height:100dvh;margin:0 auto;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;min-height:64px;padding:6px 20px 0}
+.back{background:none;border:0;font-weight:700;font-size:18px;padding:12px 16px 12px 0;min-height:48px}
+.back:before{content:"";display:inline-block;width:10px;height:10px;border-left:3px solid;border-bottom:3px solid;transform:rotate(45deg);margin:0 9px 2px 3px}
+.count{font-weight:700;color:var(--muted);font-size:16px;margin-left:auto}
+.bar{height:5px;background:var(--hair);margin:0 20px;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c);width:0;transition:width .25s ease-out}
+main{flex:1;padding:28px 20px 24px}
+h1{font-size:31px;line-height:1.12;font-weight:800;letter-spacing:-.01em;margin-bottom:20px;outline:0;text-wrap:balance}
+.q{display:block;font-weight:800;font-size:18px;margin-bottom:8px}
 small{font-weight:600;font-size:16px;color:var(--muted)}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.opts label{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:58px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;font-weight:700;font-size:17px;line-height:1.2;cursor:pointer}
-.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
-.opts label:has(:checked){background:var(--navy);border-color:var(--navy);color:#fff}
-.opts label:has(:focus-visible),.add:has(:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
-input[type=text],input[type=date],textarea{width:100%;font:inherit;font-size:18px;color:var(--navy);background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px;min-height:56px;-webkit-appearance:none;appearance:none}
-input[type=date]{text-align:left}input::-webkit-date-and-time-value{text-align:left}
-textarea{min-height:96px;resize:vertical}
-input:focus,textarea:focus{outline:0;border-color:var(--blue)}
+.shops{display:grid;gap:14px}
+.shop{display:flex;align-items:center;justify-content:center;width:100%;height:168px;background:#fff;border:2px solid var(--line);border-radius:16px}
+.shop img{max-width:220px;max-height:112px}
+.shop:active{border-color:var(--ink);background:#EEF2F8}
+.opts{display:grid;gap:10px}
+.opt{width:100%;min-height:64px;text-align:left;padding:14px 18px;background:#fff;border:2px solid var(--line);border-radius:14px;font-weight:700;font-size:19px;line-height:1.25}
+.opt[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+input[type=text],input[type=search],input[type=date],textarea{width:100%;font:inherit;font-size:19px;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px;padding:15px 16px;min-height:62px;-webkit-appearance:none;appearance:none}
+input::-webkit-search-cancel-button{display:none}input::-webkit-date-and-time-value{text-align:left}
+textarea{min-height:104px;resize:vertical}
+input:focus,textarea:focus{outline:0;border-color:var(--c)}
 ::placeholder{color:#6B7A92;opacity:1}
-.sub{margin-top:14px}.sub .q{font-size:17px;margin-bottom:8px}
-.add{position:relative;display:flex;align-items:center;justify-content:center;min-height:62px;border:2px solid var(--blue);border-radius:12px;background:var(--soft);font-weight:800;cursor:pointer}
+.sub{margin-top:22px}
+.hits{list-style:none;margin-top:8px}
+.hits button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--hair);padding:10px 0;min-height:76px}
+.pic{width:56px;height:56px;border-radius:8px;object-fit:contain;background:#fff;flex:none}
+.pic.v{display:grid;place-items:center;background:var(--tint);font-size:14px;font-weight:800}
+.t{flex:1;min-width:0;font-weight:700;font-size:17px;line-height:1.25;overflow-wrap:anywhere}
+.t span{display:block;font-weight:600;font-size:16px;color:var(--muted);margin-top:2px}
+.plus{flex:none;font-weight:800;color:var(--c)}
+.picked{list-style:none;margin-bottom:12px}
+.picked li,.files li{display:flex;align-items:center;gap:14px;padding:10px 12px;background:var(--tint);border-radius:12px;margin-bottom:8px}
+.rm{flex:none;background:none;border:0;font-weight:700;font-size:16px;text-decoration:underline;padding:12px 2px;min-height:44px}
+.quiet{color:var(--muted);font-weight:600;font-size:16px;margin-top:12px}
+.add{position:relative;display:flex;align-items:center;justify-content:center;min-height:120px;border:2px dashed var(--c);border-radius:16px;background:var(--tint);font-weight:800;font-size:20px}
 .add input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-.list{list-style:none;margin:10px 0 0}
-.list li{display:flex;align-items:center;gap:12px;padding:8px 0;font-size:16px}
-.list img,.list .v{width:52px;height:52px;border-radius:8px;object-fit:cover;background:var(--soft);flex:none;display:grid;place-items:center;font-size:13px;font-weight:800}
-.list .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.list button{font:inherit;font-weight:700;color:var(--muted);background:none;border:0;padding:12px 4px;cursor:pointer;text-decoration:underline}
-.list .bad{color:var(--bad);font-weight:800}
-.or{display:flex;align-items:center;gap:12px;margin-top:14px;font-weight:600;min-height:44px;cursor:pointer}
-.or input{width:26px;height:26px;accent-color:var(--navy);flex:none}
-.end{padding:26px 0 44px}
-.btn{width:100%;min-height:64px;font:inherit;font-weight:800;font-size:20px;background:var(--navy);color:#fff;border:0;border-radius:14px;cursor:pointer}
+.files{list-style:none;margin-top:12px}
+.files .pic{object-fit:cover}
+.files .bad{color:var(--bad)}
+.or{display:flex;align-items:center;gap:12px;margin-top:14px;font-weight:700;min-height:48px;cursor:pointer}
+.or input{width:28px;height:28px;accent-color:var(--c);flex:none}
+.foot{position:sticky;bottom:0;background:#fff;padding:12px 20px max(16px,env(safe-area-inset-bottom));border-top:1px solid var(--hair)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:62px;background:var(--c);color:#fff;border:0;border-radius:14px;font-weight:800;font-size:20px;text-decoration:none;text-align:center;padding:10px 16px}
 .btn[disabled]{opacity:.65}
-.btn.alt{background:#fff;color:var(--navy);border:2px solid var(--navy);margin-top:12px;font-size:18px;min-height:58px}
-.btn:focus-visible,.list button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.err{color:var(--bad);font-weight:700;margin-top:10px;clear:both}
-.end .err{margin:0 0 14px}
-#done{padding:56px 0 60px;outline:0}
-#done h2{font-size:32px;line-height:1.12;font-weight:800;margin-bottom:12px}
-#done dl{margin:24px 0 28px;border-top:1px solid #E3E8EF}
-#done dl div{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid #E3E8EF}
-#done dt{width:92px;flex:none;color:var(--muted);font-weight:600}#done dd{min-width:0;overflow-wrap:anywhere;font-weight:700}
+.btn.line{background:#fff;color:var(--ink);border:2px solid var(--line);margin-top:10px;font-size:18px;min-height:56px}
+.btn.wa{background:#0B7A43}
+.err{color:var(--bad);font-weight:700;margin:0 0 10px}
+.sum{margin:22px 0 0;border-top:1px solid var(--hair)}
+.sum div{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--hair)}
+.sum dt{width:76px;flex:none;color:var(--muted);font-weight:600}
+.sum dd{min-width:0;overflow-wrap:anywhere;font-weight:700}
+.lead{font-size:19px}
+:focus-visible,.add:has(:focus-visible){outline:3px solid #547EBC;outline-offset:3px}
+h1:focus-visible{outline:0}
 [hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<form id="form" novalidate>
-<header><h1>What do you want to push?</h1></header>
+<form class="app" id="form" novalidate>
+<div class="top"><button class="back" id="back" type="button" hidden>Back</button><span class="count" id="count"></span></div>
+<div class="bar" id="bar"><i id="fill"></i></div>
+<main>
+<section data-step="1"><h1 tabindex="-1">Which shop is it for?</h1>
+<div class="shops">
+<button class="shop" type="button" data-shop="The Gymea Lily"><img src="/upload/pete-m5v8/gymea-lily.png" alt="The Gymea Lily"></button>
+<button class="shop" type="button" data-shop="SportsGift Trophies"><img src="/upload/pete-m5v8/sportsgift.png" alt="SportsGift Trophies"></button>
+</div></section>
 
-<fieldset id="f-shop"><legend>Which shop?</legend>
-<div class="opts">
-<label><input type="radio" name="shop" value="The Gymea Lily">The Gymea Lily</label>
-<label><input type="radio" name="shop" value="SportsGift Trophies">SportsGift Trophies</label>
-</div></fieldset>
+<section data-step="2" hidden><h1 tabindex="-1">What do you want to push?</h1>
+<ul class="picked" id="picked"></ul>
+<label class="q" for="what" id="whatLabel">Search the shop, or just type it</label>
+<input type="search" id="what" maxlength="200" autocomplete="off" autocorrect="off" enterkeyhint="next">
+<p class="quiet" id="hint" aria-live="polite" hidden></p>
+<ul class="hits" id="hits"></ul>
+<div class="sub" id="priceBox"><label class="q" for="price">Price or deal <small>if there is one</small></label>
+<input type="text" id="price" maxlength="200" autocomplete="off" enterkeyhint="next"></div></section>
 
-<fieldset id="f-what"><label class="q" for="what">What is it?</label>
-<input type="text" id="what" maxlength="300" placeholder="Avanti barware" autocomplete="off" enterkeyhint="done">
-<div class="sub"><label class="q" for="price">Price or deal <small>if there is one</small></label>
-<input type="text" id="price" maxlength="200" placeholder="From $14.95" autocomplete="off" enterkeyhint="done"></div></fieldset>
+<section data-step="3" hidden><h1 tabindex="-1">Why now?</h1><div class="opts" id="why"></div>
+<div class="sub" id="endsBox" hidden><label class="q" for="ends">When does the sale end? <small>if it does</small></label><input type="date" id="ends"></div></section>
 
-<fieldset><legend>Why now?</legend>
-<div class="opts">
-<label><input type="radio" name="why" value="Lots of stock">Lots of stock</label>
-<label><input type="radio" name="why" value="New in">New in</label>
-<label><input type="radio" name="why" value="On sale">On sale</label>
-<label><input type="radio" name="why" value="Selling well">Selling well</label>
-<label><input type="radio" name="why" value="Event or occasion">Event or occasion</label>
-<label><input type="radio" name="why" value="Shop hours">Shop hours</label>
-</div></fieldset>
+<section data-step="4" hidden><h1 tabindex="-1">When should it go out?</h1><div class="opts" id="when"></div>
+<div class="sub" id="dateBox" hidden><label class="q" for="date">Which day?</label><input type="date" id="date"></div></section>
 
-<fieldset id="f-when"><legend>When should it go out?</legend>
-<div class="opts">
-<label><input type="radio" name="when" value="asap">As soon as possible</label>
-<label><input type="radio" name="when" value="week">This week</label>
-<label><input type="radio" name="when" value="date">Pick a day</label>
-<label><input type="radio" name="when" value="luke">Luke can pick</label>
-</div>
-<div class="sub" id="dateBox" hidden><label class="q" for="date">Which day?</label><input type="date" id="date"></div>
-<div class="sub" id="endsBox" hidden><label class="q" for="ends">When does the sale end? <small>if it does</small></label><input type="date" id="ends"></div>
-</fieldset>
+<section data-step="5" hidden><h1 tabindex="-1">Got photos or a video?</h1>
+<label class="add"><span id="addTxt">Add photos or video</span><input type="file" id="files" multiple accept="image/*,video/*" aria-label="Add photos or video"></label>
+<ul class="files" id="list"></ul>
+<label class="or" id="laterRow"><input type="checkbox" id="later">I’ll put them in the WhatsApp group</label>
+<div class="sub"><label class="q" for="note">Anything else Luke should know? <small>optional</small></label>
+<textarea id="note" maxlength="2000"></textarea></div></section>
 
-<fieldset><legend>Photos or video</legend>
-<label class="add"><span>Add photos or video</span><input type="file" id="files" multiple accept="image/*,video/*" aria-label="Add photos or video"></label>
-<ul class="list" id="list"></ul>
-<label class="or" id="laterRow"><input type="checkbox" id="later">I’ll send them on WhatsApp</label></fieldset>
-
-<fieldset><label class="q" for="note">Anything else? <small>optional</small></label>
-<textarea id="note" maxlength="2000"></textarea></fieldset>
-
-<div class="end">
+<section data-step="6" hidden><h1 tabindex="-1">Luke’s got it. Now tell the group.</h1>
+<p class="lead" id="doneTxt"></p><dl class="sum" id="sum"></dl></section>
+</main>
+<div class="foot" id="foot" hidden>
 <p class="err" id="msg" role="alert" hidden></p>
-<button class="btn" id="go" type="submit">Send to Luke</button>
-<button class="btn alt" id="skip" type="button" hidden>Send without them</button>
+<button class="btn" id="next" type="submit">Next</button>
+<button class="btn line" id="skip" type="button" hidden>Send without them</button>
+<a class="btn wa" id="wa" target="_blank" rel="noopener" hidden>Open WhatsApp</a>
+<button class="btn line" id="again" type="button" hidden>Push something else</button>
 </div>
 </form>
 
-<section id="done" tabindex="-1" hidden>
-<h2>Sent to Luke.</h2>
-<p id="doneTxt"></p>
-<dl id="sum"></dl>
-<button class="btn" id="again" type="button">Send another one</button>
-</section>
-</div>
-
 <script>
 (function () {
-  var CODE = 'pete-m5v8', FOLDER = 'uploads/shop-requests/', KEY = 'shop-request', MAX = 200 * 1024 * 1024;
-  var TEST = /[?&]test=1/.test(location.search);
+  var CODE = 'pete-m5v8', FOLDER = 'uploads/shop-requests/', KEY = 'shop-request-2', MAX = 200 * 1024 * 1024, LAST = 5;
+  var GL = 'The Gymea Lily', SG = 'SportsGift Trophies', TEST = /[?&]test=1/.test(location.search);
+  var WHY = {}; WHY[GL] = ['Lots of stock', 'New in', 'On sale', 'Selling well', 'Event or occasion', 'Shop hours'];
+  WHY[SG] = ['Season coming up', 'New in', 'On sale', 'Job we’re proud of', 'Lots of stock', 'Shop hours'];
+  var WHEN = [['asap', 'As soon as possible'], ['week', 'This week'], ['date', 'Pick a day'], ['luke', 'Luke can pick']];
   var $ = function (id) { return document.getElementById(id); };
-  var form = $('form'), files = [], busy = false;
-  var val = function (n) { var e = form.querySelector('[name=' + n + ']:checked'); return e ? e.value : ''; };
-
-  // Keep what he has typed if the phone closes the page.
-  function save() {
-    try { localStorage.setItem(KEY, JSON.stringify({ shop: val('shop'), why: val('why'), when: val('when'), what: $('what').value, price: $('price').value, date: $('date').value, ends: $('ends').value, note: $('note').value, later: $('later').checked })); } catch (e) {}
-  }
-  function load() {
-    var d; try { d = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { d = {}; }
-    ['shop', 'why', 'when'].forEach(function (n) { form.querySelectorAll('[name=' + n + ']').forEach(function (r) { r.checked = r.value === d[n]; }); });
-    ['what', 'price', 'date', 'ends', 'note'].forEach(function (n) { $(n).value = d[n] || ''; });
-    $('later').checked = !!d.later;
-  }
-  function sync() {
-    $('dateBox').hidden = val('when') !== 'date';
-    $('endsBox').hidden = val('why') !== 'On sale';
-    $('laterRow').hidden = files.length > 0;
-  }
+  var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  var step = 1, busy = false, files = [], sentData = null;
+  var fresh = function () { return { shop: '', items: [], what: '', price: '', why: '', ends: '', when: '', date: '', note: '', later: false }; };
+  var S = fresh();
+  try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function today() { var d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); }
+  function nice(v) { return new Date(v + 'T00:00:00').toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' }); }
+  function say(t) { $('msg').textContent = t || ''; $('msg').hidden = !t; }
+  function money(p) { return p ? '$' + String(p).replace(/\.00$/, '') : ''; }
+  function thing() { return S.items.map(function (p) { return p.title; }).concat(S.what.trim() || []).join(', '); }
+  function whenTxt(d) { return d.when === 'date' ? nice(d.date) : WHEN.filter(function (w) { return w[0] === d.when; }).map(function (w) { return w[1]; })[0]; }
+
+  /* Screens. The phone's own back button works too. */
+  function show(n, push) {
+    step = n; say('');
+    document.body.dataset.shop = S.shop;
+    document.querySelectorAll('[data-step]').forEach(function (s) { s.hidden = +s.dataset.step !== n; });
+    $('back').hidden = n === 1 || n > LAST; $('count').textContent = n > LAST ? '' : n + ' of ' + LAST;
+    $('bar').hidden = n > LAST; $('fill').style.width = (n - 1) / LAST * 100 + '%';
+    $('foot').hidden = n === 1; $('next').hidden = n > LAST; $('skip').hidden = true;
+    $('wa').hidden = $('again').hidden = n <= LAST;
+    $('next').textContent = n === LAST ? 'Send' : 'Next';
+    draw(); scrollTo(0, 0);
+    if (push) { history.pushState({ n: n }, ''); var h = document.querySelector('[data-step="' + n + '"] h1'); if (h) h.focus({ preventScroll: true }); }
+  }
+  addEventListener('popstate', function (e) {
+    if (busy) { history.pushState({ n: step }, ''); return; }
+    var n = e.state && e.state.n || 1;
+    if (step > LAST) { reset(); return; }
+    show(S.shop ? Math.min(n, LAST) : 1);
+  });
+  $('back').onclick = function () { if (!busy) history.back(); };
+  function reset() { S = fresh(); files = []; sentData = null; try { localStorage.removeItem(KEY); } catch (e) {} ['what', 'price', 'ends', 'date', 'note'].forEach(function (k) { $(k).value = ''; }); $('later').checked = false; $('hits').textContent = ''; $('hint').hidden = true; show(1); }
 
   function draw() {
-    var ul = $('list'); ul.textContent = '';
-    files.forEach(function (x, i) {
-      var li = document.createElement('li'), t;
-      if (/^image\//.test(x.f.type) && !/hei[cf]/i.test(x.f.type)) { t = document.createElement('img'); t.alt = ''; t.src = x.src = x.src || URL.createObjectURL(x.f); }
-      else { t = document.createElement('span'); t.className = 'v'; t.textContent = /^video\//.test(x.f.type) ? 'Video' : 'Photo'; }
-      var n = document.createElement('span'); n.className = 'n' + (x.bad ? ' bad' : ''); n.textContent = x.bad ? 'Didn\u2019t send' : x.url ? 'Ready' : x.f.name; x.el = n;
-      li.append(t, n);
-      if (!busy) { var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Remove'; b.setAttribute('aria-label', 'Remove ' + x.f.name); b.onclick = function () { files.splice(i, 1); draw(); sync(); }; li.append(b); }
-      ul.append(li);
+    if (step === 2) {
+      $('whatLabel').textContent = S.shop === GL ? (S.items.length ? 'Add another' : 'Search the shop, or just type it') : 'Type it in';
+      $('what').placeholder = S.shop === GL ? 'Avanti barware' : 'Netball medals';
+      $('price').placeholder = S.shop === GL ? 'From $14.95' : '$12 each';
+      var ul = $('picked'); ul.textContent = '';
+      S.items.forEach(function (p, i) { var li = el('li'); li.append(pic(p), title(p), rm(function () { S.items.splice(i, 1); save(); draw(); }, p.title)); ul.append(li); });
+    }
+    if (step === 3) { chips($('why'), WHY[S.shop].map(function (w) { return [w, w]; }), S.why, function (v) { S.why = v; if (v !== 'On sale') S.ends = $('ends').value = ''; return v !== 'On sale'; }); $('endsBox').hidden = S.why !== 'On sale'; }
+    if (step === 4) { chips($('when'), WHEN, S.when, function (v) { S.when = v; return v !== 'date'; }); $('dateBox').hidden = S.when !== 'date'; }
+    if (step === 5) drawFiles();
+  }
+  function chips(box, list, cur, pick) {
+    box.textContent = '';
+    list.forEach(function (o) {
+      var b = el('button', 'opt', o[1]); b.type = 'button'; b.setAttribute('aria-pressed', o[0] === cur);
+      b.onclick = function () { var go = pick(o[0]); save(); draw(); say(''); if (go) setTimeout(function () { show(step + 1, true); }, 180); else { var d = box.parentNode.querySelector('.sub'); d.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } };
+      box.append(b);
     });
   }
-  function fieldErr(id, text) {
-    var f = $(id), p = document.createElement('p'); p.className = 'err'; p.setAttribute('role', 'alert'); p.textContent = text; f.append(p);
-    return f;
+  function pic(p) { if (!p.image) return el('span', 'pic v', ''); var i = el('img', 'pic'); i.alt = ''; i.loading = 'lazy'; i.src = p.image + '?width=168'; return i; }
+  function title(p) { var t = el('span', 't', p.title); t.append(el('span', '', money(p.price) + (p.available === false ? ', sold out online' : ''))); return t; }
+  function rm(fn, name) { var b = el('button', 'rm', 'Remove'); b.type = 'button'; b.setAttribute('aria-label', 'Remove ' + name); b.onclick = fn; return b; }
+
+  /* Shop search */
+  var timer, seq = 0;
+  function search(q) {
+    var my = ++seq, hint = $('hint');
+    fetch('/api/gl-products?q=' + encodeURIComponent(q)).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+      if (my !== seq) return;
+      var have = S.items.map(function (p) { return p.url; }), ul = $('hits'); ul.textContent = '';
+      j.products.filter(function (p) { return have.indexOf(p.url) < 0; }).forEach(function (p) {
+        var li = el('li'), b = el('button'); b.type = 'button'; b.append(pic(p), title(p), el('span', 'plus', 'Add'));
+        b.onclick = function () { S.items.push(p); S.what = $('what').value = ''; seq++; ul.textContent = ''; hint.hidden = true; say(''); save(); draw(); scrollTo(0, 0); };
+        li.append(b); ul.append(li);
+      });
+      hint.hidden = !q; hint.textContent = j.products.length ? 'Tap one to add it, or press Next to keep what you typed.' : 'Not on the website. That’s fine, press Next.';
+    }).catch(function () { if (my === seq) { $('hits').textContent = ''; hint.hidden = true; } });
   }
-  function say(text) { $('msg').textContent = text; $('msg').hidden = !text; }
-  function lock(on, label) { busy = on; $('go').disabled = on; $('go').textContent = label || 'Send to Luke'; draw(); }
-
-  $('files').addEventListener('change', function () {
-    var big = 0;
-    [].forEach.call(this.files, function (f) { if (f.size > MAX) big++; else files.push({ f: f }); });
-    this.value = ''; $('skip').hidden = true;
-    say(big ? 'That video is too big to send here. Send it on WhatsApp instead.' : '');
-    draw(); sync();
+  $('what').addEventListener('input', function () {
+    S.what = this.value; save(); say(''); clearTimeout(timer); seq++;
+    if (S.shop !== GL || S.what.trim().length < 2) { $('hits').textContent = ''; $('hint').hidden = true; return; }
+    timer = setTimeout(function () { search(S.what.trim()); }, 250);
   });
-  form.addEventListener('input', function (e) { var fs = e.target.closest('fieldset'), p = fs && fs.querySelector('.err'); if (p) p.remove(); save(); sync(); });
+  ['price', 'ends', 'date', 'note'].forEach(function (k) { $(k).value = S[k]; $(k).addEventListener('input', function () { S[k] = this.value; save(); say(''); }); });
+  $('what').value = S.what; $('later').checked = S.later;
+  $('later').onchange = function () { S.later = this.checked; save(); };
+  $('date').min = $('ends').min = today();
+  document.querySelectorAll('.shop').forEach(function (b) { b.onclick = function () { if (S.shop && S.shop !== b.dataset.shop) { S.items = []; S.why = ''; S.what = $('what').value = ''; $('hits').textContent = ''; $('hint').hidden = true; } S.shop = b.dataset.shop; save(); show(2, true); }; });
 
-  async function send(withoutFailed) {
-    if (busy) return;
-    form.querySelectorAll('fieldset .err').forEach(function (p) { p.remove(); });
-    say('');
-    var first, hit = function (f) { first = first || f; };
-    if (!val('shop')) hit(fieldErr('f-shop', 'Pick a shop.'));
-    if (!$('what').value.trim()) hit(fieldErr('f-what', 'Tell Luke what it is.'));
-    if (!val('when')) hit(fieldErr('f-when', 'Pick when it should go out.'));
-    else if (val('when') === 'date' && !$('date').value) hit(fieldErr('f-when', 'Pick the day.'));
-    else if (val('when') === 'date' && $('date').value < today()) hit(fieldErr('f-when', 'That day has already been. Pick another one.'));
-    if (first) { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  /* Photos */
+  function drawFiles() {
+    var ul = $('list'); ul.textContent = '';
+    files.forEach(function (x, i) {
+      var li = el('li'), t;
+      if (/^image\//.test(x.f.type) && !/hei[cf]/i.test(x.f.type)) { t = el('img', 'pic'); t.alt = ''; t.src = x.src = x.src || URL.createObjectURL(x.f); }
+      else t = el('span', 'pic v', /^video\//.test(x.f.type) ? 'Video' : 'Photo');
+      x.el = el('span', 't' + (x.bad ? ' bad' : ''), x.bad ? 'Didn’t send' : x.url ? 'Ready' : /^video\//.test(x.f.type) ? 'Video ' + (i + 1) : 'Photo ' + (i + 1));
+      li.append(t, x.el); if (!busy) li.append(rm(function () { files.splice(i, 1); drawFiles(); }, 'file ' + (i + 1))); ul.append(li);
+    });
+    $('laterRow').hidden = files.length > 0; $('addTxt').textContent = files.length ? 'Add more' : 'Add photos or video';
+  }
+  $('files').addEventListener('change', function () {
+    var big = false; [].forEach.call(this.files, function (f) { if (f.size > MAX) big = true; else files.push({ f: f }); });
+    this.value = ''; $('skip').hidden = true; if (!busy) $('next').textContent = 'Send';
+    say(big ? 'That video is too big to send here. Put it in the WhatsApp group instead.' : ''); drawFiles();
+  });
 
-    $('skip').hidden = true;
-    var todo = withoutFailed ? [] : files.filter(function (x) { return !x.url; });
-    lock(true, 'Sending\u2026');
+  $('form').addEventListener('submit', function (e) {
+    e.preventDefault(); if (busy) return;
+    if (step === 2) { if (!thing()) { say(S.shop === GL ? 'Pick a product or type what it is.' : 'Type what it is.'); return; } document.activeElement.blur(); show(3, true); }
+    else if (step === 3) { if (!S.why) { say('Pick the closest one.'); return; } show(4, true); }
+    else if (step === 4) {
+      if (!S.when) { say('Pick when it should go out.'); return; }
+      if (S.when === 'date' && !S.date) { say('Pick the day.'); return; }
+      if (S.when === 'date' && S.date < today()) { say('That day has already been. Pick another one.'); return; }
+      show(5, true);
+    } else if (step === 5) send(false);
+  });
+  $('skip').onclick = function () { send(true); };
+  function lock(on, label) { busy = on; $('next').disabled = on; $('next').textContent = label || 'Send'; $('back').hidden = on; drawFiles(); }
+
+  async function send(without) {
+    if (busy) return; say(''); $('skip').hidden = true;
+    var todo = without ? [] : files.filter(function (x) { return !x.url; });
+    lock(true, 'Sending…');
     if (todo.length) {
       var up; try { up = (await import('https://esm.sh/@vercel/blob@2.9.0/client')).upload; } catch (e) { up = null; }
       for (var i = 0; i < todo.length; i++) {
-        var x = todo[i]; x.bad = false;
-        $('go').textContent = 'Sending ' + (i + 1) + ' of ' + todo.length + '\u2026';
+        var x = todo[i]; x.bad = false; $('next').textContent = 'Sending ' + (i + 1) + ' of ' + todo.length + '…';
         try {
           if (!up) throw 0;
           x.url = (await up(FOLDER + x.f.name.replace(/[^\w.\-]+/g, '_'), x.f, {
@@ -197,43 +262,42 @@ input:focus,textarea:focus{outline:0;border-color:var(--blue)}
             onUploadProgress: function (e) { x.el.textContent = Math.round(e.percentage) + '%'; }
           })).url;
         } catch (e) { x.bad = true; }
-        draw();
+        drawFiles();
       }
       var bad = files.filter(function (x) { return x.bad; }).length;
-      if (bad) { lock(false, 'Try again'); $('skip').hidden = false; say((bad === 1 ? 'One file' : bad + ' files') + ' didn\u2019t send. Check your signal and try again.'); return; }
+      if (bad) { lock(false, 'Try again'); $('skip').hidden = false; say((bad === 1 ? 'One file' : bad + ' files') + ' didn’t send. Check your signal and try again.'); return; }
     }
-    var urls = files.filter(function (x) { return x.url; }).map(function (x) { return x.url; });
-    var missed = files.length > urls.length;
-    var data = { code: CODE, shop: val('shop'), what: $('what').value, why: val('why'), price: $('price').value, when: val('when'), date: $('date').value, ends: val('why') === 'On sale' ? $('ends').value : '', note: $('note').value, files: urls, media: missed ? 'Some didn\u2019t upload, ask for them' : $('later').checked ? 'Coming on WhatsApp' : 'None sent' };
-    if (TEST) data.test = true;
+    var urls = files.filter(function (x) { return x.url; }).map(function (x) { return x.url; }), missed = files.length > urls.length;
+    var d = { code: CODE, shop: S.shop, what: thing().slice(0, 300), products: S.items, why: S.why, price: S.price, when: S.when, date: S.date, ends: S.ends, note: S.note, files: urls, media: missed ? 'Some didn’t upload, ask for them' : S.later && !files.length ? 'Coming in the WhatsApp group' : 'None sent' };
+    if (TEST) d.test = true;
     try {
-      var r = await fetch('/api/shop-request', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      var r = await fetch('/api/shop-request', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
       if (!r.ok) throw 0;
-    } catch (e0) { try { await backup(data); } catch (e) { lock(false, 'Try again'); say('That didn\u2019t send. Everything you filled in is still here. Check your signal and try again.'); return; } }
-    finish(data, urls.length, missed);
+    } catch (e0) { try { await backup(d); } catch (e) { lock(false, 'Try again'); say('That didn’t send. Your answers are still here. Check your signal and try again.'); return; } }
+    lock(false); finish(d, urls.length, missed);
   }
   // If our own email fails, send it through Formspree like the other upload pages.
   async function backup(d) {
-    var fd = new FormData();
-    fd.append('_subject', (TEST ? 'TEST ' : '') + d.shop + ': push ' + d.what);
-    [['Shop', d.shop], ['Push', d.what], ['Why', d.why], ['Price or deal', d.price], ['When', { asap: 'As soon as possible', week: 'Some time this week', luke: 'Luke to pick the day' }[d.when] || d.date], ['Ends', d.ends], ['Photos', d.files.join('\n') || d.media], ['Also', d.note]].forEach(function (r) { if (r[1]) fd.append(r[0], r[1]); });
+    var fd = new FormData(); fd.append('_subject', (TEST ? 'TEST ' : '') + d.shop + ': push ' + d.what);
+    [['Shop', d.shop], ['Push', d.what], ['Products', d.products.map(function (p) { return p.url; }).join('\n')], ['Why', d.why], ['Price or deal', d.price], ['When', whenTxt(d)], ['Ends', d.ends && nice(d.ends)], ['Photos', d.files.join('\n') || d.media], ['Also', d.note]].forEach(function (r) { if (r[1]) fd.append(r[0], r[1]); });
     var r = await fetch('https://formspree.io/f/mjglroqj', { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
     if (!r.ok) throw 0;
   }
   function finish(d, n, missed) {
-    var nice = function (v) { return new Date(v + 'T00:00:00').toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' }); };
-    var rows = [['Shop', d.shop], ['Push', d.what], ['Price', d.price], ['When', { asap: 'As soon as possible', week: 'This week', luke: 'Luke will pick' }[d.when] || nice(d.date)], ['Ends', d.ends && nice(d.ends)], ['Photos', n ? n + ' sent' : '']];
-    $('sum').textContent = '';
-    rows.forEach(function (r) { if (!r[1]) return; var w = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = r[0]; b.textContent = r[1]; w.append(a, b); $('sum').append(w); });
-    $('doneTxt').textContent = missed || $('later').checked && !n ? 'Now send the photos on WhatsApp.' : 'He\u2019ll let you know when it\u2019s going up.';
+    var toCome = missed || (S.later && !n);
+    var photos = missed ? 'I’ll put them in here' : n ? n + ' sent to Luke' : S.later ? 'I’ll put them in here' : '';
+    var lines = ['*Push request: ' + d.shop + '*', d.what];
+    [['Why', d.why], ['Price', d.price], ['When', whenTxt(d)], ['Ends', d.ends && nice(d.ends)], ['Photos', photos], ['Also', d.note.trim()]].forEach(function (r) { if (r[1]) lines.push(r[0] + ': ' + r[1]); });
+    d.products.slice(0, 5).forEach(function (p) { lines.push(p.url); });
+    $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(lines.join('\n'));
+    $('doneTxt').textContent = 'WhatsApp opens with the message written. Choose the ' + (d.shop === GL ? 'Gymea Lily' : 'SportsGift') + ' group and press send.' + (toCome ? ' Then add your photos.' : '');
+    var dl = $('sum'); dl.textContent = '';
+    [['Push', d.what], ['Price', d.price], ['Why', d.why], ['When', whenTxt(d)], ['Ends', d.ends && nice(d.ends)], ['Photos', n ? n + ' sent' : '']].forEach(function (r) { if (!r[1]) return; var w = el('div'); w.append(el('dt', '', r[0]), el('dd', '', r[1])); dl.append(w); });
     try { localStorage.removeItem(KEY); } catch (e) {}
-    form.hidden = true; $('done').hidden = false; scrollTo(0, 0); $('done').focus({ preventScroll: true });
+    show(6, true);
   }
-  form.addEventListener('submit', function (e) { e.preventDefault(); send(false); });
-  $('skip').onclick = function () { send(true); };
-  $('again').onclick = function () { files = []; load(); lock(false); sync(); say(''); $('done').hidden = true; form.hidden = false; scrollTo(0, 0); };
-  $('date').min = $('ends').min = today();
-  load(); sync();
+  $('again').onclick = function () { reset(); history.pushState({ n: 1 }, ''); };
+  history.replaceState({ n: 1 }, ''); show(1);
 })();
 </script>
 </body>
