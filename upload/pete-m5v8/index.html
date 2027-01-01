@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>What do you want to push?</title>
+<meta property="og:title" content="What do you want to push?">
+<meta property="og:description" content="The Gymea Lily and SportsGift Trophies. Fill it in and Luke gets it straight away.">
+<link rel="icon" href="/Latitude_Marketing_Monogram_Navy.png">
+<link rel="apple-touch-icon" href="/Latitude_Marketing_Monogram_Navy.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
+<style>
+:root{--navy:#0E243F;--blue:#547EBC;--soft:#EAF0F8;--line:#C5CEDB;--muted:#51617A;--bad:#B3261E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito Sans',Arial,sans-serif;background:#fff;color:var(--navy);line-height:1.45;font-size:18px;-webkit-text-size-adjust:100%}
+.wrap{max-width:600px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+header{padding:28px 0 6px}
+h1{font-size:32px;line-height:1.12;font-weight:800;letter-spacing:-.01em}
+fieldset{border:0;padding:24px 0;border-bottom:1px solid #E3E8EF;min-width:0}
+legend,.q{display:block;font-weight:800;font-size:20px;line-height:1.25;padding:0;margin-bottom:12px}
+legend{float:left;width:100%}legend+*{clear:both}
+small{font-weight:600;font-size:16px;color:var(--muted)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts label{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:58px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;font-weight:700;font-size:17px;line-height:1.2;cursor:pointer}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.opts label:has(:checked){background:var(--navy);border-color:var(--navy);color:#fff}
+.opts label:has(:focus-visible),.add:has(:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+input[type=text],input[type=date],textarea{width:100%;font:inherit;font-size:18px;color:var(--navy);background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px;min-height:56px;-webkit-appearance:none;appearance:none}
+input[type=date]{text-align:left}input::-webkit-date-and-time-value{text-align:left}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:0;border-color:var(--blue)}
+::placeholder{color:#6B7A92;opacity:1}
+.sub{margin-top:14px}.sub .q{font-size:17px;margin-bottom:8px}
+.add{position:relative;display:flex;align-items:center;justify-content:center;min-height:62px;border:2px solid var(--blue);border-radius:12px;background:var(--soft);font-weight:800;cursor:pointer}
+.add input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.list{list-style:none;margin:10px 0 0}
+.list li{display:flex;align-items:center;gap:12px;padding:8px 0;font-size:16px}
+.list img,.list .v{width:52px;height:52px;border-radius:8px;object-fit:cover;background:var(--soft);flex:none;display:grid;place-items:center;font-size:13px;font-weight:800}
+.list .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list button{font:inherit;font-weight:700;color:var(--muted);background:none;border:0;padding:12px 4px;cursor:pointer;text-decoration:underline}
+.list .bad{color:var(--bad);font-weight:800}
+.or{display:flex;align-items:center;gap:12px;margin-top:14px;font-weight:600;min-height:44px;cursor:pointer}
+.or input{width:26px;height:26px;accent-color:var(--navy);flex:none}
+.end{padding:26px 0 44px}
+.btn{width:100%;min-height:64px;font:inherit;font-weight:800;font-size:20px;background:var(--navy);color:#fff;border:0;border-radius:14px;cursor:pointer}
+.btn[disabled]{opacity:.65}
+.btn.alt{background:#fff;color:var(--navy);border:2px solid var(--navy);margin-top:12px;font-size:18px;min-height:58px}
+.btn:focus-visible,.list button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.err{color:var(--bad);font-weight:700;margin-top:10px;clear:both}
+.end .err{margin:0 0 14px}
+#done{padding:56px 0 60px}
+#done h2{font-size:32px;line-height:1.12;font-weight:800;margin-bottom:12px}
+#done dl{margin:24px 0 28px;border-top:1px solid #E3E8EF}
+#done dl div{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid #E3E8EF}
+#done dt{width:92px;flex:none;color:var(--muted);font-weight:600}#done dd{min-width:0;overflow-wrap:anywhere;font-weight:700}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<form id="form" novalidate>
+<header><h1>What do you want to push?</h1></header>
+
+<fieldset id="f-shop"><legend>Which shop?</legend>
+<div class="opts">
+<label><input type="radio" name="shop" value="The Gymea Lily">The Gymea Lily</label>
+<label><input type="radio" name="shop" value="SportsGift Trophies">SportsGift Trophies</label>
+</div></fieldset>
+
+<fieldset id="f-what"><label class="q" for="what">What is it?</label>
+<input type="text" id="what" maxlength="300" placeholder="Avanti barware" autocomplete="off" enterkeyhint="done">
+<div class="sub"><label class="q" for="price">Price or deal <small>if there is one</small></label>
+<input type="text" id="price" maxlength="200" placeholder="From $14.95" autocomplete="off" enterkeyhint="done"></div></fieldset>
+
+<fieldset><legend>Why now?</legend>
+<div class="opts">
+<label><input type="radio" name="why" value="Lots of stock">Lots of stock</label>
+<label><input type="radio" name="why" value="New in">New in</label>
+<label><input type="radio" name="why" value="On sale">On sale</label>
+<label><input type="radio" name="why" value="Selling well">Selling well</label>
+<label><input type="radio" name="why" value="Event or occasion">Event or occasion</label>
+<label><input type="radio" name="why" value="Shop hours">Shop hours</label>
+</div></fieldset>
+
+<fieldset id="f-when"><legend>When should it go out?</legend>
+<div class="opts">
+<label><input type="radio" name="when" value="asap">As soon as possible</label>
+<label><input type="radio" name="when" value="week">This week</label>
+<label><input type="radio" name="when" value="date">Pick a day</label>
+<label><input type="radio" name="when" value="luke">Luke can pick</label>
+</div>
+<div class="sub" id="dateBox" hidden><label class="q" for="date">Which day?</label><input type="date" id="date"></div>
+<div class="sub" id="endsBox" hidden><label class="q" for="ends">When does the sale end? <small>if it does</small></label><input type="date" id="ends"></div>
+</fieldset>
+
+<fieldset><legend>Photos or video</legend>
+<label class="add"><span>Add photos or video</span><input type="file" id="files" multiple accept="image/*,video/*" aria-label="Add photos or video"></label>
+<ul class="list" id="list"></ul>
+<label class="or" id="laterRow"><input type="checkbox" id="later">I’ll send them on WhatsApp</label></fieldset>
+
+<fieldset><label class="q" for="note">Anything else? <small>optional</small></label>
+<textarea id="note" maxlength="2000"></textarea></fieldset>
+
+<div class="end">
+<p class="err" id="msg" role="alert" hidden></p>
+<button class="btn" id="go" type="submit">Send to Luke</button>
+<button class="btn alt" id="skip" type="button" hidden>Send without them</button>
+</div>
+</form>
+
+<section id="done" tabindex="-1" hidden>
+<h2>Sent to Luke.</h2>
+<p id="doneTxt"></p>
+<dl id="sum"></dl>
+<button class="btn" id="again" type="button">Send another one</button>
+</section>
+</div>
+
+<script>
+(function () {
+  var CODE = 'pete-m5v8', FOLDER = 'uploads/shop-requests/', KEY = 'shop-request', MAX = 200 * 1024 * 1024;
+  var TEST = /[?&]test=1/.test(location.search);
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('form'), files = [], busy = false;
+  var val = function (n) { var e = form.querySelector('[name=' + n + ']:checked'); return e ? e.value : ''; };
+
+  // Keep what he has typed if the phone closes the page.
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify({ shop: val('shop'), why: val('why'), when: val('when'), what: $('what').value, price: $('price').value, date: $('date').value, ends: $('ends').value, note: $('note').value, later: $('later').checked })); } catch (e) {}
+  }
+  function load() {
+    var d; try { d = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { d = {}; }
+    ['shop', 'why', 'when'].forEach(function (n) { form.querySelectorAll('[name=' + n + ']').forEach(function (r) { r.checked = r.value === d[n]; }); });
+    ['what', 'price', 'date', 'ends', 'note'].forEach(function (n) { $(n).value = d[n] || ''; });
+    $('later').checked = !!d.later;
+  }
+  function sync() {
+    $('dateBox').hidden = val('when') !== 'date';
+    $('endsBox').hidden = val('why') !== 'On sale';
+    $('laterRow').hidden = files.length > 0;
+  }
+  function today() { var d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); }
+
+  function draw() {
+    var ul = $('list'); ul.textContent = '';
+    files.forEach(function (x, i) {
+      var li = document.createElement('li'), t;
+      if (/^image\//.test(x.f.type) && !/hei[cf]/i.test(x.f.type)) { t = document.createElement('img'); t.alt = ''; t.src = x.src = x.src || URL.createObjectURL(x.f); }
+      else { t = document.createElement('span'); t.className = 'v'; t.textContent = /^video\//.test(x.f.type) ? 'Video' : 'Photo'; }
+      var n = document.createElement('span'); n.className = 'n' + (x.bad ? ' bad' : ''); n.textContent = x.bad ? 'Didn\u2019t send' : x.url ? 'Ready' : x.f.name; x.el = n;
+      li.append(t, n);
+      if (!busy) { var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Remove'; b.setAttribute('aria-label', 'Remove ' + x.f.name); b.onclick = function () { files.splice(i, 1); draw(); sync(); }; li.append(b); }
+      ul.append(li);
+    });
+  }
+  function fieldErr(id, text) {
+    var f = $(id), p = document.createElement('p'); p.className = 'err'; p.setAttribute('role', 'alert'); p.textContent = text; f.append(p);
+    return f;
+  }
+  function say(text) { $('msg').textContent = text; $('msg').hidden = !text; }
+  function lock(on, label) { busy = on; $('go').disabled = on; $('go').textContent = label || 'Send to Luke'; draw(); }
+
+  $('files').addEventListener('change', function () {
+    var big = 0;
+    [].forEach.call(this.files, function (f) { if (f.size > MAX) big++; else files.push({ f: f }); });
+    this.value = ''; $('skip').hidden = true;
+    say(big ? 'That video is too big to send here. Send it on WhatsApp instead.' : '');
+    draw(); sync();
+  });
+  form.addEventListener('input', function (e) { var fs = e.target.closest('fieldset'), p = fs && fs.querySelector('.err'); if (p) p.remove(); save(); sync(); });
+
+  async function send(withoutFailed) {
+    if (busy) return;
+    form.querySelectorAll('fieldset .err').forEach(function (p) { p.remove(); });
+    say('');
+    var first, hit = function (f) { first = first || f; };
+    if (!val('shop')) hit(fieldErr('f-shop', 'Pick a shop.'));
+    if (!$('what').value.trim()) hit(fieldErr('f-what', 'Tell Luke what it is.'));
+    if (!val('when')) hit(fieldErr('f-when', 'Pick when it should go out.'));
+    else if (val('when') === 'date' && !$('date').value) hit(fieldErr('f-when', 'Pick the day.'));
+    else if (val('when') === 'date' && $('date').value < today()) hit(fieldErr('f-when', 'That day has already been. Pick another one.'));
+    if (first) { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+
+    $('skip').hidden = true;
+    var todo = withoutFailed ? [] : files.filter(function (x) { return !x.url; });
+    lock(true, 'Sending\u2026');
+    if (todo.length) {
+      var up; try { up = (await import('https://esm.sh/@vercel/blob@2.9.0/client')).upload; } catch (e) { up = null; }
+      for (var i = 0; i < todo.length; i++) {
+        var x = todo[i]; x.bad = false;
+        $('go').textContent = 'Sending ' + (i + 1) + ' of ' + todo.length + '\u2026';
+        try {
+          if (!up) throw 0;
+          x.url = (await up(FOLDER + x.f.name.replace(/[^\w.\-]+/g, '_'), x.f, {
+            access: 'public', handleUploadUrl: '/api/upload', clientPayload: JSON.stringify({ code: CODE }), multipart: x.f.size > 2e7,
+            onUploadProgress: function (e) { x.el.textContent = Math.round(e.percentage) + '%'; }
+          })).url;
+        } catch (e) { x.bad = true; }
+        draw();
+      }
+      var bad = files.filter(function (x) { return x.bad; }).length;
+      if (bad) { lock(false, 'Try again'); $('skip').hidden = false; say((bad === 1 ? 'One file' : bad + ' files') + ' didn\u2019t send. Check your signal and try again.'); return; }
+    }
+    var urls = files.filter(function (x) { return x.url; }).map(function (x) { return x.url; });
+    var missed = files.length > urls.length;
+    var data = { code: CODE, shop: val('shop'), what: $('what').value, why: val('why'), price: $('price').value, when: val('when'), date: $('date').value, ends: val('why') === 'On sale' ? $('ends').value : '', note: $('note').value, files: urls, media: missed ? 'Some didn\u2019t upload, ask for them' : $('later').checked ? 'Coming on WhatsApp' : 'None sent' };
+    if (TEST) data.test = true;
+    try {
+      var r = await fetch('/api/shop-request', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      if (!r.ok) throw 0;
+    } catch (e) { lock(false, 'Try again'); say('That didn\u2019t send. Everything you filled in is still here. Check your signal and try again.'); return; }
+    finish(data, urls.length, missed);
+  }
+  function finish(d, n, missed) {
+    var nice = function (v) { return new Date(v + 'T00:00:00').toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' }); };
+    var rows = [['Shop', d.shop], ['Push', d.what], ['Price', d.price], ['When', { asap: 'As soon as possible', week: 'This week', luke: 'Luke will pick' }[d.when] || nice(d.date)], ['Ends', d.ends && nice(d.ends)], ['Photos', n ? n + ' sent' : '']];
+    $('sum').textContent = '';
+    rows.forEach(function (r) { if (!r[1]) return; var w = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = r[0]; b.textContent = r[1]; w.append(a, b); $('sum').append(w); });
+    $('doneTxt').textContent = missed || $('later').checked && !n ? 'Now send the photos on WhatsApp.' : 'He\u2019ll let you know when it\u2019s going up.';
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    form.hidden = true; $('done').hidden = false; scrollTo(0, 0); $('done').focus({ preventScroll: true });
+  }
+  form.addEventListener('submit', function (e) { e.preventDefault(); send(false); });
+  $('skip').onclick = function () { send(true); };
+  $('again').onclick = function () { files = []; load(); lock(false); sync(); say(''); $('done').hidden = true; form.hidden = false; scrollTo(0, 0); };
+  $('date').min = $('ends').min = today();
+  load(); sync();
+})();
+</script>
+</body>
+</html>

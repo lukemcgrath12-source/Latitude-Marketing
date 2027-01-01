@@ -1,0 +1,58 @@
+// Emails Luke a "push this" request from The Gymea Lily or SportsGift Trophies (page: /upload/pete-m5v8).
+// Photos and videos are uploaded first through /api/upload, so this only receives their links.
+// Needs RESEND_API_KEY in Vercel env vars.
+const CODE = 'pete-m5v8';
+const SHOPS = ['The Gymea Lily', 'SportsGift Trophies'];
+const WHEN = { asap: 'As soon as possible', week: 'Some time this week', luke: 'Luke to pick the day' };
+const esc = (v) => String(v || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const cut = (v, n) => String(v || '').trim().slice(0, n);
+const day = (v) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v || '')) return '';
+  const d = new Date(v + 'T00:00:00Z');
+  return isNaN(d) ? '' : d.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+};
+const okFile = (u) => {
+  try { const x = new URL(u); return x.protocol === 'https:' && /\.public\.blob\.vercel-storage\.com$/.test(x.hostname) && x.pathname.startsWith('/uploads/shop-requests/'); } catch (_) { return false; }
+};
+
+module.exports = async (req, res) => {
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+  let b = req.body;
+  if (typeof b === 'string') { try { b = JSON.parse(b); } catch (_) { b = {}; } }
+  b = b || {};
+  const what = cut(b.what, 300);
+  if (b.code !== CODE || !SHOPS.includes(b.shop) || !what) return res.status(400).json({ error: 'Something is missing' });
+
+  const when = b.when === 'date' ? day(b.date) : WHEN[b.when];
+  if (!when) return res.status(400).json({ error: 'Pick when it should go out' });
+  const files = (Array.isArray(b.files) ? b.files : []).filter(okFile).slice(0, 40);
+  const rows = [
+    ['Push', what], ['Why', cut(b.why, 60)], ['Price or deal', cut(b.price, 200)], ['When', when],
+    ['Ends', day(b.ends)], ['Photos', files.length ? `${files.length} below${/^Some/.test(b.media || '') ? '. ' + cut(b.media, 80) : ''}` : cut(b.media, 80)], ['Also', cut(b.note, 2000)],
+  ].filter((r) => r[1]);
+
+  const name = (u) => decodeURIComponent(new URL(u).pathname.split('/').pop());
+  const thumbs = files.map((u) => /\.(jpe?g|png|webp|gif)$/i.test(new URL(u).pathname)
+    ? `<a href="${esc(u)}"><img src="${esc(u)}" width="240" alt="" style="display:block;width:240px;max-width:100%;border-radius:10px;border:0;margin:0 0 10px;"></a>`
+    : `<p style="margin:0 0 10px;font:15px Arial;"><a href="${esc(u)}" style="color:#547EBC;">${esc(name(u))}</a></p>`).join('');
+  const html = `<div style="background:#F3F3F4;padding:20px 12px;"><div style="max-width:560px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;">
+<div style="background:#0E243F;padding:18px 24px;color:#fff;font:700 17px Arial;">${esc(b.shop)}</div>
+<div style="padding:22px 24px;"><table style="border-collapse:collapse;width:100%;margin-bottom:16px;">${rows.map(([k, v]) => `<tr><td style="padding:8px 14px 8px 0;font:600 13px Arial;color:#5b6577;vertical-align:top;white-space:nowrap;">${k}</td><td style="padding:8px 0;font:16px/1.5 Arial;color:#0E243F;">${esc(v).replace(/\n/g, '<br>')}</td></tr>`).join('')}</table>${thumbs}</div></div></div>`;
+  const text = [b.shop, ...rows.map(([k, v]) => `${k}: ${v}`), ...files].join('\n');
+
+  try {
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: 'Shop requests <leads@latitudemarketing.au>', to: ['info@latitudemarketing.au'],
+        subject: `${b.test === true ? 'TEST ' : ''}${b.shop}: push ${what.replace(/\s+/g, ' ')}`.slice(0, 120), html, text,
+      }),
+    });
+    if (!r.ok) { console.error('shop-request', r.status, (await r.text()).slice(0, 300)); return res.status(502).json({ error: 'Email did not send' }); }
+    return res.status(200).json({ ok: true });
+  } catch (e) {
+    console.error('shop-request', e && e.message);
+    return res.status(502).json({ error: 'Email did not send' });
+  }
+};
