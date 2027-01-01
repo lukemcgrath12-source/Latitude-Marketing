@@ -28,7 +28,7 @@
 
   /* Screens. The phone's own back button works too. */
   function show(n, push) {
-    step = n; say('');
+    step = n; say(''); $('form').className = 'app' + (n ? '' : ' home') + (!n && C.shops ? ' two' : '');
     document.querySelectorAll('[data-step]').forEach(function (s) { s.hidden = s.dataset.step !== at(); });
     var logo = TRADE ? C.logo : n > 1 && C.shops[S.shop]; $('chip').hidden = !logo; if (logo) { $('chipImg').src = logo; $('chipImg').alt = S.shop; }
     $('title').textContent = TITLE[at()] || (C.group ? 'One more tap to send it' : 'Done. Luke’s got it.');
@@ -55,46 +55,66 @@
   function mine(x) { return !x.shop || x.shop === tab; }
   function short(v) { return new Date(v + 'T00:00:00').toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', ''); }
   function state(p) { return p.status === 'booked' && !p.end && p.date < today() ? 'posted' : p.status; }
+  function stamp(p) { return short(p.date) + (p.end ? ' to ' + short(p.end) : p.time ? ', ' + p.time : ''); }
+  function shot(p) { var i = el('img'); i.src = p.img; i.alt = ''; return i; }
+
+  /* One post, full size */
+  function post(all, i) {
+    var p = all[i], st = state(p), box = $('shIn'), h = el('h2', '', p.title); box.textContent = ''; h.id = 'shT'; h.tabIndex = -1;
+    if (p.img) box.append(shot(p));
+    box.append(el('span', 'st ' + st, st === 'need' ? p.need : ST[st]), h, el('p', '', p.text || ''));
+    if (p.on && p.on.length) box.append(el('p', 'on', (p.kind ? p.kind + ' on ' : 'Goes on ') + p.on.join(' and ')));
+    $('shN').textContent = stamp(p);
+    $('shP').disabled = i === 0; $('shF').disabled = i === all.length - 1;
+    $('shP').onclick = function () { post(all, i - 1); }; $('shF').onclick = function () { post(all, i + 1); };
+    if (!$('sheet').open) $('sheet').showModal(); $('sheet').scrollTop = 0; h.focus({ preventScroll: true });
+  }
+  $('shX').onclick = function () { $('sheet').close(); };
+  $('sheet').onclick = function (e) { if (e.target === this) this.close(); };
+
   function home() {
+    var all = CAL.posts.filter(mine), view = function (p) { return function () { post(all, all.indexOf(p)); }; };
     var tabs = $('tabs'); tabs.hidden = !C.shops; tabs.textContent = '';
     if (C.shops) Object.keys(C.shops).forEach(function (s) { var b = el('button', '', s); b.type = 'button'; b.setAttribute('aria-pressed', s === tab); b.onclick = function () { tab = s; home(); }; tabs.append(b); });
-    var all = CAL.posts.filter(mine), months = all.map(function (p) { return p.date.slice(0, 7); }).concat(today().slice(0, 7)).sort();
+
+    var coming = all.filter(function (p) { return (p.end || p.date) >= today() && state(p) !== 'posted'; }), first = coming[0], up = $('nextUp');
+    up.hidden = !first; $('none').hidden = !!first || !CAL.updated; up.textContent = '';
+    if (first) { var cap = el('span', 'cap'); cap.append(el('span', '', 'Next up: ' + stamp(first)), el('b', '', first.title)); if (first.img) up.append(shot(first)); up.append(cap); up.onclick = view(first); }
+
+    var ul = $('needs'), ok = coming.filter(function (p) { return p.status === 'ok'; }), need = coming.filter(function (p) { return p.status === 'need'; }); ul.textContent = '';
+    var ask = function (t, sub, fn) { var li = el('li'), b = el('button', 'go'), s = el('span', '', t); b.type = 'button'; s.append(el('small', '', sub)); b.append(s); b.onclick = fn; li.append(b); ul.append(li); };
+    if (ok.length) ask('Your OK on ' + (ok.length === 1 ? 'one post' : ok.length + ' posts'), 'First one goes out ' + short(ok[0].date), view(ok[0]));
+    need.forEach(function (p) { ask(p.need, p.title + ', ' + short(p.date), view(p)); });
+    $('needBox').hidden = !ul.children.length;
+
+    var months = all.map(function (p) { return p.date.slice(0, 7); }).concat(today().slice(0, 7)).sort();
     if (month < months[0]) month = months[0]; if (month > months[months.length - 1]) month = months[months.length - 1];
     var y = +month.slice(0, 4), m = +month.slice(5) - 1, list = all.filter(function (p) { return p.date.slice(0, 7) === month; });
     $('mName').textContent = new Date(y, m, 1).toLocaleDateString('en-AU', { month: 'long', year: 'numeric' });
-    $('mPrev').disabled = month <= months[0]; $('mNext').disabled = month >= months[months.length - 1];
+    $('mPrev').disabled = month <= months[0]; $('mNext').disabled = month >= months[months.length - 1]; $('mPrev').parentNode.hidden = months[0] === months[months.length - 1];
     var go = function (n) { return function () { var d = new Date(y, m + n, 1); month = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2); home(); }; };
     $('mPrev').onclick = go(-1); $('mNext').onclick = go(1);
-    var grid = $('grid'); grid.textContent = ''; ['M', 'T', 'W', 'T', 'F', 'S', 'S'].forEach(function (d) { grid.append(el('b', '', d)); });
-    for (var i = (new Date(y, m, 1).getDay() + 6) % 7; i > 0; i--) grid.append(el('span'));
+    var grid = $('grid'), flag = false; grid.textContent = ''; ['M', 'T', 'W', 'T', 'F', 'S', 'S'].forEach(function (d) { grid.append(el('b', '', d)); });
+    for (var i = (new Date(y, m, 1).getDay() + 6) % 7; i > 0; i--) grid.append(el('span', 'day blank'));
     for (var day = 1, n = new Date(y, m + 1, 0).getDate(); day <= n; day++) (function (v) {
       var on = list.filter(function (p) { return p.date === v; }), c;
       if (on.length) {
-        var st = on.map(state), top = st.filter(function (s) { return s === 'need' || s === 'ok'; })[0] || st[0];
-        c = el('button', top, day); c.type = 'button'; c.setAttribute('aria-label', nice(v) + ': ' + on.map(function (p) { return p.title; }).join(', '));
-        c.onclick = function () { var d = document.querySelector('[data-date="' + v + '"]'); d.open = true; d.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
-      } else c = el('span', '', day);
-      if (v === today()) c.classList.add('now'); grid.append(c);
+        var wait = on.filter(function (p) { return p.status === 'need' || p.status === 'ok'; })[0], face = on.filter(function (p) { return p.img; })[0];
+        if (wait) flag = true;
+        c = el('button', 'day on ' + state(wait || on[0])); c.type = 'button'; c.setAttribute('aria-label', nice(v) + ': ' + on.map(function (p) { return p.title; }).join(', '));
+        c.append(face ? shot(face) : el('i', '', on[0].kind || 'Post')); c.onclick = view(on[0]);
+      } else c = el('span', 'day');
+      c.append(el('em', '', day)); if (v === today()) c.classList.add('now'); grid.append(c);
     })(month + '-' + ('0' + day).slice(-2));
-    var ul = $('posts'); ul.textContent = '';
-    list.forEach(function (p) {
-      var li = el('li'), d = el('details'), s = el('summary'), t = el('span'), b = el('div', 'body'), th, st = state(p);
-      d.dataset.date = p.date;
-      if (p.img) { th = el('img', 'th'); th.src = p.img; th.alt = ''; th.loading = 'lazy'; } else th = el('span', 'th no', p.kind || 'Post');
-      t.append(el('span', 'd', short(p.date) + (p.end ? ' to ' + short(p.end) : p.time ? ', ' + p.time : '')), el('span', 'n', p.title), el('span', 'st ' + st, p.need && st === 'need' ? p.need : ST[st]));
-      s.append(th, t); d.append(s);
-      if (p.img) { var big = el('img'); big.src = p.img; big.alt = ''; big.loading = 'lazy'; b.append(big); }
-      b.append(p.text || ''); if (p.on && p.on.length) b.append(el('span', 'on', (p.kind ? p.kind + ' on ' : 'Goes on ') + p.on.join(' and ')));
-      d.append(b); li.append(d); ul.append(li);
-    });
-    $('none').hidden = all.some(function (p) { return p.date >= today() && state(p) !== 'posted'; });
-    var box = $('ideas'), ideas = CAL.ideas.filter(mine); box.textContent = ''; $('ideasT').hidden = !ideas.length;
+    var key = $('key'); key.textContent = ''; if (flag) key.append(el('li', '', 'Waiting on you')); if (month === today().slice(0, 7)) key.append(el('li', 'k2', 'Today'));
+
+    var box = $('ideas'), ideas = CAL.ideas.filter(mine); box.textContent = ''; $('ideasBox').hidden = !ideas.length;
     ideas.forEach(function (x) {
       var b = el('button', 'idea'), t = el('span'); b.type = 'button'; t.append(el('b', '', x.title), x.ask); b.append(t, el('i', '', 'Use it'));
       b.onclick = function () { S = fresh(); S.shop = x.shop || C.name; S.why = x.why; S.what = x.what; ['price', 'ends', 'date', 'note'].forEach(function (k) { $(k).value = ''; }); $('what').value = x.what; $('later').checked = false; files = []; save(); show(STEPS.indexOf('what') + 1, true); };
       box.append(b);
     });
-    $('upd').textContent = CAL.updated ? 'Calendar last updated ' + nice(CAL.updated) + '.' : '';
+    $('upd').textContent = CAL.updated ? 'Last updated ' + nice(CAL.updated) + '.' : '';
   }
 
   function draw() {

@@ -25,10 +25,13 @@
 <main>
 <section data-step="home">
 <div class="tabs" id="tabs" hidden></div>
-<div class="month" id="month"><div class="mhead"><button type="button" id="mPrev" aria-label="Month before"></button><h2 id="mName"></h2><button type="button" id="mNext" aria-label="Next month"></button></div><div class="grid" id="grid"></div></div>
-<ul class="posts" id="posts"></ul>
-<p class="quiet" id="none" hidden>Nothing booked in yet. Pick an idea below and we’ll get it in.</p>
-<h2 id="ideasT" hidden>Ideas for you</h2><div class="ideas" id="ideas"></div>
+<button class="next" id="nextUp" type="button" hidden></button>
+<div class="empty" id="none" hidden><b>Nothing booked in yet</b>Pick an idea below and we’ll get it in.</div>
+<div id="needBox" hidden><h2>We need from you</h2><ul class="needs" id="needs"></ul></div>
+<div class="mhead"><h2 id="mName"></h2><span><button type="button" id="mPrev" aria-label="Month before"></button><button type="button" id="mNext" aria-label="Next month"></button></span></div>
+<div class="grid" id="grid"></div>
+<ul class="key" id="key"></ul>
+<div id="ideasBox" hidden><h2>Ideas for you</h2><div class="ideas" id="ideas"></div></div>
 <p class="quiet" id="upd"></p>
 </section>
 
@@ -64,6 +67,8 @@
 <button class="btn line" id="again" type="button" hidden>Push something else</button>
 </div>
 </form>
+<dialog class="sheet" id="sheet" aria-labelledby="shT"><div class="shbar"><span id="shN"></span><button type="button" id="shX">Close</button></div>
+<div class="shin" id="shIn"></div><div class="shnav"><button type="button" id="shP">Earlier</button><button type="button" id="shF">Later</button></div></dialog>
 <script>window.REQUEST = {"code": "lps-v9c4", "name": "LPS Plumbing Group", "group": false, "eg": "Bathroom rough-in", "logo": "/request/lps-v9c4/logo.png"};</script>
 <script src="/request/form.js"></script>
 </body>
