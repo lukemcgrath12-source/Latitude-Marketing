@@ -2,7 +2,7 @@
 // The password lives in the Vercel environment variable CRM_PASSWORD (never in this repo).
 // If the variable is missing, the page stays locked.
 // Visitors get a normal login page, because in-app browsers often never show the browser's own password pop-up.
-export const config = { matcher: ['/crm', '/crm/:path*', '/api/crm'] };
+export const config = { matcher: ['/crm', '/crm/:path*', '/api/crm', '/api/hub-admin'] };
 
 const COOKIE = 'lm_crm';
 const DAYS = 30;

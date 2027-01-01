@@ -47,9 +47,14 @@ for bid, (code, shop) in BRANDS.items():
             posts.append(old); notes.append(f'{name}: added {d} {title}')
         elif (old['date'], old.get('time'), old['status']) != (d, time, st): notes.append(f"{name}: {old['title']} now {d} {time}, {st}")
         img = next((m for m in p.get('media') or [] if re.search(r'\.(jpe?g|png|webp)$', m, re.I)), None)
+        new, media = old.get('mid') != p['id'], [m for m in p.get('media') or [] if re.search(r'\.(jpe?g|png|webp|mp4|mov)$', m, re.I)]
         old.update(mid=p['id'], date=d, time=time, status=st, text=p['text'].strip(), on=sorted({NET.get(x['network'].lower(), x['network'].title()) for x in p['providers']}))
         old.pop('need', None)
-        if img and not old.get('img'): old['img'] = img
+        # Once booked, show exactly what Metricool will post
+        if new or not old.get('img'):
+            if img: old['img'] = img
+            old.pop('posters', None); old.pop('media', None)
+            if len(media) > 1 or (media and not img): old['media'] = media
         if 'REEL' in kinds: old['kind'] = 'Reel'
         seen.add(p['id'])
     def keep(x):

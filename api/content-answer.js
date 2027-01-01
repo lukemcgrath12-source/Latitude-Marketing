@@ -1,14 +1,7 @@
 // A client's answer on a post in their calendar (/request/<code>): happy, done, or change it.
-// GET ?code= returns the latest answer for each post. POST saves one and emails Luke.
-// Answers live in Blob storage as answers/<code>/<post>/<time>-<answer>.json. Needs BLOB_READ_WRITE_TOKEN and RESEND_API_KEY.
-const { put, list } = require('@vercel/blob');
-const CALS = {
-  'pete-m5v8': () => require('../request/pete-m5v8/calendar.json'),
-  'repair-k8d5': () => require('../request/repair-k8d5/calendar.json'),
-  'nla-t6w2': () => require('../request/nla-t6w2/calendar.json'),
-  'gr-h3x7': () => require('../request/gr-h3x7/calendar.json'),
-  'lps-v9c4': () => require('../request/lps-v9c4/calendar.json'),
-};
+// GET ?code= returns what the page shows: the latest answer on each post, and their requests with a status.
+// POST saves an answer and emails Luke. Needs BLOB_READ_WRITE_TOKEN and RESEND_API_KEY.
+const { CLIENTS, has, add, read, sum } = require('./_hub');
 const SAID = { ok: 'Happy with it', done: 'Done', change: 'Wants a change' };
 const esc = (v) => String(v || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const day = (v) => new Date(v + 'T00:00:00Z').toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
@@ -18,35 +11,28 @@ module.exports = async (req, res) => {
   let b = req.method === 'GET' ? req.query || {} : req.body;
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch (_) { b = {}; } }
   b = b || {};
-  if (!Object.hasOwn(CALS, b.code)) return res.status(400).json({ error: 'Unknown page' });
-  const test = b.test === true || b.test === '1', root = `${test ? 'answers-test' : 'answers'}/${b.code}/`;
+  if (!has(b.code)) return res.status(400).json({ error: 'Unknown page' });
+  const test = b.test === true || b.test === '1';
 
   if (req.method === 'GET') {
     try {
-      const out = {}; let cursor;
-      do {
-        const r = await list({ prefix: root, cursor, limit: 1000 });
-        for (const x of r.blobs) {
-          const m = x.pathname.slice(root.length).match(/^([a-z0-9-]+)\/(\d{13})-(ok|done|change)\.json$/);
-          if (m && (!out[m[1]] || out[m[1]].at < +m[2])) out[m[1]] = { a: m[3], at: +m[2] };
-        }
-        cursor = r.hasMore ? r.cursor : undefined;
-      } while (cursor);
-      return res.status(200).json({ answers: out });
+      const d = sum(await read(b.code, test)), answers = {};
+      // A change that Luke has dealt with goes back to waiting on them.
+      for (const [k, x] of Object.entries(d.answers)) if (!(x.a === 'change' && x.handled)) answers[k] = { a: x.a, at: x.at };
+      const requests = d.requests.filter((r) => Date.now() - r.at < 60 * 864e5).slice(0, 12).map(({ id, at, shop, what, type, status, reply }) => ({ id, at, shop, what, type, status, reply }));
+      return res.status(200).json({ answers, requests });
     } catch (e) { console.error('content-answer list', e && e.message); return res.status(502).json({ error: 'Could not load answers' }); }
   }
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
-  const post = CALS[b.code]().posts.find((p) => p.id === b.id);
+  const post = CLIENTS[b.code].cal().posts.find((p) => p.id === b.id);
   const note = String(b.note || '').trim().slice(0, 2000);
   if (!post || !Object.hasOwn(SAID, b.answer) || (b.answer === 'change' && !note)) return res.status(400).json({ error: 'Something is missing' });
   const files = (Array.isArray(b.files) ? b.files : []).filter((u) => {
     try { const x = new URL(u); return x.protocol === 'https:' && /\.public\.blob\.vercel-storage\.com$/.test(x.hostname) && x.pathname.startsWith(`/uploads/requests/${b.code}/`); } catch (_) { return false; }
   }).slice(0, 20);
-  const at = Date.now();
-  try {
-    await put(`${root}${post.id}/${at}-${b.answer}.json`, JSON.stringify({ post: post.title, answer: b.answer }), { access: 'public', addRandomSuffix: false, contentType: 'application/json' });
-  } catch (e) { console.error('content-answer save', e && e.message); return res.status(502).json({ error: 'Did not save' }); }
+  let at;
+  try { at = (await add(b.code, test, { kind: 'answer', post: post.id, title: post.title, a: b.answer, note, files })).at; } catch (e) { console.error('content-answer save', e && e.message); return res.status(502).json({ error: 'Did not save' }); }
 
   const who = post.shop || String(b.name || '').slice(0, 60), said = SAID[b.answer];
   const rows = [['Post', post.title], ['Goes out', day(post.date) + (post.time ? ', ' + post.time : '')], ['Answer', said], ['We asked', post.need], ['They said', note], ['Files', files.length ? String(files.length) : '']].filter((r) => r[1]);

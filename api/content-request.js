@@ -1,13 +1,7 @@
 // Emails Luke a content request from a client's page (/request/<code>).
 // Photos and videos are uploaded first through /api/upload, so this only receives their links.
 // Needs RESEND_API_KEY in Vercel env vars.
-const CLIENTS = {
-  'pete-m5v8': ['The Gymea Lily', 'SportsGift Trophies'],
-  'repair-k8d5': ['REPAIR HVAC SERVICES'],
-  'nla-t6w2': ['New Life Air'],
-  'gr-h3x7': ['GR Plumbing Maintenance'],
-  'lps-v9c4': ['LPS Plumbing Group'],
-};
+const { CLIENTS, has, add } = require('./_hub');
 const WHEN = { asap: 'As soon as possible', week: 'Some time this week', luke: 'Luke to pick the day' };
 const esc = (v) => String(v || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const cut = (v, n) => String(v || '').trim().slice(0, n);
@@ -29,7 +23,7 @@ module.exports = async (req, res) => {
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch (_) { b = {}; } }
   b = b || {};
   const what = cut(b.what, 300);
-  if (!Object.hasOwn(CLIENTS, b.code) || !CLIENTS[b.code].includes(b.shop) || !what) return res.status(400).json({ error: 'Something is missing' });
+  if (!has(b.code) || !CLIENTS[b.code].names.includes(b.shop) || !what) return res.status(400).json({ error: 'Something is missing' });
 
   const when = b.when === 'date' ? day(b.date) : WHEN[b.when];
   if (!when) return res.status(400).json({ error: 'Pick when it should go out' });
@@ -50,6 +44,13 @@ module.exports = async (req, res) => {
 <div style="padding:22px 24px;"><table style="border-collapse:collapse;width:100%;margin-bottom:16px;">${rows.map(([k, v]) => `<tr><td style="padding:8px 14px 8px 0;font:600 13px Arial;color:#5b6577;vertical-align:top;white-space:nowrap;">${k}</td><td style="padding:8px 0;font:16px/1.5 Arial;color:#0E243F;">${esc(v).replace(/\n/g, '<br>')}</td></tr>`).join('')}</table>${items}${thumbs}</div></div></div>`;
   const text = [b.shop, ...rows.map(([k, v]) => `${k}: ${v}`), ...products.map((p) => p.url), ...files].join('\n');
 
+  // Keep a copy, so they can see where it's up to. If this fails the email still goes.
+  let saved = false;
+  try {
+    await add(b.code, b.test === true, { kind: 'request', shop: b.shop, what, type: cut(b.why, 60), when, suburb: b.job ? cut(b.price, 200) : undefined, price: b.job ? undefined : cut(b.price, 200) || undefined, note: cut(b.note, 2000) || undefined, files, links: products.map((p) => p.url) });
+    saved = true;
+  } catch (e) { console.error('content-request save', e && e.message); }
+
   try {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -59,10 +60,10 @@ module.exports = async (req, res) => {
         subject: `${b.test === true ? 'TEST ' : ''}${b.shop}${b.trade ? ': post' : ': push'} ${what.replace(/\s+/g, ' ')}`.slice(0, 120), html, text,
       }),
     });
-    if (!r.ok) { console.error('content-request', r.status, (await r.text()).slice(0, 300)); return res.status(502).json({ error: 'Email did not send' }); }
-    return res.status(200).json({ ok: true });
+    if (!r.ok) { console.error('content-request', r.status, (await r.text()).slice(0, 300)); return res.status(saved ? 200 : 502).json(saved ? { ok: true, emailed: false } : { error: 'Email did not send' }); }
+    return res.status(200).json({ ok: true, emailed: true });
   } catch (e) {
     console.error('content-request', e && e.message);
-    return res.status(502).json({ error: 'Email did not send' });
+    return res.status(saved ? 200 : 502).json(saved ? { ok: true, emailed: false } : { error: 'Email did not send' });
   }
 };

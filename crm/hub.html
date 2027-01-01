@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Latitude Hub, your view</title>
+<link rel="icon" href="/Latitude_Marketing_Monogram_Navy.png">
+<link rel="apple-touch-icon" href="/request/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&display=swap">
+<style>
+:root{--ink:#0E243F;--muted:#51617A;--hair:#DDE2E9;--blue:#33608F}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.4 'Avenir Next','Nunito Sans','Segoe UI',Arial,sans-serif;background:#F3F3F4;color:var(--ink);-webkit-text-size-adjust:100%}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+header{background:var(--ink);color:#fff;padding:max(18px,env(safe-area-inset-top)) 20px 26px}
+.in{max-width:880px;margin:0 auto}
+.bar{display:flex;justify-content:space-between;align-items:center;min-height:44px}.bar img{height:38px}.bar a{color:#fff;font-weight:600;text-decoration:none;padding:12px 0 12px 20px}
+h1{font-size:30px;font-weight:700;line-height:1.15;margin-top:18px}
+header p{color:#C9D6EA;font-weight:500;margin-top:4px}
+main{max-width:920px;margin:0 auto;padding:26px 20px 60px}
+h2{font-size:21px;font-weight:700;margin:34px 0 12px}h2:first-child{margin-top:0}
+.card{background:#fff;border-radius:16px;padding:18px;margin-bottom:10px}
+.card .top{display:flex;justify-content:space-between;gap:14px;font-size:15px;color:var(--muted);font-weight:500}
+.tag{font-weight:600;color:var(--blue);white-space:nowrap}.tag.chg{color:#8A4B00}.tag.yes{color:#0B5A31}
+.card h3{font-size:18px;font-weight:700;line-height:1.25;margin:3px 0 0;overflow-wrap:anywhere}
+.card p{margin-top:8px;white-space:pre-line;overflow-wrap:anywhere}
+.facts{color:var(--muted);font-size:15px}
+.files{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.files a{display:block;width:76px;height:76px;border-radius:10px;overflow:hidden;background:#E8EEF7;color:var(--ink);font-size:13px;font-weight:600;display:grid;place-items:center;text-decoration:none}.files img{width:100%;height:100%;object-fit:cover}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#E9EBEF;border-radius:12px;padding:4px;margin-top:14px}
+.seg button{border:0;background:none;border-radius:9px;min-height:44px;font-weight:600;font-size:15px;line-height:1.15;padding:4px}
+.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+.say{display:flex;gap:8px;margin-top:10px}.say input{flex:1;min-width:0;border:2px solid #C5CEDB;border-radius:12px;padding:0 14px;min-height:48px;font-size:16px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;border:2px solid #C5CEDB;background:#fff;font-weight:600;padding:0 18px;text-decoration:none;color:var(--ink)}
+.b.p{background:var(--ink);border-color:var(--ink);color:#fff}.b[disabled]{opacity:.5}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cl{display:grid;gap:10px}
+.cl ul{list-style:none;margin-top:10px}.cl li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--hair)}.cl li span:last-child{white-space:nowrap;color:var(--muted);font-weight:500}.cl li .late{color:#B3261E}
+.none{background:#fff;border-radius:16px;padding:22px 18px;font-weight:600;color:var(--muted)}
+.draft{white-space:pre-line;background:#F3F3F4;border-radius:12px;padding:14px 16px;margin-top:12px;overflow-wrap:anywhere}
+.err{color:#B3261E;font-weight:600;margin-top:10px}
+details{margin-top:34px}summary{font-size:21px;font-weight:700;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid #547EBC;outline-offset:2px}[hidden]{display:none!important}
+@media(min-width:760px){.cl{grid-template-columns:1fr 1fr;align-items:start}.cl .card{margin:0}}
+@media (prefers-reduced-motion:no-preference){@keyframes rise{from{opacity:0;transform:translateY(12px)}}.first .card{animation:rise .4s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(min(var(--i,0),10)*45ms)}}
+</style>
+</head>
+<body>
+<header><div class="in"><div class="bar"><img src="/request/latitude.png" alt="Latitude Marketing"><a href="/crm">Command Centre</a></div><h1>Latitude Hub</h1><p id="sum" aria-live="polite">Loading…</p></div></header>
+<main id="main"></main>
+<script>
+(function () {
+  var TEST = /[?&]test=1/.test(location.search), D = [], first = true, $ = function (i) { return document.getElementById(i); };
+  var HI = { 'pete-m5v8': 'Hey Dad', 'repair-k8d5': 'Hey boys', 'nla-t6w2': 'Hey Sam', 'gr-h3x7': 'Hey Heath', 'lps-v9c4': 'Hey Lewis' };
+  var ST = { got: 'Got it', working: 'Working on it', booked: 'Booked in', done: 'Done' };
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function btn(c, t, f) { var b = el('button', c, t); b.type = 'button'; b.onclick = f; return b; }
+  function today() { var d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); }
+  function day(v) { return new Date(typeof v === 'number' ? v : v + 'T00:00:00').toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', ''); }
+  function when(at) { return day(at) + ', ' + new Date(at).toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' }).replace(' ', ''); }
+  function away(v) { var n = Math.round((new Date(v + 'T00:00:00') - new Date(today() + 'T00:00:00')) / 864e5); return n < 0 ? 'passed' : n === 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + n + ' days'; }
+  async function send(code, ref, body, card) {
+    var old = card.querySelector('.err'); if (old) old.remove(); card.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
+    try { var d = Object.assign({ code: code, ref: ref }, body); if (TEST) d.test = true; var r = await fetch('/api/hub-admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) }); if (!r.ok) throw 0; await load(); }
+    catch (e) { card.querySelectorAll('button').forEach(function (b) { b.disabled = false; }); card.append(el('p', 'err', 'That didn’t save. Try again.')); }
+  }
+  function files(card, list) { if (!list || !list.length) return; var f = el('div', 'files'); list.forEach(function (u) { if (!/^https:\/\/[\w.-]+\.public\.blob\.vercel-storage\.com\//.test(u)) return; var a = el('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; if (/\.(jpe?g|png|webp|gif)$/i.test(u)) { var i = el('img'); i.src = u; i.alt = 'Photo they sent'; i.loading = 'lazy'; a.append(i); } else a.textContent = /\.(mp4|mov)$/i.test(u) ? 'Video' : 'File'; f.append(a); }); card.append(f); }
+  function head(who, at, tag, cls) { var t = el('div', 'top'); t.append(el('span', '', who + ', ' + when(at)), el('span', 'tag ' + (cls || ''), tag)); return t; }
+
+  function answer(c, p, x) {
+    var k = el('div', 'card'), note = x.a === 'change'; k.append(head((p && p.shop) || c.names[0], x.at, note ? (p && p.status === 'need' ? 'Message' : 'Wants a change') : x.a === 'ok' ? 'Happy with it' : 'Done', note ? 'chg' : 'yes'), el('h3', '', p ? p.title : x.title));
+    if (p) k.append(el('p', 'facts', 'Goes out ' + day(p.date) + (p.time ? ', ' + p.time : '') + ', ' + away(p.date) + (p.need ? '. We asked: ' + p.need : ''))); if (x.note) k.append(el('p', '', x.note)); files(k, x.files);
+    var a = el('div', 'acts'); a.append(btn('b p', note ? 'Changed, ask them again' : x.a === 'ok' ? 'Booked it' : 'Sorted', function () { send(c.code, x.id, { op: 'handled' }, k); })); k.append(a); return k;
+  }
+  function request(c, r) {
+    var k = el('div', 'card'); k.append(head(r.shop || c.names[0], r.at, r.type || 'Request', r.type === 'Wants to know more' ? 'yes' : ''), el('h3', '', r.what));
+    var f = [r.suburb, r.price, r.type === 'Photo drop' || r.type === 'Wants to know more' ? '' : r.when].filter(Boolean).join(', '); if (f) k.append(el('p', 'facts', f)); if (r.note) k.append(el('p', '', r.note)); files(k, r.files);
+    var s = el('div', 'seg'); s.setAttribute('role', 'group'); s.setAttribute('aria-label', 'Where it’s up to'); Object.keys(ST).forEach(function (q) { var b = btn('', ST[q], function () { send(c.code, r.id, { op: 'status', status: q }, k); }); b.setAttribute('aria-pressed', r.status === q); s.append(b); }); k.append(s);
+    var y = el('div', 'say'), i = el('input'); i.placeholder = 'Reply on their page'; i.setAttribute('aria-label', 'Reply to ' + (r.shop || c.names[0])); i.maxLength = 600; i.value = r.reply || ''; y.append(i, btn('b', r.reply ? 'Update' : 'Reply', function () { send(c.code, r.id, { op: 'status', status: r.status, reply: i.value }, k); })); k.append(y); return k;
+  }
+  function waits(c) { var t = today(); return c.posts.filter(function (p) { var x = c.answers[p.id]; return (p.status === 'ok' || p.status === 'need') && (p.end || p.date) >= t && (!x || (x.a === 'change' && (x.handled || p.status === 'need'))); }); }
+  function text(c, w) {
+    var ok = w.filter(function (p) { return p.status === 'ok'; }).length, need = w.filter(function (p) { return p.status === 'need'; }), l = [HI[c.code] + ', ' + (w.length === 1 ? 'one thing' : w.length + ' things') + ' waiting on you when you get a sec:', ''];
+    if (ok) l.push('Your OK on ' + (ok === 1 ? 'one post' : ok + ' posts')); need.slice(0, 3).forEach(function (p) { l.push(p.title + ': ' + p.need.charAt(0).toLowerCase() + p.need.slice(1)); }); if (need.length > 3) l.push('And ' + (need.length - 3) + ' more on your page');
+    l.push('', 'Takes a couple of minutes: latitudemarketing.au/request/' + c.code); return l.join('\n');
+  }
+  function draw() {
+    var m = $('main'), todo = [], waiting = 0, done = el('details'), old = []; m.textContent = '';
+    D.forEach(function (c) {
+      Object.keys(c.answers).forEach(function (id) { var x = c.answers[id], p = c.posts.filter(function (q) { return q.id === id; })[0]; var live = !x.handled && !(p && x.a === 'ok' && (p.status === 'booked' || p.status === 'posted')); (live ? todo : old).push([x.a === 'change' ? 0 : 2, x.at, function () { return answer(c, p, x); }]); });
+      c.requests.forEach(function (r) { (r.status === 'done' || r.status === 'booked' ? old : todo).push([r.type === 'Wants to know more' ? 0 : 1, r.at, function () { return request(c, r); }]); }); waiting += waits(c).length;
+    });
+    var by = function (a, b) { return a[0] - b[0] || a[1] - b[1]; };
+    m.append(el('h2', '', 'For you to do')); if (!todo.length) m.append(el('div', 'none', 'Nothing waiting on you.')); todo.sort(by).forEach(function (t) { m.append(t[2]()); });
+    m.append(el('h2', '', 'Waiting on clients')); var g = el('div', 'cl'); m.append(g);
+    D.forEach(function (c) {
+      var w = waits(c), k = el('div', 'card'), next = c.posts.filter(function (p) { return p.status === 'booked' && (p.end || p.date) >= today(); })[0], t = el('div', 'top'); t.append(el('span', '', next ? 'Next booked: ' + day(next.date) : 'Nothing booked'), el('span', 'tag ' + (w.length || !next ? 'chg' : 'yes'), w.length ? w.length + ' waiting' : next ? 'All clear' : 'Needs posts'));
+      k.append(t, el('h3', '', c.names.join(' and '))); if (w.length) { var ul = el('ul'); w.slice(0, 5).forEach(function (p) { var li = el('li'), n = Math.round((new Date(p.date) - new Date(today())) / 864e5); li.append(el('span', '', p.status === 'need' ? p.need : p.title), el('span', n <= 3 ? 'late' : '', away(p.date))); ul.append(li); }); if (w.length > 5) { var li = el('li'); li.append(el('span', '', 'And ' + (w.length - 5) + ' more')); ul.append(li); } k.append(ul); }
+      var a = el('div', 'acts'), v = el('a', 'b', 'Open their page'); v.href = '/request/' + c.code + '?test=1'; v.target = '_blank'; v.rel = 'noopener';
+      if (w.length) { var box = el('div', 'draft', text(c, w)); box.hidden = true; a.append(btn('b p', 'Reminder text', function () { var b = this; if (box.hidden) { box.hidden = false; b.textContent = 'Copy it'; return; } navigator.clipboard.writeText(box.textContent).then(function () { b.textContent = 'Copied'; }, function () { getSelection().selectAllChildren(box); }); })); a.append(v); k.append(box, a); } else { a.append(v); k.append(a); }
+      g.append(k);
+    });
+    if (old.length) { done.append(el('summary', '', 'Finished (' + old.length + ')')); old.sort(function (a, b) { return b[1] - a[1]; }).slice(0, 40).forEach(function (t) { done.append(t[2]()); }); m.append(done); }
+    $('sum').textContent = (todo.length ? todo.length + ' for you' : 'Nothing for you') + ', ' + waiting + ' waiting on clients' + (TEST ? '. Test mode' : '');
+    if (first) { m.classList.add('first'); m.querySelectorAll('.card').forEach(function (x, i) { x.style.setProperty('--i', i); }); setTimeout(function () { m.classList.remove('first'); }, 1200); first = false; }
+  }
+  async function load() { var r = await fetch('/api/hub-admin' + (TEST ? '?test=1' : '')); if (r.status === 401) { location.href = '/crm'; return; } if (!r.ok) throw new Error(); D = (await r.json()).clients; draw(); }
+  load().catch(function () { $('sum').textContent = 'Couldn’t load. Check your signal and refresh.'; });
+  addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && !(document.activeElement && document.activeElement.value)) load().catch(function () {}); });
+})();
+</script>
+</body>
+</html>

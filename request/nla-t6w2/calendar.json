@@ -13,7 +13,10 @@
    ],
    "status": "posted",
    "kind": "Reel",
-   "mid": 464809708
+   "mid": 464809708,
+   "media": [
+    "https://static.metricool.com/planner/202612/8615113-file-13018318978098167556.mp4"
+   ]
   },
   {
    "id": "nla-01-04-council-chambers-sydney-cbd",
@@ -41,7 +44,11 @@
    "status": "need",
    "need": "Happy for this to go up? Can we tag the builder?",
    "kind": "Reel",
-   "yes": "Yes, go ahead"
+   "yes": "Yes, go ahead",
+   "img": "/request/nla-t6w2/cal/reel-0107.jpg",
+   "media": [
+    "/request/nla-t6w2/cal/reel-0107.mp4"
+   ]
   },
   {
    "id": "nla-01-11-neat-outdoor-unit-sutherland",
@@ -96,7 +103,15 @@
    ],
    "status": "need",
    "need": "Send finished photos by Tuesday 19 January, if it’s done",
-   "send": true
+   "send": true,
+   "media": [
+    "/request/nla-t6w2/cal/db-1.jpg",
+    "/request/nla-t6w2/cal/db-2.jpg",
+    "/request/nla-t6w2/cal/db-3.jpg",
+    "/request/nla-t6w2/cal/db-4.jpg",
+    "/request/nla-t6w2/cal/db-5.jpg"
+   ],
+   "img": "/request/nla-t6w2/cal/db-1.jpg"
   },
   {
    "id": "nla-01-25-job-of-the-month",

@@ -39,7 +39,7 @@
     (function tick(t) { var k = Math.min(1, Math.max(0, (t - t0) / 900)); b.textContent = num(Math.round(n * (1 - Math.pow(1 - k, 3)))); if (k < 1 && b.isConnected) requestAnimationFrame(tick); })(t0);
   }
   function tick() { var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); s.setAttribute('viewBox', '0 0 40 40'); s.setAttribute('class', 'tick'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', 'M12 20.5l5.5 5.5L28.5 15'); s.append(p); return s; }
-  function shut(d) { if (calm || !d.open) { d.close(); return; } d.classList.add('bye'); setTimeout(function () { d.classList.remove('bye'); d.close(); }, 190); }
+  function shut(d) { d.querySelectorAll('video').forEach(function (v) { v.pause(); }); if (calm || !d.open) { d.close(); return; } d.classList.add('bye'); setTimeout(function () { d.classList.remove('bye'); d.close(); }, 190); }
 
   /* Screens. The phone's own back button works too. */
   function show(n, push) {
@@ -74,15 +74,36 @@
   function mine(x) { return !x.shop || x.shop === tab; }
   function short(v) { return new Date(v + 'T00:00:00').toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', ''); }
   function state(p) { return p.status === 'booked' && !p.end && p.date < today() ? 'posted' : said(p) || p.status; }
+  function video(p) { return (p.media || []).some(function (u) { return /\.(mp4|mov)$/i.test(u); }); }
   function stamp(p) { return short(p.date) + (p.end ? ' to ' + short(p.end) : p.time ? ', ' + p.time : ''); }
   function shot(p) { var i = el('img'); i.src = p.img; i.alt = ''; return i; }
+
+  /* Every slide and video, the way it'll post */
+  function reel(p) {
+    var wrap = el('div', 'reel'), row = el('div', 'slides'), n = p.media.length;
+    p.media.forEach(function (u, i) {
+      var x, f = el('div', 'slide');
+      if (/\.(mp4|mov)$/i.test(u)) { x = el('video'); x.controls = true; x.playsInline = true; x.preload = 'metadata'; x.src = u; var po = (p.posters || [])[i] || (i === 0 && p.img); if (po) x.poster = po; x.setAttribute('aria-label', p.title + ', video'); }
+      else { x = el('img'); x.src = u; x.alt = 'Slide ' + (i + 1) + ' of ' + n; if (i > 1) x.loading = 'lazy'; }
+      f.append(x); row.append(f);
+    });
+    wrap.append(row);
+    if (n > 1) {
+      var bar = el('div', 'sbar'), a = el('button', '', ''), c = el('span', '', '1 of ' + n), z = el('button', '', ''), at = 0;
+      a.type = z.type = 'button'; a.setAttribute('aria-label', 'Slide before'); z.setAttribute('aria-label', 'Next slide'); a.disabled = true;
+      var to = function (d) { row.scrollTo({ left: (at + d) * row.clientWidth, behavior: calm ? 'auto' : 'smooth' }); }; a.onclick = function () { to(-1); }; z.onclick = function () { to(1); };
+      row.onscroll = function () { var k = Math.round(row.scrollLeft / row.clientWidth); if (k === at) return; at = k; c.textContent = (k + 1) + ' of ' + n; a.disabled = k === 0; z.disabled = k === n - 1; row.querySelectorAll('video').forEach(function (v) { v.pause(); }); };
+      bar.append(a, c, z); wrap.append(bar);
+    }
+    return wrap;
+  }
 
   /* One post, full size */
   var shown = -1;
   function post(all, i, done) {
     var dir = $('sheet').open && shown !== i ? (i > shown ? 'fwd' : 'rev') : ''; shown = i;
     var p = all[i], st = state(p), box = $('shIn'), h = el('h2', '', p.title); box.textContent = ''; h.id = 'shT'; h.tabIndex = -1;
-    if (done) box.append(tick()); else if (p.img) box.append(shot(p));
+    if (done) box.append(tick()); else if (p.media) box.append(reel(p)); else if (p.img) box.append(shot(p));
     box.append(el('span', 'st ' + st, st === 'need' ? p.need : p.status === 'need' && st === 'change' ? 'Message sent to Luke' : ST[st]), h, el('p', '', p.text || ''));
     if (p.on && p.on.length) box.append(el('p', 'on', (p.kind ? p.kind + ' on ' : 'Goes on ') + p.on.join(' and ')));
     answer(p, all, box); if (dir) move(box, dir);
@@ -188,7 +209,7 @@
   // Small requests that skip the questions: photo drops and "tell me more".
   async function quick(what, why, urls) {
     var d = { code: CODE, shop: C.shops ? tab : C.name, what: what, products: [], trade: true, why: why, price: '', when: 'luke', date: '', ends: '', note: '', files: urls, media: '' }; if (TEST) d.test = true;
-    try { var r = await fetch('/api/content-request', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) }); if (!r.ok) throw 0; } catch (e) { await backup(d); }
+    try { var r = await fetch('/api/content-request', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) }); if (!r.ok) throw 0; var j = await r.json(); if (j.emailed === false) await backup(d); } catch (e) { await backup(d); } load();
   }
   var dropping = false;
   $('dropFiles').onchange = async function () {
@@ -203,15 +224,31 @@
     dropping = false; inp.disabled = false; inp.value = ''; lab.data = 'Choose photos or video';
   };
 
+  var ASKS = [], STEP = { got: 'Got it', working: 'Working on it', booked: 'Booked in', done: 'Done' };
+  function asks() {
+    var list = ASKS.filter(function (r) { return r.type !== 'Wants to know more' && (!C.shops || r.shop === tab); }).slice(0, 6), ul = $('asks'); ul.textContent = ''; $('asksBox').hidden = !list.length;
+    list.forEach(function (r) {
+      var li = el('li'), t = el('span', '', ''), k = ['got', 'working', 'booked'].indexOf(r.status), bar = el('div', 'track');
+      t.append(el('b', '', r.what), 'Sent ' + new Date(r.at).toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', ''));
+      li.append(t, el('em', 's-' + r.status, r.type === 'Photo drop' && r.status === 'got' ? 'Got them' : STEP[r.status] || STEP.got));
+      if (r.type !== 'Photo drop') { for (var i = 0; i < 3; i++) bar.append(el('i', r.status === 'done' || i <= k ? 'on' : '')); li.append(bar); }
+      if (r.reply) { var q = el('p', '', r.reply); q.prepend(el('b', '', 'Luke: ')); li.append(q); }
+      ul.append(li);
+    });
+  }
+  function load() {
+    return fetch('/api/content-answer?code=' + CODE + (TEST ? '&test=1' : '')).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { ANS = Object.assign({}, j.answers); ASKS = j.requests || []; if (step === 0 && !$('sheet').open) home(); }).catch(function () {});
+  }
+
   function home() {
-    hub();
+    hub(); asks();
     var all = CAL.posts.filter(mine), view = function (p) { return function () { post(all, all.indexOf(p)); }; };
     var tabs = $('tabs'); tabs.hidden = !C.shops; tabs.textContent = '';
     if (C.shops) Object.keys(C.shops).forEach(function (s) { var b = el('button', '', s); b.type = 'button'; b.setAttribute('aria-pressed', s === tab); b.onclick = function () { tab = s; home(); go2(pane); }; tabs.append(b); });
 
     var coming = all.filter(function (p) { return (p.end || p.date) >= today() && state(p) !== 'posted'; }), first = coming[0], up = $('nextUp');
     up.hidden = !first; $('none').hidden = !!first || !CAL.updated; up.textContent = '';
-    if (first) { var cap = el('span', 'cap'); cap.append(el('span', '', 'Next up: ' + stamp(first)), el('b', '', first.title)); if (first.img) up.append(shot(first)); up.append(cap); up.onclick = view(first); }
+    if (first) { var cap = el('span', 'cap'); cap.append(el('span', '', 'Next up: ' + stamp(first)), el('b', '', first.title)); if (first.img) { up.append(shot(first)); if (video(first)) up.append(el('u', 'play')); else if (first.media) up.append(el('u', 'many', first.media.length + ' slides')); } up.append(cap); up.onclick = view(first); }
 
     var ul = $('needs'), ok = coming.filter(function (p) { return p.status === 'ok' && waiting(p); }), need = coming.filter(function (p) { return p.status === 'need' && waiting(p); }); ul.textContent = '';
     var ask = function (t, sub, fn) { var li = el('li'), b = el('button', 'go'), s = el('span', '', t); b.type = 'button'; s.append(el('small', '', sub)); b.append(s); b.onclick = fn; li.append(b); ul.append(li); };
@@ -234,7 +271,7 @@
         var wait = on.filter(waiting)[0], face = on.filter(function (p) { return p.img; })[0];
         if (wait) flag = true;
         c = el('button', 'day on ' + state(wait || on[0])); c.type = 'button'; c.setAttribute('aria-label', nice(v) + ': ' + on.map(function (p) { return p.title; }).join(', '));
-        c.append(face ? shot(face) : el('i', '', on[0].kind || 'Post')); c.onclick = view(on[0]);
+        c.append(face ? shot(face) : el('i', '', on[0].kind || 'Post')); if (on.some(video)) c.append(el('u', 'play')); c.onclick = view(on[0]);
       } else c = el('span', 'day');
       c.append(el('em', '', day)); if (v === today()) c.classList.add('now'); grid.append(c);
     })(month + '-' + ('0' + day).slice(-2));
@@ -358,7 +395,7 @@
     if (TEST) d.test = true;
     try {
       var r = await fetch('/api/content-request', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
-      if (!r.ok) throw 0;
+      if (!r.ok) throw 0; var got = await r.json(); if (got.emailed === false) await backup(d).catch(function () {});
     } catch (e0) { try { await backup(d); } catch (e) { lock(false, 'Try again'); say('That didn’t send. Your answers are still here. Check your signal and try again.'); return; } }
     lock(false); finish(d, urls.length, missed);
   }
@@ -397,12 +434,12 @@
     var dl = $('sum'); dl.textContent = '';
     [[TRADE ? 'Post' : 'Push', d.what], [d.job ? 'Suburb' : 'Price', d.price], [TRADE ? 'Type' : 'Why', d.why], ['When', whenTxt(d)], ['Ends', d.ends && nice(d.ends)], ['Photos', n ? n + ' sent' : '']].forEach(function (r) { if (!r[1]) return; var w = el('div'); w.append(el('dt', '', r[0]), el('dd', '', r[1])); dl.append(w); });
     try { localStorage.removeItem(KEY); } catch (e) {}
-    show(LAST + 1, true); var old = document.querySelector('[data-step=done] .tick'); if (old) old.remove(); document.querySelector('[data-step=done]').prepend(tick());
+    load(); show(LAST + 1, true); var old = document.querySelector('[data-step=done] .tick'); if (old) old.remove(); document.querySelector('[data-step=done]').prepend(tick());
   }
   $('again').onclick = function () { reset(); history.pushState({ n: 0 }, ''); };
   $('later').checked = S.later && !!C.group; $('again').textContent = TRADE ? 'Send another one' : 'Push something else';
   history.replaceState({ n: 0 }, ''); show(0);
   fetch('/request/' + CODE + '/calendar.json').then(function (r) { return r.json(); }).then(function (j) { CAL = j; if (step === 0) { home(); enter(); } }).catch(function () {});
   fetch('/request/' + CODE + '/hub.json').then(function (r) { return r.json(); }).then(function (j) { HUB = j; if (step === 0) hub(); }).catch(function () {});
-  fetch('/api/content-answer?code=' + CODE + (TEST ? '&test=1' : '')).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { ANS = Object.assign(j.answers, ANS); if (Object.keys(j.answers).length && step === 0 && !$('sheet').open) home(); }).catch(function () {});
+  load(); addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') load(); });
 })();

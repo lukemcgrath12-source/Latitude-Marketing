@@ -27,7 +27,16 @@
    "status": "booked",
    "end": "2027-01-31",
    "shop": "The Gymea Lily",
-   "kind": "Ads"
+   "kind": "Ads",
+   "img": "/request/pete-m5v8/cal/gl-ads.jpg",
+   "media": [
+    "/ads/tgl27/jan/tgl-ny27-tour-4x5.mp4",
+    "/ads/tgl27/jan/tgl-ny27-local-4x5.mp4"
+   ],
+   "posters": [
+    "/request/pete-m5v8/cal/gl-ads.jpg",
+    "/ads/tgl27/jan/local-4x5-cover.jpg"
+   ]
   },
   {
    "id": "sg-01-13-open-again-for-2027",
@@ -53,7 +62,11 @@
     "Instagram"
    ],
    "status": "ok",
-   "shop": "SportsGift Trophies"
+   "shop": "SportsGift Trophies",
+   "media": [
+    "/request/pete-m5v8/cal/sg-0113.jpg",
+    "/request/pete-m5v8/cal/sg-0113-2.jpg"
+   ]
   },
   {
    "id": "sg-01-15-the-best-award-your-club-gives-out",
@@ -66,7 +79,11 @@
     "Instagram"
    ],
    "status": "ok",
-   "shop": "SportsGift Trophies"
+   "shop": "SportsGift Trophies",
+   "media": [
+    "/request/pete-m5v8/cal/sg-0115.jpg",
+    "/request/pete-m5v8/cal/sg-0115-2.jpg"
+   ]
   },
   {
    "id": "sg-01-18-boot-ball-cup-or-batsman",
@@ -80,7 +97,10 @@
    ],
    "status": "ok",
    "shop": "SportsGift Trophies",
-   "kind": "Reel"
+   "kind": "Reel",
+   "media": [
+    "/request/pete-m5v8/cal/reel-0118.mp4"
+   ]
   },
   {
    "id": "sg-01-20-club-presentation-nights",
@@ -106,7 +126,12 @@
     "Instagram"
    ],
    "status": "ok",
-   "shop": "SportsGift Trophies"
+   "shop": "SportsGift Trophies",
+   "media": [
+    "/request/pete-m5v8/cal/sg-0120.jpg",
+    "/request/pete-m5v8/cal/sg-0120-2.jpg",
+    "/request/pete-m5v8/cal/sg-0120-3.jpg"
+   ]
   },
   {
    "id": "sg-01-22-medals-trophies-or-a-shield",
@@ -119,7 +144,11 @@
     "Instagram"
    ],
    "status": "ok",
-   "shop": "SportsGift Trophies"
+   "shop": "SportsGift Trophies",
+   "media": [
+    "/request/pete-m5v8/cal/sg-0122.jpg",
+    "/request/pete-m5v8/cal/sg-0122-2.jpg"
+   ]
   },
   {
    "id": "sg-01-26-happy-australia-day",
