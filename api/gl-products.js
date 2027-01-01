@@ -1,4 +1,4 @@
-// Product search for the shop request page (/upload/pete-m5v8). Reads The Gymea Lily's public store search.
+// Product search for the shop request page (/request/pete-m5v8). Reads The Gymea Lily's public store search.
 const STORE = 'https://thegymealily.com.au';
 module.exports = async (req, res) => {
   const q = String((req.query && req.query.q) || '').trim().slice(0, 60);

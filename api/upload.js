@@ -6,7 +6,11 @@ const { handleUpload } = require('@vercel/blob/client');
 const CLIENTS = {
   'lps-p4x9': 'uploads/lps-plumbing-group/',
   'setup-r7q4': 'uploads/setup-r7q4/',
-  'pete-m5v8': 'uploads/shop-requests/',
+  'pete-m5v8': 'uploads/requests/pete-m5v8/',
+  'repair-k8d5': 'uploads/requests/repair-k8d5/',
+  'nla-t6w2': 'uploads/requests/nla-t6w2/',
+  'gr-h3x7': 'uploads/requests/gr-h3x7/',
+  'lps-v9c4': 'uploads/requests/lps-v9c4/',
 };
 
 const TYPES = [

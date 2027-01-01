@@ -1,8 +1,13 @@
-// Emails Luke a "push this" request from The Gymea Lily or SportsGift Trophies (page: /upload/pete-m5v8).
+// Emails Luke a content request from a client's page (/request/<code>).
 // Photos and videos are uploaded first through /api/upload, so this only receives their links.
 // Needs RESEND_API_KEY in Vercel env vars.
-const CODE = 'pete-m5v8';
-const SHOPS = ['The Gymea Lily', 'SportsGift Trophies'];
+const CLIENTS = {
+  'pete-m5v8': ['The Gymea Lily', 'SportsGift Trophies'],
+  'repair-k8d5': ['REPAIR HVAC SERVICES'],
+  'nla-t6w2': ['New Life Air'],
+  'gr-h3x7': ['GR Plumbing Maintenance'],
+  'lps-v9c4': ['LPS Plumbing Group'],
+};
 const WHEN = { asap: 'As soon as possible', week: 'Some time this week', luke: 'Luke to pick the day' };
 const esc = (v) => String(v || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const cut = (v, n) => String(v || '').trim().slice(0, n);
@@ -12,7 +17,7 @@ const day = (v) => {
   return isNaN(d) ? '' : d.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
 };
 const okFile = (u) => {
-  try { const x = new URL(u); return x.protocol === 'https:' && /\.public\.blob\.vercel-storage\.com$/.test(x.hostname) && x.pathname.startsWith('/uploads/shop-requests/'); } catch (_) { return false; }
+  try { const x = new URL(u); return x.protocol === 'https:' && /\.public\.blob\.vercel-storage\.com$/.test(x.hostname) && x.pathname.startsWith('/uploads/requests/'); } catch (_) { return false; }
 };
 
 const okProduct = (p) => p && /^https:\/\/thegymealily\.com\.au\/products\/[a-z0-9\-]+$/.test(p.url || '');
@@ -24,14 +29,14 @@ module.exports = async (req, res) => {
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch (_) { b = {}; } }
   b = b || {};
   const what = cut(b.what, 300);
-  if (b.code !== CODE || !SHOPS.includes(b.shop) || !what) return res.status(400).json({ error: 'Something is missing' });
+  if (!Object.hasOwn(CLIENTS, b.code) || !CLIENTS[b.code].includes(b.shop) || !what) return res.status(400).json({ error: 'Something is missing' });
 
   const when = b.when === 'date' ? day(b.date) : WHEN[b.when];
   if (!when) return res.status(400).json({ error: 'Pick when it should go out' });
   const files = (Array.isArray(b.files) ? b.files : []).filter(okFile).slice(0, 40);
   const products = (Array.isArray(b.products) ? b.products : []).filter(okProduct).slice(0, 12);
   const rows = [
-    ['Push', what], ['Why', cut(b.why, 60)], ['Price or deal', cut(b.price, 200)], ['When', when],
+    [b.trade ? 'Post' : 'Push', what], [b.trade ? 'Type' : 'Why', cut(b.why, 60)], [b.job ? 'Suburb' : 'Price or deal', cut(b.price, 200)], ['When', when],
     ['Ends', day(b.ends)], ['Photos', files.length ? `${files.length} below${/^Some/.test(b.media || '') ? '. ' + cut(b.media, 80) : ''}` : cut(b.media, 80)], ['Also', cut(b.note, 2000)],
   ].filter((r) => r[1]);
 
@@ -50,14 +55,14 @@ module.exports = async (req, res) => {
       method: 'POST',
       headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        from: 'Shop requests <leads@latitudemarketing.au>', to: ['info@latitudemarketing.au'],
-        subject: `${b.test === true ? 'TEST ' : ''}${b.shop}: push ${what.replace(/\s+/g, ' ')}`.slice(0, 120), html, text,
+        from: 'Content requests <leads@latitudemarketing.au>', to: ['info@latitudemarketing.au'],
+        subject: `${b.test === true ? 'TEST ' : ''}${b.shop}${b.trade ? ': post' : ': push'} ${what.replace(/\s+/g, ' ')}`.slice(0, 120), html, text,
       }),
     });
-    if (!r.ok) { console.error('shop-request', r.status, (await r.text()).slice(0, 300)); return res.status(502).json({ error: 'Email did not send' }); }
+    if (!r.ok) { console.error('content-request', r.status, (await r.text()).slice(0, 300)); return res.status(502).json({ error: 'Email did not send' }); }
     return res.status(200).json({ ok: true });
   } catch (e) {
-    console.error('shop-request', e && e.message);
+    console.error('content-request', e && e.message);
     return res.status(502).json({ error: 'Email did not send' });
   }
 };
