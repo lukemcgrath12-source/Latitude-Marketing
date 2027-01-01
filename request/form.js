@@ -26,9 +26,24 @@
   function thing() { return S.items.map(function (p) { return p.title; }).concat(S.what.trim() || []).join(', '); }
   function whenTxt(d) { return d.when === 'date' ? nice(d.date) : WHEN.filter(function (w) { return w[0] === d.when; }).map(function (w) { return w[1]; })[0]; }
 
+  /* Motion helpers. Each number in a list gets its turn through --i. */
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches, entering;
+  function enter() {
+    if (calm) return; var f = $('form');
+    ['.needs li', '.grid .on', '#ideas .idea', '#dates .idea', '.nums div', '.tips li', '.have li', '.good li', '[data-pane]:not([data-pane=home])>div'].forEach(function (q) { var i = 0; document.querySelectorAll(q).forEach(function (x) { if (x.offsetParent) x.style.setProperty('--i', i++); }); });
+    f.classList.remove('enter'); void f.offsetWidth; f.classList.add('enter'); clearTimeout(entering); entering = setTimeout(function () { f.classList.remove('enter'); }, 1500);
+  }
+  function move(x, c) { if (calm || !x) return; x.classList.remove('fwd', 'rev', 'swap'); void x.offsetWidth; x.classList.add(c); setTimeout(function () { x.classList.remove(c); }, 400); }
+  function count(b, n) {
+    b.textContent = num(n); if (calm || n < 2) return; var t0 = performance.now();
+    (function tick(t) { var k = Math.min(1, Math.max(0, (t - t0) / 900)); b.textContent = num(Math.round(n * (1 - Math.pow(1 - k, 3)))); if (k < 1 && b.isConnected) requestAnimationFrame(tick); })(t0);
+  }
+  function tick() { var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); s.setAttribute('viewBox', '0 0 40 40'); s.setAttribute('class', 'tick'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', 'M12 20.5l5.5 5.5L28.5 15'); s.append(p); return s; }
+  function shut(d) { if (calm || !d.open) { d.close(); return; } d.classList.add('bye'); setTimeout(function () { d.classList.remove('bye'); d.close(); }, 190); }
+
   /* Screens. The phone's own back button works too. */
   function show(n, push) {
-    step = n; say(''); $('form').className = 'app' + (n ? '' : ' home') + (!n && C.shops ? ' two' : '');
+    var was = step; step = n; say(''); $('form').className = 'app' + (n ? '' : ' home') + (!n && C.shops ? ' two' : '');
     document.querySelectorAll('[data-step]').forEach(function (s) { s.hidden = s.dataset.step !== at(); });
     var logo = TRADE ? C.logo : n > 1 && C.shops[S.shop]; $('chip').hidden = !logo; if (logo) { $('chipImg').src = logo; $('chipImg').alt = S.shop; }
     $('title').textContent = TITLE[at()] || (C.group ? 'One more tap to send it' : 'Done. Luke’s got it.');
@@ -37,7 +52,7 @@
     $('nav').hidden = n !== 0; $('foot').hidden = n === 0 || n === 1 && !TRADE || TRADE && at() === 'why'; $('next').hidden = n > LAST; $('skip').hidden = true;
     $('wa').hidden = n <= LAST || !C.group; $('again').hidden = n <= LAST;
     $('next').textContent = n === 0 ? (TRADE ? 'Ask for a post' : 'Push something') : n === LAST ? 'Send' : 'Next';
-    if (n === 0) { home(); go2(pane); } else draw(); scrollTo(0, 0);
+    if (n === 0) { home(); go2(pane); } else { draw(); if (was !== n) move(document.querySelector('[data-step="' + at() + '"]'), n > was ? 'fwd' : 'rev'); } scrollTo(0, 0);
     if (push) { history.pushState({ n: n }, ''); $('title').focus({ preventScroll: true }); }
   }
   addEventListener('popstate', function (e) {
@@ -63,12 +78,14 @@
   function shot(p) { var i = el('img'); i.src = p.img; i.alt = ''; return i; }
 
   /* One post, full size */
-  function post(all, i) {
+  var shown = -1;
+  function post(all, i, done) {
+    var dir = $('sheet').open && shown !== i ? (i > shown ? 'fwd' : 'rev') : ''; shown = i;
     var p = all[i], st = state(p), box = $('shIn'), h = el('h2', '', p.title); box.textContent = ''; h.id = 'shT'; h.tabIndex = -1;
-    if (p.img) box.append(shot(p));
+    if (done) box.append(tick()); else if (p.img) box.append(shot(p));
     box.append(el('span', 'st ' + st, st === 'need' ? p.need : p.status === 'need' && st === 'change' ? 'Message sent to Luke' : ST[st]), h, el('p', '', p.text || ''));
     if (p.on && p.on.length) box.append(el('p', 'on', (p.kind ? p.kind + ' on ' : 'Goes on ') + p.on.join(' and ')));
-    answer(p, all, box);
+    answer(p, all, box); if (dir) move(box, dir);
     $('shN').textContent = stamp(p);
     $('shP').disabled = i === 0; $('shF').disabled = i === all.length - 1;
     $('shP').onclick = function () { post(all, i - 1); }; $('shF').onclick = function () { post(all, i + 1); };
@@ -117,17 +134,17 @@
           [['Post', p.title], ['Goes out', stamp(p)], ['We asked', p.need], ['They said', note], ['Files', urls.join('\n')]].forEach(function (x) { if (x[1]) fd.append(x[0], x[1]); });
           if (!(await fetch('https://formspree.io/f/mjglroqj', { method: 'POST', body: fd, headers: { Accept: 'application/json' } })).ok) throw 0;
         }
-        ANS[p.id] = { a: a, at: j.at || Date.now() }; home(); post(all, all.indexOf(p));
+        ANS[p.id] = { a: a, at: j.at || Date.now() }; home(); post(all, all.indexOf(p), true);
       } catch (e) { sending = false; pics = []; all3.forEach(function (x) { x.disabled = false; }); b.firstChild.data = was; err.textContent = 'That didn’t send. Check your signal and try again.'; err.hidden = false; }
     }
     now ? thanks() : start();
   }
-  $('shX').onclick = function () { $('sheet').close(); };
-  $('sheet').onclick = function (e) { if (e.target === this) this.close(); };
+  $('shX').onclick = function () { shut($('sheet')); };
+  $('sheet').onclick = function (e) { if (e.target === this) shut(this); };
 
   // First visit only
   try { if (!localStorage.getItem('hub-hello')) { $('hello').showModal(); $('helloT').focus(); } } catch (e) {}
-  $('helloX').onclick = function () { $('hello').close(); };
+  $('helloX').onclick = function () { shut($('hello')); enter(); $('form').classList.add('hello-done'); };
   $('hello').onclose = function () { try { localStorage.setItem('hub-hello', '1'); } catch (e) {} };
 
   /* Calendar, Ideas, Results, More */
@@ -135,9 +152,10 @@
   function go2(k) {
     pane = k; document.querySelectorAll('[data-pane]').forEach(function (x) { x.hidden = x.dataset.pane !== k; });
     document.querySelectorAll('[data-go]').forEach(function (b) { if (b.dataset.go === k) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-    $('title').textContent = HEAD[k]; $('form').classList.toggle('flat', k !== 'home');
+    $('title').textContent = HEAD[k]; $('form').classList.toggle('flat', k !== 'home'); enter();
+    if (k === 'results') document.querySelectorAll('.nums b').forEach(function (b) { count(b, +b.dataset.n); });
   }
-  document.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { go2(b.dataset.go); scrollTo(0, 0); $('title').focus({ preventScroll: true }); }; });
+  document.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { go2(b.dataset.go); move($('title'), 'swap'); scrollTo(0, 0); $('title').focus({ preventScroll: true }); }; });
   $('ask').onclick = function () { show(1, true); };
   function use(x) { S = fresh(); S.shop = C.shops ? tab : C.name; S.why = x.why; S.what = x.what; ['price', 'ends', 'date', 'note'].forEach(function (k) { $(k).value = ''; }); $('what').value = x.what; $('later').checked = false; files = []; save(); show(STEPS.indexOf('what') + 1, true); }
   function row(box, title, line, label, fn) { var b = el('button', 'idea'), t = el('span'); b.type = 'button'; t.append(el('b', '', title), line); b.append(t, el('i', '', label)); b.onclick = fn; box.append(b); }
@@ -153,7 +171,7 @@
     if (!r) { var e = el('div', 'empty'); e.append(el('b', '', 'Your first results are coming'), 'They land here at the start of next month.'); box.append(e); }
     else {
       box.append(el('h2', 'first', r.month)); var g = el('div', 'nums');
-      r.nums.forEach(function (n) { var d = el('div'), up = n.cur - n.prev; d.append(el('b', '', num(n.cur)), el('span', '', n.label)); if (n.prev != null) d.append(el('i', up > 0 ? 'up1' : '', up === 0 ? 'Same as ' + r.before : (up > 0 ? 'Up from ' : 'Down from ') + num(n.prev))); g.append(d); });
+      r.nums.forEach(function (n) { var d = el('div'), up = n.cur - n.prev; var big = el('b', '', num(n.cur)); big.dataset.n = n.cur; d.append(big, el('span', '', n.label)); if (n.prev != null) d.append(el('i', up > 0 ? 'up1' : '', up === 0 ? 'Same as ' + r.before : (up > 0 ? 'Up from ' : 'Down from ') + num(n.prev))); g.append(d); });
       box.append(g); ul = el('ul', 'good'); r.good.forEach(function (x) { ul.append(el('li', '', x)); }); box.append(ul); if (r.note) box.append(el('p', 'say', r.note));
       var t = el('div', 'topp'), im = shot(r.top), c = el('div'); c.append(el('b', '', r.top.title), r.top.line); t.append(im, c); box.append(el('h2', '', 'Best post'), t);
     }
@@ -189,7 +207,7 @@
     hub();
     var all = CAL.posts.filter(mine), view = function (p) { return function () { post(all, all.indexOf(p)); }; };
     var tabs = $('tabs'); tabs.hidden = !C.shops; tabs.textContent = '';
-    if (C.shops) Object.keys(C.shops).forEach(function (s) { var b = el('button', '', s); b.type = 'button'; b.setAttribute('aria-pressed', s === tab); b.onclick = function () { tab = s; home(); }; tabs.append(b); });
+    if (C.shops) Object.keys(C.shops).forEach(function (s) { var b = el('button', '', s); b.type = 'button'; b.setAttribute('aria-pressed', s === tab); b.onclick = function () { tab = s; home(); go2(pane); }; tabs.append(b); });
 
     var coming = all.filter(function (p) { return (p.end || p.date) >= today() && state(p) !== 'posted'; }), first = coming[0], up = $('nextUp');
     up.hidden = !first; $('none').hidden = !!first || !CAL.updated; up.textContent = '';
@@ -379,12 +397,12 @@
     var dl = $('sum'); dl.textContent = '';
     [[TRADE ? 'Post' : 'Push', d.what], [d.job ? 'Suburb' : 'Price', d.price], [TRADE ? 'Type' : 'Why', d.why], ['When', whenTxt(d)], ['Ends', d.ends && nice(d.ends)], ['Photos', n ? n + ' sent' : '']].forEach(function (r) { if (!r[1]) return; var w = el('div'); w.append(el('dt', '', r[0]), el('dd', '', r[1])); dl.append(w); });
     try { localStorage.removeItem(KEY); } catch (e) {}
-    show(LAST + 1, true);
+    show(LAST + 1, true); var old = document.querySelector('[data-step=done] .tick'); if (old) old.remove(); document.querySelector('[data-step=done]').prepend(tick());
   }
   $('again').onclick = function () { reset(); history.pushState({ n: 0 }, ''); };
   $('later').checked = S.later && !!C.group; $('again').textContent = TRADE ? 'Send another one' : 'Push something else';
   history.replaceState({ n: 0 }, ''); show(0);
-  fetch('/request/' + CODE + '/calendar.json').then(function (r) { return r.json(); }).then(function (j) { CAL = j; if (step === 0) home(); }).catch(function () {});
+  fetch('/request/' + CODE + '/calendar.json').then(function (r) { return r.json(); }).then(function (j) { CAL = j; if (step === 0) { home(); enter(); } }).catch(function () {});
   fetch('/request/' + CODE + '/hub.json').then(function (r) { return r.json(); }).then(function (j) { HUB = j; if (step === 0) hub(); }).catch(function () {});
-  fetch('/api/content-answer?code=' + CODE + (TEST ? '&test=1' : '')).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { ANS = Object.assign(j.answers, ANS); if (step === 0 && !$('sheet').open) home(); }).catch(function () {});
+  fetch('/api/content-answer?code=' + CODE + (TEST ? '&test=1' : '')).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { ANS = Object.assign(j.answers, ANS); if (Object.keys(j.answers).length && step === 0 && !$('sheet').open) home(); }).catch(function () {});
 })();
