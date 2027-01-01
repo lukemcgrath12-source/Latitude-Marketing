@@ -7,7 +7,7 @@
   WHY[SG] = ['Season coming up', 'New in', 'On sale', 'Job we’re proud of', 'Lots of stock', 'Shop hours'];
   var KIND = ['A finished job', 'A job in progress', 'An offer', 'A service', 'A tip for customers', 'The team', 'Something else'];
   var ASK = { 'A finished job': ['What was the job?', C.eg], 'A job in progress': ['What’s the job?', C.eg], 'An offer': ['What’s the offer?', 'What people get'], 'A service': ['Which service?', C.eg], 'A tip for customers': ['What’s the tip?', 'Something you tell customers all the time'], 'The team': ['What’s the news?', 'New apprentice started'], 'Something else': ['What is it?', ''] };
-  var TITLE = { home: 'Your content calendar', shop: 'What do you want to push?', what: 'What do you want to push?', why: TRADE ? 'What do you want to post?' : 'Why now?', when: 'When should it go out?', photos: 'Got photos or a video?' };
+  var TITLE = { home: 'Latitude Hub', shop: 'What do you want to push?', what: 'What do you want to push?', why: TRADE ? 'What do you want to post?' : 'Why now?', when: 'When should it go out?', photos: 'Got photos or a video?' };
   var WHEN = [['asap', 'As soon as possible'], ['week', 'This week'], ['date', 'Pick a day'], ['luke', 'Luke can pick']];
   var $ = function (id) { return document.getElementById(id); };
   var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -124,6 +124,11 @@
   }
   $('shX').onclick = function () { $('sheet').close(); };
   $('sheet').onclick = function (e) { if (e.target === this) this.close(); };
+
+  // First visit only
+  try { if (!localStorage.getItem('hub-hello')) { $('hello').showModal(); $('helloT').focus(); } } catch (e) {}
+  $('helloX').onclick = function () { $('hello').close(); };
+  $('hello').onclose = function () { try { localStorage.setItem('hub-hello', '1'); } catch (e) {} };
 
   function home() {
     var all = CAL.posts.filter(mine), view = function (p) { return function () { post(all, all.indexOf(p)); }; };

@@ -123,6 +123,10 @@ h2{font-size:24px;font-weight:800;line-height:1.15;letter-spacing:-.01em}
 .sheet[open]{animation:up .24s cubic-bezier(.2,.8,.3,1)}
 .sheet::backdrop{background:rgba(14,36,63,.62)}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
+.hello{padding:30px 22px max(22px,env(safe-area-inset-bottom))}
+.hello h2{font-size:29px;outline:0}.hello p{font-size:18px;margin-top:8px}
+.hello ul{list-style:none;margin:18px 0 24px}
+.hello li{padding:13px 0;border-top:1px solid var(--hair);font-weight:700;font-size:18px}
 .shbar{position:sticky;top:0;z-index:2;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:8px 20px;font-weight:700;color:var(--muted);font-size:16px}
 .shbar button{border:0;background:none;font-weight:800;color:var(--ink);font-size:17px;min-height:48px;padding:0 0 0 20px}
 .shin{padding:0 20px 20px}
