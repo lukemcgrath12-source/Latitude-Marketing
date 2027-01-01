@@ -7,16 +7,16 @@
   WHY[SG] = ['Season coming up', 'New in', 'On sale', 'Job we’re proud of', 'Lots of stock', 'Shop hours'];
   var KIND = ['A finished job', 'A job in progress', 'An offer', 'A service', 'A tip for customers', 'The team', 'Something else'];
   var ASK = { 'A finished job': ['What was the job?', C.eg], 'A job in progress': ['What’s the job?', C.eg], 'An offer': ['What’s the offer?', 'What people get'], 'A service': ['Which service?', C.eg], 'A tip for customers': ['What’s the tip?', 'Something you tell customers all the time'], 'The team': ['What’s the news?', 'New apprentice started'], 'Something else': ['What is it?', ''] };
-  var TITLE = { shop: 'What do you want to push?', what: 'What do you want to push?', why: TRADE ? 'What do you want to post?' : 'Why now?', when: 'When should it go out?', photos: 'Got photos or a video?' };
+  var TITLE = { home: 'Your content calendar', shop: 'What do you want to push?', what: 'What do you want to push?', why: TRADE ? 'What do you want to post?' : 'Why now?', when: 'When should it go out?', photos: 'Got photos or a video?' };
   var WHEN = [['asap', 'As soon as possible'], ['week', 'This week'], ['date', 'Pick a day'], ['luke', 'Luke can pick']];
   var $ = function (id) { return document.getElementById(id); };
   var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-  var step = 1, busy = false, files = [], sentData = null;
+  var step = 0, busy = false, files = [], sentData = null;
   var fresh = function () { return { shop: C.shops ? '' : C.name, items: [], what: '', price: '', why: '', ends: '', when: '', date: '', note: '', later: false }; };
   var S = fresh();
   try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
   if (TRADE) S.shop = C.name;
-  function at() { return STEPS[step - 1] || 'done'; }
+  function at() { return step === 0 ? 'home' : STEPS[step - 1] || 'done'; }
   function job() { return S.why === 'A finished job' || S.why === 'A job in progress'; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function today() { var d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); }
@@ -32,22 +32,70 @@
     document.querySelectorAll('[data-step]').forEach(function (s) { s.hidden = s.dataset.step !== at(); });
     var logo = TRADE ? C.logo : n > 1 && C.shops[S.shop]; $('chip').hidden = !logo; if (logo) { $('chipImg').src = logo; $('chipImg').alt = S.shop; }
     $('title').textContent = TITLE[at()] || (C.group ? 'One more tap to send it' : 'Done. Luke’s got it.');
-    $('back').hidden = n === 1 || n > LAST; $('count').textContent = n > LAST ? '' : n + ' of ' + LAST;
-    $('bar').hidden = n > LAST; $('fill').style.width = (n - 1) / LAST * 100 + '%';
+    $('back').hidden = n === 0 || n > LAST; $('top').hidden = n === 0; $('count').textContent = n === 0 || n > LAST ? '' : n + ' of ' + LAST;
+    $('bar').hidden = n === 0 || n > LAST; $('fill').style.width = (n - 1) / LAST * 100 + '%';
     $('foot').hidden = n === 1 && !TRADE || TRADE && at() === 'why'; $('next').hidden = n > LAST; $('skip').hidden = true;
     $('wa').hidden = n <= LAST || !C.group; $('again').hidden = n <= LAST;
-    $('next').textContent = n === LAST ? 'Send' : 'Next';
-    draw(); scrollTo(0, 0);
+    $('next').textContent = n === 0 ? (TRADE ? 'Ask for a post' : 'Push something') : n === LAST ? 'Send' : 'Next';
+    if (n === 0) home(); else draw(); scrollTo(0, 0);
     if (push) { history.pushState({ n: n }, ''); $('title').focus({ preventScroll: true }); }
   }
   addEventListener('popstate', function (e) {
     if (busy) { history.pushState({ n: step }, ''); return; }
-    var n = e.state && e.state.n || 1;
+    var n = e.state && e.state.n || 0;
     if (step > LAST) { reset(); return; }
-    show(S.shop ? Math.min(n, LAST) : 1);
+    show(n && S.shop ? Math.min(n, LAST) : Math.min(n, 1));
   });
   $('back').onclick = function () { if (!busy) history.back(); };
-  function reset() { S = fresh(); files = []; sentData = null; try { localStorage.removeItem(KEY); } catch (e) {} ['what', 'price', 'ends', 'date', 'note'].forEach(function (k) { $(k).value = ''; }); $('later').checked = false; $('hits').textContent = ''; $('hint').hidden = true; show(1); }
+  function reset() { S = fresh(); files = []; sentData = null; try { localStorage.removeItem(KEY); } catch (e) {} ['what', 'price', 'ends', 'date', 'note'].forEach(function (k) { $(k).value = ''; }); $('later').checked = false; $('hits').textContent = ''; $('hint').hidden = true; if (TRADE) S.shop = C.name; show(0); }
+
+  /* Calendar and ideas */
+  var CAL = { posts: [], ideas: [] }, tab = C.shops ? Object.keys(C.shops)[0] : '', month = today().slice(0, 7);
+  var ST = { posted: 'Posted', booked: 'Booked in', planned: 'Planned', ok: 'Waiting on your OK' };
+  function mine(x) { return !x.shop || x.shop === tab; }
+  function short(v) { return new Date(v + 'T00:00:00').toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', ''); }
+  function state(p) { return p.status === 'booked' && !p.end && p.date < today() ? 'posted' : p.status; }
+  function home() {
+    var tabs = $('tabs'); tabs.hidden = !C.shops; tabs.textContent = '';
+    if (C.shops) Object.keys(C.shops).forEach(function (s) { var b = el('button', '', s); b.type = 'button'; b.setAttribute('aria-pressed', s === tab); b.onclick = function () { tab = s; home(); }; tabs.append(b); });
+    var all = CAL.posts.filter(mine), months = all.map(function (p) { return p.date.slice(0, 7); }).concat(today().slice(0, 7)).sort();
+    if (month < months[0]) month = months[0]; if (month > months[months.length - 1]) month = months[months.length - 1];
+    var y = +month.slice(0, 4), m = +month.slice(5) - 1, list = all.filter(function (p) { return p.date.slice(0, 7) === month; });
+    $('mName').textContent = new Date(y, m, 1).toLocaleDateString('en-AU', { month: 'long', year: 'numeric' });
+    $('mPrev').disabled = month <= months[0]; $('mNext').disabled = month >= months[months.length - 1];
+    var go = function (n) { return function () { var d = new Date(y, m + n, 1); month = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2); home(); }; };
+    $('mPrev').onclick = go(-1); $('mNext').onclick = go(1);
+    var grid = $('grid'); grid.textContent = ''; ['M', 'T', 'W', 'T', 'F', 'S', 'S'].forEach(function (d) { grid.append(el('b', '', d)); });
+    for (var i = (new Date(y, m, 1).getDay() + 6) % 7; i > 0; i--) grid.append(el('span'));
+    for (var day = 1, n = new Date(y, m + 1, 0).getDate(); day <= n; day++) (function (v) {
+      var on = list.filter(function (p) { return p.date === v; }), c;
+      if (on.length) {
+        var st = on.map(state), top = st.filter(function (s) { return s === 'need' || s === 'ok'; })[0] || st[0];
+        c = el('button', top, day); c.type = 'button'; c.setAttribute('aria-label', nice(v) + ': ' + on.map(function (p) { return p.title; }).join(', '));
+        c.onclick = function () { var d = document.querySelector('[data-date="' + v + '"]'); d.open = true; d.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
+      } else c = el('span', '', day);
+      if (v === today()) c.classList.add('now'); grid.append(c);
+    })(month + '-' + ('0' + day).slice(-2));
+    var ul = $('posts'); ul.textContent = '';
+    list.forEach(function (p) {
+      var li = el('li'), d = el('details'), s = el('summary'), t = el('span'), b = el('div', 'body'), th, st = state(p);
+      d.dataset.date = p.date;
+      if (p.img) { th = el('img', 'th'); th.src = p.img; th.alt = ''; th.loading = 'lazy'; } else th = el('span', 'th no', p.kind || 'Post');
+      t.append(el('span', 'd', short(p.date) + (p.end ? ' to ' + short(p.end) : p.time ? ', ' + p.time : '')), el('span', 'n', p.title), el('span', 'st ' + st, p.need && st === 'need' ? p.need : ST[st]));
+      s.append(th, t); d.append(s);
+      if (p.img) { var big = el('img'); big.src = p.img; big.alt = ''; big.loading = 'lazy'; b.append(big); }
+      b.append(p.text || ''); if (p.on && p.on.length) b.append(el('span', 'on', (p.kind ? p.kind + ' on ' : 'Goes on ') + p.on.join(' and ')));
+      d.append(b); li.append(d); ul.append(li);
+    });
+    $('none').hidden = all.some(function (p) { return p.date >= today() && state(p) !== 'posted'; });
+    var box = $('ideas'), ideas = CAL.ideas.filter(mine); box.textContent = ''; $('ideasT').hidden = !ideas.length;
+    ideas.forEach(function (x) {
+      var b = el('button', 'idea'), t = el('span'); b.type = 'button'; t.append(el('b', '', x.title), x.ask); b.append(t, el('i', '', 'Use it'));
+      b.onclick = function () { S = fresh(); S.shop = x.shop || C.name; S.why = x.why; S.what = x.what; ['price', 'ends', 'date', 'note'].forEach(function (k) { $(k).value = ''; }); $('what').value = x.what; $('later').checked = false; files = []; save(); show(STEPS.indexOf('what') + 1, true); };
+      box.append(b);
+    });
+    $('upd').textContent = CAL.updated ? 'Calendar last updated ' + nice(CAL.updated) + '.' : '';
+  }
 
   function draw() {
     if (at() === 'what') {
@@ -124,7 +172,8 @@
 
   $('form').addEventListener('submit', function (e) {
     e.preventDefault(); if (busy) return;
-    if (at() === 'what') { if (!thing()) { say(S.shop === GL ? 'Pick a product or type what it is.' : 'Type what it is.'); return; } document.activeElement.blur(); show(step + 1, true); }
+    if (step === 0) show(1, true);
+    else if (at() === 'what') { if (!thing()) { say(S.shop === GL ? 'Pick a product or type what it is.' : 'Type what it is.'); return; } document.activeElement.blur(); show(step + 1, true); }
     else if (at() === 'why') { if (!S.why) { say('Pick the closest one.'); return; } show(step + 1, true); }
     else if (at() === 'when') {
       if (!S.when) { say('Pick when it should go out.'); return; }
@@ -202,7 +251,8 @@
     try { localStorage.removeItem(KEY); } catch (e) {}
     show(LAST + 1, true);
   }
-  $('again').onclick = function () { reset(); history.pushState({ n: 1 }, ''); };
+  $('again').onclick = function () { reset(); history.pushState({ n: 0 }, ''); };
   $('later').checked = S.later && !!C.group; $('again').textContent = TRADE ? 'Send another one' : 'Push something else';
-  history.replaceState({ n: 1 }, ''); show(1);
+  history.replaceState({ n: 0 }, ''); show(0);
+  fetch('/request/' + CODE + '/calendar.json').then(function (r) { return r.json(); }).then(function (j) { CAL = j; if (step === 0) home(); }).catch(function () {});
 })();

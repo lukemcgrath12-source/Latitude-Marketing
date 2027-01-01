@@ -1,0 +1,36 @@
+{
+ "updated": "2027-01-01",
+ "posts": [],
+ "ideas": [
+  {
+   "title": "Booking January now",
+   "why": "An offer",
+   "what": "Send your plans, fixed-price quote in 48 hours",
+   "ask": "It’s already on your website. A site photo is all we need."
+  },
+  {
+   "title": "Bathroom rough-in",
+   "why": "A job in progress",
+   "what": "Bathroom rough-in before the tiles go on",
+   "ask": "Clean, wide photos with good light."
+  },
+  {
+   "title": "A new build, start to finish",
+   "why": "A finished job",
+   "what": "A new build from first visit to finished",
+   "ask": "Three or four photos from different stages."
+  },
+  {
+   "title": "The crew on site",
+   "why": "The team",
+   "what": "The LPS crew on site",
+   "ask": "A group photo at the start of the day."
+  },
+  {
+   "title": "Emergency call-out",
+   "why": "A finished job",
+   "what": "An emergency call-out",
+   "ask": "What happened, the suburb and a photo."
+  }
+ ]
+}

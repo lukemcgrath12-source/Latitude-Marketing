@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>What do you want to post? | Latitude Marketing</title>
-<meta property="og:title" content="What do you want to post?">
-<meta property="og:description" content="New Life Air. Takes a minute and goes straight to Luke at Latitude Marketing.">
-<meta name="apple-mobile-web-app-title" content="Post it">
+<title>Your content calendar | Latitude Marketing</title>
+<meta property="og:title" content="Your content calendar">
+<meta property="og:description" content="New Life Air. See what’s coming up and send us something to post.">
+<meta name="apple-mobile-web-app-title" content="My content">
 <meta name="theme-color" content="#0E243F">
 <link rel="icon" href="/Latitude_Marketing_Monogram_Navy.png">
 <link rel="apple-touch-icon" href="/request/icon.png">
@@ -18,11 +18,20 @@
 <form class="app" id="form" novalidate>
 <header class="head">
 <div class="brand"><img class="lm" src="/request/latitude.png" alt="Latitude Marketing"><span class="chip" id="chip" hidden><img id="chipImg" alt=""></span></div>
-<div class="top"><button class="back" id="back" type="button" hidden>Back</button><span class="count" id="count"></span></div>
+<div class="top" id="top"><button class="back" id="back" type="button" hidden>Back</button><span class="count" id="count"></span></div>
 <div class="bar" id="bar"><i id="fill"></i></div>
-<h1 id="title" tabindex="-1">What do you want to post?</h1>
+<h1 id="title" tabindex="-1">Your content calendar</h1>
 </header>
 <main>
+<section data-step="home">
+<div class="tabs" id="tabs" hidden></div>
+<div class="month" id="month"><div class="mhead"><button type="button" id="mPrev" aria-label="Month before"></button><h2 id="mName"></h2><button type="button" id="mNext" aria-label="Next month"></button></div><div class="grid" id="grid"></div></div>
+<ul class="posts" id="posts"></ul>
+<p class="quiet" id="none" hidden>Nothing booked in yet. Pick an idea below and we’ll get it in.</p>
+<h2 id="ideasT" hidden>Ideas for you</h2><div class="ideas" id="ideas"></div>
+<p class="quiet" id="upd"></p>
+</section>
+
 <section data-step="shop"></section>
 
 <section data-step="what" hidden><ul class="picked" id="picked"></ul>
