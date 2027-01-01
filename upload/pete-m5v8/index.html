@@ -209,8 +209,16 @@ input:focus,textarea:focus{outline:0;border-color:var(--blue)}
     try {
       var r = await fetch('/api/shop-request', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
       if (!r.ok) throw 0;
-    } catch (e) { lock(false, 'Try again'); say('That didn\u2019t send. Everything you filled in is still here. Check your signal and try again.'); return; }
+    } catch (e0) { try { await backup(data); } catch (e) { lock(false, 'Try again'); say('That didn\u2019t send. Everything you filled in is still here. Check your signal and try again.'); return; } }
     finish(data, urls.length, missed);
+  }
+  // If our own email fails, send it through Formspree like the other upload pages.
+  async function backup(d) {
+    var fd = new FormData();
+    fd.append('_subject', (TEST ? 'TEST ' : '') + d.shop + ': push ' + d.what);
+    [['Shop', d.shop], ['Push', d.what], ['Why', d.why], ['Price or deal', d.price], ['When', { asap: 'As soon as possible', week: 'Some time this week', luke: 'Luke to pick the day' }[d.when] || d.date], ['Ends', d.ends], ['Photos', d.files.join('\n') || d.media], ['Also', d.note]].forEach(function (r) { if (r[1]) fd.append(r[0], r[1]); });
+    var r = await fetch('https://formspree.io/f/mjglroqj', { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+    if (!r.ok) throw 0;
   }
   function finish(d, n, missed) {
     var nice = function (v) { return new Date(v + 'T00:00:00').toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' }); };
