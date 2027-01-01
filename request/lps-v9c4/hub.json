@@ -1,0 +1,86 @@
+{
+ "LPS Plumbing Group": {
+  "review": {
+   "link": "https://search.google.com/local/writereview?placeid=ChIJ6xN24CPHEmsRSk7zChaBmC0",
+   "text": "Thanks for having us out. If you were happy with the job, a quick Google review would really help LPS Plumbing Group. It takes 30 seconds:",
+   "name": "LPS Plumbing Group",
+   "qr": "/request/lps-v9c4/review-lpsplumbin.svg"
+  },
+  "dates": [
+   {
+    "date": "2027-03-11",
+    "title": "World Plumbing Day",
+    "idea": "A photo of the crew"
+   },
+   {
+    "date": "2027-03-28",
+    "title": "Easter Sunday",
+    "idea": "Your hours, and who to call over the long weekend"
+   },
+   {
+    "date": "2027-06-01",
+    "title": "First day of winter",
+    "idea": "Hot water systems working harder in the cold"
+   },
+   {
+    "date": "2027-06-30",
+    "title": "End of financial year",
+    "idea": "Jobs for businesses before 30 June"
+   },
+   {
+    "date": "2027-09-01",
+    "title": "First day of spring",
+    "idea": "Clear the drains before the storms"
+   }
+  ],
+  "scripts": [
+   {
+    "title": "Walk through a job",
+    "lines": [
+     "This is a bathroom we’re roughing in.",
+     "Here’s what goes in before the tiles.",
+     "Building or renovating? Send us your plans."
+    ]
+   }
+  ],
+  "tips": [
+   [
+    "Hold the phone upright",
+    "Wipe the lens first. Keep the light in front of you, not behind."
+   ],
+   [
+    "Get close",
+    "Stand about an arm’s length away so people can hear you."
+   ],
+   [
+    "Start with the good bit",
+    "Say the most interesting thing first. No hello, no intro."
+   ],
+   [
+    "Keep it to 20 seconds",
+    "One thing per video. Stop when you’ve said it."
+   ],
+   [
+    "Don’t redo it ten times",
+    "Two goes is plenty. Real beats polished."
+   ],
+   [
+    "Four photos per job",
+    "Before, halfway, finished, and one of you on the tools."
+   ],
+   [
+    "Keep it clean",
+    "Tools and rubbish out of the finished shot. Lights on."
+   ]
+  ],
+  "have": [
+   "Website and quote form",
+   "Google Ads",
+   "Instagram, starting this month"
+  ],
+  "next": {
+   "title": "Google profile posts",
+   "line": "Job photos on Google every week, and a review request after every job."
+  }
+ }
+}

@@ -34,10 +34,10 @@
     $('title').textContent = TITLE[at()] || (C.group ? 'One more tap to send it' : 'Done. Luke’s got it.');
     $('back').hidden = n === 0 || n > LAST; $('top').hidden = n === 0; $('count').textContent = n === 0 || n > LAST ? '' : n + ' of ' + LAST;
     $('bar').hidden = n === 0 || n > LAST; $('fill').style.width = (n - 1) / LAST * 100 + '%';
-    $('foot').hidden = n === 1 && !TRADE || TRADE && at() === 'why'; $('next').hidden = n > LAST; $('skip').hidden = true;
+    $('nav').hidden = n !== 0; $('foot').hidden = n === 0 || n === 1 && !TRADE || TRADE && at() === 'why'; $('next').hidden = n > LAST; $('skip').hidden = true;
     $('wa').hidden = n <= LAST || !C.group; $('again').hidden = n <= LAST;
     $('next').textContent = n === 0 ? (TRADE ? 'Ask for a post' : 'Push something') : n === LAST ? 'Send' : 'Next';
-    if (n === 0) home(); else draw(); scrollTo(0, 0);
+    if (n === 0) { home(); go2(pane); } else draw(); scrollTo(0, 0);
     if (push) { history.pushState({ n: n }, ''); $('title').focus({ preventScroll: true }); }
   }
   addEventListener('popstate', function (e) {
@@ -130,7 +130,63 @@
   $('helloX').onclick = function () { $('hello').close(); };
   $('hello').onclose = function () { try { localStorage.setItem('hub-hello', '1'); } catch (e) {} };
 
+  /* Calendar, Ideas, Results, More */
+  var HUB = {}, pane = 'home', HEAD = { home: 'Latitude Hub', ideas: 'Ideas', results: 'Results', more: 'More' };
+  function go2(k) {
+    pane = k; document.querySelectorAll('[data-pane]').forEach(function (x) { x.hidden = x.dataset.pane !== k; });
+    document.querySelectorAll('[data-go]').forEach(function (b) { if (b.dataset.go === k) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    $('title').textContent = HEAD[k]; $('form').classList.toggle('flat', k !== 'home');
+  }
+  document.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { go2(b.dataset.go); scrollTo(0, 0); $('title').focus({ preventScroll: true }); }; });
+  $('ask').onclick = function () { show(1, true); };
+  function use(x) { S = fresh(); S.shop = C.shops ? tab : C.name; S.why = x.why; S.what = x.what; ['price', 'ends', 'date', 'note'].forEach(function (k) { $(k).value = ''; }); $('what').value = x.what; $('later').checked = false; files = []; save(); show(STEPS.indexOf('what') + 1, true); }
+  function row(box, title, line, label, fn) { var b = el('button', 'idea'), t = el('span'); b.type = 'button'; t.append(el('b', '', title), line); b.append(t, el('i', '', label)); b.onclick = fn; box.append(b); }
+  function num(n) { return n.toLocaleString('en-AU'); }
+  function hub() {
+    var who = C.shops ? tab : C.name, h = HUB[who] || {}, box, ul;
+    var dates = (h.dates || []).filter(function (d) { return d.date >= today(); }); box = $('dates'); box.textContent = ''; $('datesBox').hidden = !dates.length;
+    dates.forEach(function (d) { row(box, d.title, short(d.date) + '. ' + d.idea + '.', 'Plan it', function () { use({ why: d.why || (TRADE ? 'Something else' : 'Event or occasion'), what: d.title + ': ' + d.idea.charAt(0).toLowerCase() + d.idea.slice(1) }); }); });
+    $('filmBox').hidden = !h.tips; box = $('scripts'); box.textContent = ''; (h.scripts || []).forEach(function (s) { var d = el('div', 'script'), ol = el('ol'); s.lines.forEach(function (l) { ol.append(el('li', '', l)); }); d.append(el('b', '', s.title), ol); box.append(d); });
+    ul = $('tips'); ul.textContent = ''; (h.tips || []).forEach(function (t) { var li = el('li'); li.append(el('b', '', t[0]), t[1]); ul.append(li); });
+
+    box = $('results'); box.textContent = ''; var r = h.results;
+    if (!r) { var e = el('div', 'empty'); e.append(el('b', '', 'Your first results are coming'), 'They land here at the start of next month.'); box.append(e); }
+    else {
+      box.append(el('h2', 'first', r.month)); var g = el('div', 'nums');
+      r.nums.forEach(function (n) { var d = el('div'), up = n.cur - n.prev; d.append(el('b', '', num(n.cur)), el('span', '', n.label)); if (n.prev != null) d.append(el('i', up > 0 ? 'up1' : '', up === 0 ? 'Same as ' + r.before : (up > 0 ? 'Up from ' : 'Down from ') + num(n.prev))); g.append(d); });
+      box.append(g); ul = el('ul', 'good'); r.good.forEach(function (x) { ul.append(el('li', '', x)); }); box.append(ul); if (r.note) box.append(el('p', 'say', r.note));
+      var t = el('div', 'topp'), im = shot(r.top), c = el('div'); c.append(el('b', '', r.top.title), r.top.line); t.append(im, c); box.append(el('h2', '', 'Best post'), t);
+    }
+
+    var v = h.review; $('revBox').hidden = !v;
+    if (v) {
+      var full = v.text + ' ' + v.link; $('revTxt').textContent = full; $('revQr').src = v.qr; $('revSms').href = 'sms:?&body=' + encodeURIComponent(full); $('revCopy').textContent = 'Copy it';
+      $('revCopy').onclick = function () { var b = this; navigator.clipboard.writeText(full).then(function () { b.textContent = 'Copied'; }, function () { getSelection().selectAllChildren($('revTxt')); b.textContent = 'Hold the message to copy'; }); };
+    }
+    ul = $('have'); ul.textContent = ''; $('haveBox').hidden = !h.have; (h.have || []).forEach(function (x) { ul.append(el('li', '', x)); });
+    $('nextBox').hidden = !h.next; var b = $('nextGo'); b.disabled = false; b.textContent = 'Tell me more';
+    if (h.next) { $('nextT').textContent = 'Worth adding: ' + (/^Google/.test(h.next.title) ? h.next.title : h.next.title.charAt(0).toLowerCase() + h.next.title.slice(1)); $('nextL').textContent = h.next.line; b.onclick = function () { b.disabled = true; b.textContent = 'Sending…'; quick('Tell me more: ' + h.next.title, 'Wants to know more', []).then(function () { b.textContent = 'Luke will be in touch'; }, function () { b.disabled = false; b.textContent = 'Didn’t send, try again'; }); }; }
+  }
+  // Small requests that skip the questions: photo drops and "tell me more".
+  async function quick(what, why, urls) {
+    var d = { code: CODE, shop: C.shops ? tab : C.name, what: what, products: [], trade: true, why: why, price: '', when: 'luke', date: '', ends: '', note: '', files: urls, media: '' }; if (TEST) d.test = true;
+    try { var r = await fetch('/api/content-request', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) }); if (!r.ok) throw 0; } catch (e) { await backup(d); }
+  }
+  var dropping = false;
+  $('dropFiles').onchange = async function () {
+    var inp = this, list = [].slice.call(inp.files), m = $('dropMsg'), lab = $('dropLab').firstChild, tell = function (t, bad) { m.textContent = t; m.hidden = !t; m.classList.toggle('fine', !bad); };
+    if (!list.length || dropping) return; if (list.some(function (f) { return f.size > MAX; })) { inp.value = ''; tell('One of those is too big to send here. Try a shorter video.', true); return; }
+    dropping = true; inp.disabled = true; tell('');
+    try {
+      var up = (await import('https://esm.sh/@vercel/blob@2.9.0/client')).upload, urls = [];
+      for (var i = 0; i < list.length; i++) { lab.data = 'Sending ' + (i + 1) + ' of ' + list.length + '…'; urls.push((await up(FOLDER + list[i].name.replace(/[^\w.\-]+/g, '_'), list[i], { access: 'public', handleUploadUrl: '/api/upload', clientPayload: JSON.stringify({ code: CODE }), multipart: list[i].size > 2e7 })).url); }
+      await quick($('dropWhat').value.trim() || 'Photos to use any time', 'Photo drop', urls); $('dropWhat').value = ''; tell(list.length === 1 ? 'Got it, thanks.' : 'Got all ' + list.length + ', thanks.');
+    } catch (e) { tell('That didn’t send. Check your signal and try again.', true); }
+    dropping = false; inp.disabled = false; inp.value = ''; lab.data = 'Choose photos or video';
+  };
+
   function home() {
+    hub();
     var all = CAL.posts.filter(mine), view = function (p) { return function () { post(all, all.indexOf(p)); }; };
     var tabs = $('tabs'); tabs.hidden = !C.shops; tabs.textContent = '';
     if (C.shops) Object.keys(C.shops).forEach(function (s) { var b = el('button', '', s); b.type = 'button'; b.setAttribute('aria-pressed', s === tab); b.onclick = function () { tab = s; home(); }; tabs.append(b); });
@@ -167,11 +223,7 @@
     var key = $('key'); key.textContent = ''; if (flag) key.append(el('li', '', 'Waiting on you')); if (month === today().slice(0, 7)) key.append(el('li', 'k2', 'Today'));
 
     var box = $('ideas'), ideas = CAL.ideas.filter(mine); box.textContent = ''; $('ideasBox').hidden = !ideas.length;
-    ideas.forEach(function (x) {
-      var b = el('button', 'idea'), t = el('span'); b.type = 'button'; t.append(el('b', '', x.title), x.ask); b.append(t, el('i', '', 'Use it'));
-      b.onclick = function () { S = fresh(); S.shop = x.shop || C.name; S.why = x.why; S.what = x.what; ['price', 'ends', 'date', 'note'].forEach(function (k) { $(k).value = ''; }); $('what').value = x.what; $('later').checked = false; files = []; save(); show(STEPS.indexOf('what') + 1, true); };
-      box.append(b);
-    });
+    ideas.forEach(function (x) { row(box, x.title, x.ask, 'Use it', function () { use(x); }); });
     $('upd').textContent = CAL.updated ? 'Last updated ' + nice(CAL.updated) + '.' : '';
   }
 
@@ -333,5 +385,6 @@
   $('later').checked = S.later && !!C.group; $('again').textContent = TRADE ? 'Send another one' : 'Push something else';
   history.replaceState({ n: 0 }, ''); show(0);
   fetch('/request/' + CODE + '/calendar.json').then(function (r) { return r.json(); }).then(function (j) { CAL = j; if (step === 0) home(); }).catch(function () {});
+  fetch('/request/' + CODE + '/hub.json').then(function (r) { return r.json(); }).then(function (j) { HUB = j; if (step === 0) hub(); }).catch(function () {});
   fetch('/api/content-answer?code=' + CODE + (TEST ? '&test=1' : '')).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { ANS = Object.assign(j.answers, ANS); if (step === 0 && !$('sheet').open) home(); }).catch(function () {});
 })();

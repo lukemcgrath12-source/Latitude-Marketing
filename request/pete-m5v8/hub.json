@@ -1,0 +1,219 @@
+{
+ "The Gymea Lily": {
+  "results": {
+   "month": "December 2026",
+   "before": "November",
+   "nums": [
+    {
+     "label": "Website visits",
+     "cur": 12727,
+     "prev": 7498
+    },
+    {
+     "label": "Facebook views",
+     "cur": 112711,
+     "prev": 93099
+    },
+    {
+     "label": "Instagram views",
+     "cur": 14037,
+     "prev": 7197
+    },
+    {
+     "label": "Likes, comments and shares",
+     "cur": 588,
+     "prev": 319
+    }
+   ],
+   "good": [
+    "Visits to the website from social media nearly doubled, from 237 to 446.",
+    "Facebook likes, comments and shares almost tripled, from 133 to 377."
+   ],
+   "top": {
+    "title": "Merry Christmas from our shop to your table",
+    "line": "Best Instagram post, 1,424 views",
+    "img": "/request/pete-m5v8/cal/top-gl1.jpg"
+   }
+  },
+  "review": {
+   "link": "https://search.google.com/local/writereview?placeid=ChIJtYxahHHHEmsR46pkY05Xzm4",
+   "text": "Thanks for shopping with us. If you’ve got a minute, a quick Google review really helps The Gymea Lily:",
+   "name": "The Gymea Lily",
+   "qr": "/request/pete-m5v8/review-thegymeali.svg"
+  },
+  "dates": [
+   {
+    "date": "2027-02-14",
+    "title": "Valentine’s Day",
+    "idea": "Candles and gifts"
+   },
+   {
+    "date": "2027-03-28",
+    "title": "Easter Sunday",
+    "idea": "Table settings, serving platters and gifts"
+   },
+   {
+    "date": "2027-05-09",
+    "title": "Mother’s Day",
+    "idea": "Gifts for Mum"
+   },
+   {
+    "date": "2027-09-05",
+    "title": "Father’s Day",
+    "idea": "Barware and barbecue gifts"
+   }
+  ],
+  "scripts": [
+   {
+    "title": "Pete’s Pick",
+    "lines": [
+     "This is my pick of the week.",
+     "Here’s why I like it.",
+     "It’s [price], and it’s in store now."
+    ]
+   }
+  ],
+  "tips": [
+   [
+    "Hold the phone upright",
+    "Wipe the lens first. Keep the light in front of you, not behind."
+   ],
+   [
+    "Get close",
+    "Stand about an arm’s length away so people can hear you."
+   ],
+   [
+    "Start with the good bit",
+    "Say the most interesting thing first. No hello, no intro."
+   ],
+   [
+    "Keep it to 20 seconds",
+    "One thing per video. Stop when you’ve said it."
+   ],
+   [
+    "Don’t redo it ten times",
+    "Two goes is plenty. Real beats polished."
+   ]
+  ],
+  "have": [
+   "Facebook and Instagram posts",
+   "Facebook and Instagram ads",
+   "Emails to your customers",
+   "Website updates"
+  ],
+  "next": {
+   "title": "More people on your email list",
+   "line": "Only a small share of orders have a name attached. A sign-up at the counter means you can bring those customers back."
+  }
+ },
+ "SportsGift Trophies": {
+  "results": {
+   "month": "December 2026",
+   "before": "November",
+   "nums": [
+    {
+     "label": "Direction requests",
+     "cur": 84,
+     "prev": 46
+    },
+    {
+     "label": "Google profile views",
+     "cur": 597,
+     "prev": 635
+    },
+    {
+     "label": "Website clicks from Google",
+     "cur": 38,
+     "prev": 41
+    },
+    {
+     "label": "Calls from Google",
+     "cur": 11,
+     "prev": 14
+    }
+   ],
+   "good": [
+    "84 people asked Google for directions to the shop, up from 46.",
+    "Calls, clicks and directions from Google went from 101 to 133 all up."
+   ],
+   "top": {
+    "title": "Merry Christmas from Pete and the family",
+    "line": "Best Instagram post, 66 views",
+    "img": "/request/pete-m5v8/cal/top-sg1.jpg"
+   }
+  },
+  "review": {
+   "link": "https://www.sportsgift.com.au/google-review",
+   "text": "Thanks for ordering with SportsGift Trophies. If you were happy with your awards, a quick Google review really helps us:",
+   "name": "SportsGift Trophies",
+   "qr": "/request/pete-m5v8/review-sportsgift.svg"
+  },
+  "dates": [
+   {
+    "date": "2027-03-05",
+    "title": "Summer presentations",
+    "idea": "Last orders for summer comp trophies",
+    "why": "Season coming up"
+   },
+   {
+    "date": "2027-04-12",
+    "title": "Winter rego",
+    "idea": "Get in front of club committees",
+    "why": "Season coming up"
+   },
+   {
+    "date": "2027-07-05",
+    "title": "Winter presentations",
+    "idea": "Orders open for footy, netball and soccer",
+    "why": "Season coming up"
+   },
+   {
+    "date": "2027-09-27",
+    "title": "School and staff awards",
+    "idea": "End of year presentations and corporate awards",
+    "why": "Season coming up"
+   }
+  ],
+  "scripts": [
+   {
+    "title": "The strangest thing we’ve engraved",
+    "lines": [
+     "The strangest thing we’ve ever been asked to engrave was…",
+     "Say what it was and who it was for.",
+     "Reckon you can beat it? Tell us below."
+    ]
+   }
+  ],
+  "tips": [
+   [
+    "Hold the phone upright",
+    "Wipe the lens first. Keep the light in front of you, not behind."
+   ],
+   [
+    "Get close",
+    "Stand about an arm’s length away so people can hear you."
+   ],
+   [
+    "Start with the good bit",
+    "Say the most interesting thing first. No hello, no intro."
+   ],
+   [
+    "Keep it to 20 seconds",
+    "One thing per video. Stop when you’ve said it."
+   ],
+   [
+    "Don’t redo it ten times",
+    "Two goes is plenty. Real beats polished."
+   ]
+  ],
+  "have": [
+   "Instagram posts and stories",
+   "Google profile posts",
+   "Website and quote form"
+  ],
+  "next": {
+   "title": "Order reminders for clubs",
+   "line": "One email to every club about a month before presentation night, so they order from you first."
+  }
+ }
+}

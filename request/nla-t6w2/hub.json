@@ -1,0 +1,119 @@
+{
+ "New Life Air": {
+  "results": {
+   "month": "December 2026",
+   "before": "November",
+   "nums": [
+    {
+     "label": "Facebook views",
+     "cur": 1702
+    },
+    {
+     "label": "Instagram views",
+     "cur": 551
+    },
+    {
+     "label": "Google profile views",
+     "cur": 63,
+     "prev": 63
+    },
+    {
+     "label": "Website clicks from Google",
+     "cur": 3,
+     "prev": 0
+    }
+   ],
+   "good": [
+    "December was your first month of regular posts.",
+    "Google sent its first 3 visitors to your website."
+   ],
+   "top": {
+    "title": "Meet Sam, the owner of New Life Air",
+    "line": "Best Instagram post, 111 views",
+    "img": "/request/nla-t6w2/cal/top-nla1.jpg"
+   }
+  },
+  "review": {
+   "link": "https://search.google.com/local/writereview?placeid=ChIJY045pfZS6qMRB4l2NKqkcJU",
+   "text": "Thanks for having us out. If you were happy with the job, a quick Google review would really help New Life Air. It takes 30 seconds:",
+   "name": "New Life Air",
+   "qr": "/request/nla-t6w2/review-newlifeair.svg"
+  },
+  "dates": [
+   {
+    "date": "2027-02-28",
+    "title": "Last weeks of summer",
+    "idea": "Repairs and installs while it’s still hot"
+   },
+   {
+    "date": "2027-03-28",
+    "title": "Easter Sunday",
+    "idea": "Your hours, and who to call over the long weekend"
+   },
+   {
+    "date": "2027-06-01",
+    "title": "First day of winter",
+    "idea": "Reverse cycle heating, and a check before it gets cold"
+   },
+   {
+    "date": "2027-06-30",
+    "title": "End of financial year",
+    "idea": "Installs for offices and shops before 30 June"
+   },
+   {
+    "date": "2027-09-01",
+    "title": "First day of spring",
+    "idea": "Book a service before the summer rush"
+   }
+  ],
+  "scripts": [
+   {
+    "title": "What I do on a service",
+    "lines": [
+     "Here’s what I do on a service.",
+     "Filters out and cleaned. Then I check the refrigerant.",
+     "Then I run it and test it’s cooling the way it should.",
+     "If something needs doing, I’ll tell you straight."
+    ]
+   }
+  ],
+  "tips": [
+   [
+    "Hold the phone upright",
+    "Wipe the lens first. Keep the light in front of you, not behind."
+   ],
+   [
+    "Get close",
+    "Stand about an arm’s length away so people can hear you."
+   ],
+   [
+    "Start with the good bit",
+    "Say the most interesting thing first. No hello, no intro."
+   ],
+   [
+    "Keep it to 20 seconds",
+    "One thing per video. Stop when you’ve said it."
+   ],
+   [
+    "Don’t redo it ten times",
+    "Two goes is plenty. Real beats polished."
+   ],
+   [
+    "Four photos per job",
+    "Before, halfway, finished, and one of you on the tools."
+   ],
+   [
+    "Keep it clean",
+    "Tools and rubbish out of the finished shot. Lights on."
+   ]
+  ],
+  "have": [
+   "Instagram and Facebook posts",
+   "Website"
+  ],
+  "next": {
+   "title": "Google profile posts",
+   "line": "A post and fresh job photos on Google every week, so you look active when someone searches for air con."
+  }
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "GR Plumbing Maintenance": {
+  "dates": [
+   {
+    "date": "2027-03-11",
+    "title": "World Plumbing Day",
+    "idea": "A photo of the crew"
+   },
+   {
+    "date": "2027-03-28",
+    "title": "Easter Sunday",
+    "idea": "Your hours, and who to call over the long weekend"
+   },
+   {
+    "date": "2027-06-01",
+    "title": "First day of winter",
+    "idea": "Hot water systems working harder in the cold"
+   },
+   {
+    "date": "2027-06-30",
+    "title": "End of financial year",
+    "idea": "Jobs for businesses before 30 June"
+   },
+   {
+    "date": "2027-09-01",
+    "title": "First day of spring",
+    "idea": "Clear the drains before the storms"
+   }
+  ],
+  "scripts": [
+   {
+    "title": "A job you’re on",
+    "lines": [
+     "We got called out to a blocked drain.",
+     "Here’s what was causing it.",
+     "Here’s how we fixed it."
+    ]
+   }
+  ],
+  "tips": [
+   [
+    "Hold the phone upright",
+    "Wipe the lens first. Keep the light in front of you, not behind."
+   ],
+   [
+    "Get close",
+    "Stand about an arm’s length away so people can hear you."
+   ],
+   [
+    "Start with the good bit",
+    "Say the most interesting thing first. No hello, no intro."
+   ],
+   [
+    "Keep it to 20 seconds",
+    "One thing per video. Stop when you’ve said it."
+   ],
+   [
+    "Don’t redo it ten times",
+    "Two goes is plenty. Real beats polished."
+   ],
+   [
+    "Four photos per job",
+    "Before, halfway, finished, and one of you on the tools."
+   ],
+   [
+    "Keep it clean",
+    "Tools and rubbish out of the finished shot. Lights on."
+   ]
+  ],
+  "have": [
+   "Facebook and Instagram posts",
+   "Google profile setup"
+  ],
+  "next": {
+   "title": "Your own website",
+   "line": "One page with your services, your area and a call button, so people who find you can check you out and ring."
+  }
+ }
+}

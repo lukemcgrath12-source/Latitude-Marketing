@@ -25,15 +25,37 @@
 <main>
 <section data-step="home">
 <div class="tabs" id="tabs" hidden></div>
+<div data-pane="home">
 <button class="next" id="nextUp" type="button" hidden></button>
 <div class="empty" id="none" hidden><b>Nothing booked in yet</b>Pick an idea below and we’ll get it in.</div>
 <div id="needBox" hidden><h2>We need from you</h2><ul class="needs" id="needs"></ul></div>
 <div class="mhead"><h2 id="mName"></h2><span><button type="button" id="mPrev" aria-label="Month before"></button><button type="button" id="mNext" aria-label="Next month"></button></span></div>
 <div class="grid" id="grid"></div>
 <ul class="key" id="key"></ul>
-<div id="ideasBox" hidden><h2>Ideas for you</h2><div class="ideas" id="ideas"></div></div>
 <p class="quiet" id="upd"></p>
+</div>
+
+<div data-pane="ideas" hidden>
+<div id="ideasBox" hidden><h2>Ideas for you</h2><div class="ideas" id="ideas"></div></div>
+<div id="datesBox" hidden><h2>Dates to plan for</h2><div class="ideas" id="dates"></div></div>
+<div id="filmBox" hidden><h2>What to say on camera</h2><div id="scripts"></div><h2>Filming tips</h2><ul class="tips" id="tips"></ul></div>
+</div>
+
+<div data-pane="results" hidden><div id="results"></div></div>
+
+<div data-pane="more" hidden>
+<div id="revBox" hidden><h2>Get a Google review</h2><p class="say">Ask right after the job or sale, while they’re happy.</p>
+<blockquote id="revTxt"></blockquote><div class="two2"><a class="btn" id="revSms">Text it</a><button class="btn line" id="revCopy" type="button">Copy it</button></div>
+<div class="qr"><img id="revQr" alt="Code that opens your Google review page"><p>With the customer now? They can scan this.</p></div></div>
+<div><h2>Drop in photos</h2><p class="say">Any time, no post needed. We’ll use them when they fit.</p>
+<label class="q" for="dropWhat">What are they of?</label><input type="text" id="dropWhat" maxlength="200" autocomplete="off">
+<label class="btn up" id="dropLab">Choose photos or video<input type="file" id="dropFiles" multiple accept="image/*,video/*"></label><p class="err" id="dropMsg" role="status" hidden></p></div>
+<div id="haveBox" hidden><h2>What we look after</h2><ul class="have" id="have"></ul></div>
+<div class="grow" id="nextBox" hidden><h2 id="nextT"></h2><p id="nextL"></p><button class="btn" id="nextGo" type="button">Tell me more</button></div>
+<div><h2>Talk to Luke</h2><div class="two2"><a class="btn" href="https://calendar.app.google/sny8ZdgEvymqWDHA6" target="_blank" rel="noopener">Book a call</a><a class="btn line" href="sms:+61435547317">Send a text</a></div></div>
+</div>
 </section>
+
 
 <section data-step="shop"><p class="q">Which shop is it for?</p>
 <div class="shops">
@@ -63,6 +85,7 @@
 
 <section data-step="done" hidden><p class="lead" id="doneTxt"></p><p class="lead" id="wordsRow" hidden>Photos there but no words? <a id="words" target="_blank" rel="noopener" style="color:inherit;font-weight:700">Send the words</a></p><dl class="sum" id="sum"></dl></section>
 </main>
+<nav class="nav" id="nav" aria-label="Latitude Hub"><button type="button" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 10h16M9 3v4M15 3v4"/></svg>Calendar</button><button type="button" data-go="ideas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Ideas</button><button type="button" class="plus2" id="ask"><span aria-hidden="true"></span>Push it</button><button type="button" data-go="results"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Results</button><button type="button" data-go="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>More</button></nav>
 <div class="foot" id="foot" hidden>
 <p class="err" id="msg" role="alert" hidden></p>
 <button class="btn" id="next" type="submit">Next</button>
@@ -73,7 +96,7 @@
 </form>
 <dialog class="sheet hello" id="hello" aria-labelledby="helloT"><h2 id="helloT" tabindex="-1">Welcome to Latitude Hub</h2>
 <p>Your page for everything we’re posting.</p>
-<ul><li>See what’s coming up</li><li>OK your posts, or ask for a change</li><li>Send photos, or ask for something new</li></ul>
+<ul><li>See what’s coming up</li><li>OK your posts, or ask for a change</li><li>Send photos, or ask for something new</li><li>Check your results each month</li></ul>
 <button class="btn" id="helloX" type="button">Have a look</button></dialog>
 <dialog class="sheet" id="sheet" aria-labelledby="shT"><div class="shbar"><span id="shN"></span><button type="button" id="shX">Close</button></div>
 <div class="shin" id="shIn"></div><div class="shnav"><button type="button" id="shP">Earlier</button><button type="button" id="shF">Later</button></div></dialog>

@@ -1,0 +1,122 @@
+{
+ "REPAIR HVAC SERVICES": {
+  "results": {
+   "month": "December 2026",
+   "before": "November",
+   "nums": [
+    {
+     "label": "Calls from Google",
+     "cur": 22,
+     "prev": 12
+    },
+    {
+     "label": "Google profile views",
+     "cur": 969,
+     "prev": 789
+    },
+    {
+     "label": "Website clicks from Google",
+     "cur": 24,
+     "prev": 17
+    },
+    {
+     "label": "Instagram views",
+     "cur": 2490,
+     "prev": 6387
+    }
+   ],
+   "good": [
+    "Calls from your Google profile nearly doubled, from 12 to 22.",
+    "Calls, clicks, directions and chats from Google went from 78 to 98."
+   ],
+   "top": {
+    "title": "Merry Christmas from Jack and Zac",
+    "line": "Best Instagram post, 658 views",
+    "img": "/request/repair-k8d5/cal/top-rep1.jpg"
+   },
+   "note": "We posted less over Christmas, so Instagram views were down."
+  },
+  "review": {
+   "link": "https://search.google.com/local/writereview?placeid=ChIJVXQ1CbW3EmsR4AFnDXeUp7A",
+   "text": "Thanks for having us out. If you were happy with the job, a quick Google review would really help REPAIR HVAC SERVICES. It takes 30 seconds:",
+   "name": "REPAIR HVAC SERVICES",
+   "qr": "/request/repair-k8d5/review-repairhvac.svg"
+  },
+  "dates": [
+   {
+    "date": "2027-02-28",
+    "title": "Last weeks of summer",
+    "idea": "Repairs and installs while it’s still hot"
+   },
+   {
+    "date": "2027-03-28",
+    "title": "Easter Sunday",
+    "idea": "Your hours, and who to call over the long weekend"
+   },
+   {
+    "date": "2027-06-01",
+    "title": "First day of winter",
+    "idea": "Reverse cycle heating, and a check before it gets cold"
+   },
+   {
+    "date": "2027-06-30",
+    "title": "End of financial year",
+    "idea": "Installs for offices and shops before 30 June"
+   },
+   {
+    "date": "2027-09-01",
+    "title": "First day of spring",
+    "idea": "Book a service before the summer rush"
+   }
+  ],
+  "scripts": [
+   {
+    "title": "A breakdown you fixed",
+    "lines": [
+     "This one stopped cooling on the hottest day of the week.",
+     "Here’s what was wrong.",
+     "Here’s how we fixed it."
+    ]
+   }
+  ],
+  "tips": [
+   [
+    "Hold the phone upright",
+    "Wipe the lens first. Keep the light in front of you, not behind."
+   ],
+   [
+    "Get close",
+    "Stand about an arm’s length away so people can hear you."
+   ],
+   [
+    "Start with the good bit",
+    "Say the most interesting thing first. No hello, no intro."
+   ],
+   [
+    "Keep it to 20 seconds",
+    "One thing per video. Stop when you’ve said it."
+   ],
+   [
+    "Don’t redo it ten times",
+    "Two goes is plenty. Real beats polished."
+   ],
+   [
+    "Four photos per job",
+    "Before, halfway, finished, and one of you on the tools."
+   ],
+   [
+    "Keep it clean",
+    "Tools and rubbish out of the finished shot. Lights on."
+   ]
+  ],
+  "have": [
+   "Instagram and Facebook posts",
+   "Google profile posts",
+   "Website"
+  ],
+  "next": {
+   "title": "Google Ads",
+   "line": "Be at the top when someone searches for air con repairs near you, on the days it’s hot and they need it now."
+  }
+ }
+}
