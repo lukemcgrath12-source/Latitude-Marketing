@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Latitude Hub</title>
+<meta property="og:title" content="Latitude Hub">
+<meta property="og:description" content="LPS Plumbing Group. See what’s coming up and send us something to post.">
+<meta name="apple-mobile-web-app-title" content="Latitude Hub">
+<meta name="theme-color" content="#0E243F">
+<link rel="icon" href="/Latitude_Marketing_Monogram_Navy.png">
+<link rel="apple-touch-icon" href="/request/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
+<link rel="stylesheet" href="/request/form.css">
+</head>
+<body>
+<form class="app" id="form" novalidate>
+<header class="head">
+<div class="brand"><img class="lm" src="/request/latitude.png" alt="Latitude Marketing"><span class="chip dark" id="chip" hidden><img id="chipImg" alt=""></span></div>
+<div class="top" id="top"><button class="back" id="back" type="button" hidden>Back</button><span class="count" id="count"></span></div>
+<div class="bar" id="bar"><i id="fill"></i></div>
+<h1 id="title" tabindex="-1">Latitude Hub</h1>
+</header>
+<main>
+<section data-step="home">
+<div class="tabs" id="tabs" hidden></div>
+<button class="next" id="nextUp" type="button" hidden></button>
+<div class="empty" id="none" hidden><b>Nothing booked in yet</b>Pick an idea below and we’ll get it in.</div>
+<div id="needBox" hidden><h2>We need from you</h2><ul class="needs" id="needs"></ul></div>
+<div class="mhead"><h2 id="mName"></h2><span><button type="button" id="mPrev" aria-label="Month before"></button><button type="button" id="mNext" aria-label="Next month"></button></span></div>
+<div class="grid" id="grid"></div>
+<ul class="key" id="key"></ul>
+<div id="ideasBox" hidden><h2>Ideas for you</h2><div class="ideas" id="ideas"></div></div>
+<p class="quiet" id="upd"></p>
+</section>
+
+<section data-step="shop"></section>
+
+<section data-step="what" hidden><ul class="picked" id="picked"></ul>
+<label class="q" for="what" id="whatLabel">Search the shop, or just type it</label>
+<input type="search" id="what" maxlength="200" autocomplete="off" autocorrect="off" enterkeyhint="next">
+<p class="quiet" id="hint" aria-live="polite" hidden></p>
+<ul class="hits" id="hits"></ul>
+<div class="sub" id="priceBox"><label class="q" for="price" id="priceLabel">Price or deal <small id="priceOpt">if there is one</small></label>
+<input type="text" id="price" maxlength="200" autocomplete="off" enterkeyhint="next"></div></section>
+
+<section data-step="why" hidden><div class="opts" id="why"></div>
+<div class="sub" id="endsBox" hidden><label class="q" for="ends">When does the sale end? <small>if it does</small></label><input type="date" id="ends"></div></section>
+
+<section data-step="when" hidden><div class="opts" id="when"></div>
+<div class="sub" id="dateBox" hidden><label class="q" for="date">Which day?</label><input type="date" id="date"></div></section>
+
+<section data-step="photos" hidden><label class="add"><span id="addTxt">Add photos or video</span><input type="file" id="files" multiple accept="image/*,video/*" aria-label="Add photos or video"></label>
+<ul class="files" id="list"></ul>
+<label class="or" id="laterRow"><input type="checkbox" id="later">I’ll put them in the WhatsApp group</label>
+<div class="sub"><label class="q" for="note">Anything else Luke should know? <small>optional</small></label>
+<textarea id="note" maxlength="2000"></textarea></div></section>
+
+<section data-step="done" hidden><p class="lead" id="doneTxt"></p><p class="lead" id="wordsRow" hidden>Photos there but no words? <a id="words" target="_blank" rel="noopener" style="color:inherit;font-weight:700">Send the words</a></p><dl class="sum" id="sum"></dl></section>
+</main>
+<div class="foot" id="foot" hidden>
+<p class="err" id="msg" role="alert" hidden></p>
+<button class="btn" id="next" type="submit">Next</button>
+<button class="btn line" id="skip" type="button" hidden>Send without them</button>
+<a class="btn wa" id="wa" target="_blank" rel="noopener" hidden>Send to the WhatsApp group</a>
+<button class="btn line" id="again" type="button" hidden>Push something else</button>
+</div>
+</form>
+<dialog class="sheet hello" id="hello" aria-labelledby="helloT"><h2 id="helloT" tabindex="-1">Welcome to Latitude Hub</h2>
+<p>Your page for everything we’re posting.</p>
+<ul><li>See what’s coming up</li><li>OK your posts, or ask for a change</li><li>Send photos, or ask for something new</li></ul>
+<button class="btn" id="helloX" type="button">Have a look</button></dialog>
+<dialog class="sheet" id="sheet" aria-labelledby="shT"><div class="shbar"><span id="shN"></span><button type="button" id="shX">Close</button></div>
+<div class="shin" id="shIn"></div><div class="shnav"><button type="button" id="shP">Earlier</button><button type="button" id="shF">Later</button></div></dialog>
+<script>window.REQUEST = {"code": "lps-v9c4", "name": "LPS Plumbing Group", "group": false, "eg": "Bathroom rough-in", "logo": "/request/lps-v9c4/logo.png"};</script>
+<script src="/request/form.js"></script>
+</body>
+</html>

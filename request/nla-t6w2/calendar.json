@@ -1,0 +1,161 @@
+{
+ "updated": "2027-01-01",
+ "posts": [
+  {
+   "id": "nla-01-01-happy-new-year",
+   "date": "2027-01-01",
+   "time": "9am",
+   "title": "Happy New Year",
+   "text": "Happy New Year from New Life Air.\n\nThanks for a big 2026. Here's to a cool 2027.\n\nSam",
+   "on": [
+    "Facebook",
+    "Instagram"
+   ],
+   "status": "posted",
+   "kind": "Reel",
+   "mid": 464809708
+  },
+  {
+   "id": "nla-01-04-council-chambers-sydney-cbd",
+   "date": "2027-01-04",
+   "time": "6pm",
+   "title": "Council chambers, Sydney CBD",
+   "text": "Long meetings need good air con.\n\n4.2kW Mitsubishi Electric split for council chambers in the Sydney CBD, up out of the way of the desk.\n\nFitting out an office or shop? Free quotes at newlifeair.com.au",
+   "img": "/request/nla-t6w2/cal/0104.jpg",
+   "on": [
+    "Facebook",
+    "Instagram"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "nla-01-07-double-bay-office",
+   "date": "2027-01-07",
+   "time": "6pm",
+   "title": "Double Bay office",
+   "text": "Ducted before the ceiling went up.\n\nNew 12.5kW system for an office fit-out in Double Bay.\n\nFitting out a space? Send us a message.",
+   "on": [
+    "Facebook",
+    "Instagram"
+   ],
+   "status": "need",
+   "need": "Happy for this to go up? Can we tag the builder?",
+   "kind": "Reel",
+   "yes": "Yes, go ahead"
+  },
+  {
+   "id": "nla-01-11-neat-outdoor-unit-sutherland",
+   "date": "2027-01-11",
+   "time": "6pm",
+   "title": "Neat outdoor unit, Sutherland",
+   "text": "Most people only look at the indoor unit.\n\nThis outdoor one in Sutherland sits back against the wall with the pipework covered.\n\nMitsubishi Electric 4.2kW split. Free quotes at newlifeair.com.au",
+   "img": "/request/nla-t6w2/cal/0111.jpg",
+   "on": [
+    "Facebook",
+    "Instagram"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "nla-01-14-what-i-do-on-a-service",
+   "date": "2027-01-14",
+   "time": "6pm",
+   "title": "What I do on a service",
+   "text": "What actually happens when I service your air con.\n\nFilters, refrigerant, then a full performance test.\n\nBeen a while since yours was looked at? Call Sam on 0477 014 447",
+   "on": [
+    "Facebook",
+    "Instagram"
+   ],
+   "status": "need",
+   "need": "Film 20 to 30 seconds by Tuesday 12 January",
+   "kind": "Reel",
+   "send": true
+  },
+  {
+   "id": "nla-01-18-what-size-do-you-need",
+   "date": "2027-01-18",
+   "time": "6pm",
+   "title": "What size do you need?",
+   "text": "Bigger isn't always better with air con.\n\nThis one in Woronora Heights is a 2.5kW split. Room size, insulation and afternoon sun all play a part.\n\nTell us about your room in the comments and Sam will point you the right way.",
+   "img": "/request/nla-t6w2/cal/0118.jpg",
+   "on": [
+    "Facebook",
+    "Instagram"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "nla-01-21-double-bay-stage-by-stage",
+   "date": "2027-01-21",
+   "time": "6pm",
+   "title": "Double Bay, stage by stage",
+   "text": "The part you never see once the ceiling is in.\n\nDouble Bay, stage by stage. The bare shell, the ducting, then out to the grilles.\n\nFitting out a space? Send us a message.",
+   "on": [
+    "Facebook",
+    "Instagram"
+   ],
+   "status": "need",
+   "need": "Send finished photos by Tuesday 19 January, if it’s done",
+   "send": true
+  },
+  {
+   "id": "nla-01-25-job-of-the-month",
+   "date": "2027-01-25",
+   "time": "6pm",
+   "title": "Job of the month",
+   "text": "We’ll write this one once your photos are in.",
+   "on": [
+    "Facebook",
+    "Instagram"
+   ],
+   "status": "need",
+   "need": "Send photos from two or three jobs by Friday 22 January",
+   "send": true
+  },
+  {
+   "id": "nla-01-28-customer-review",
+   "date": "2027-01-28",
+   "time": "6pm",
+   "title": "Customer review",
+   "text": "Built around the next Google review you get, with a photo of that job.",
+   "on": [
+    "Facebook",
+    "Instagram"
+   ],
+   "status": "need",
+   "need": "Ask your next few happy customers for a Google review"
+  }
+ ],
+ "ideas": [
+  {
+   "title": "Cleaning the filters",
+   "why": "A tip for customers",
+   "what": "How to clean your air con filters",
+   "ask": "20 seconds of you pulling one out and rinsing it."
+  },
+  {
+   "title": "Before and after",
+   "why": "A finished job",
+   "what": "Before and after of a new split system",
+   "ask": "Same spot, same angle, before and after."
+  },
+  {
+   "title": "A Southern Highlands job",
+   "why": "A finished job",
+   "what": "An install in the Southern Highlands",
+   "ask": "One finished photo and the system you put in."
+  },
+  {
+   "title": "Meet Sam, part two",
+   "why": "The team",
+   "what": "Sam on the tools",
+   "ask": "Your Meet Sam post was your most watched in December. Do another one on a job."
+  },
+  {
+   "title": "The question you always get",
+   "why": "A tip for customers",
+   "what": "The air con question customers always ask",
+   "ask": "Tell us the question and your answer. We’ll write it up."
+  }
+ ]
+}

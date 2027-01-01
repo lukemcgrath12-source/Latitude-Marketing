@@ -42,6 +42,15 @@
       ]
     },
     {
+      "source": "/request/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/upload/(.*)",
       "headers": [
         {

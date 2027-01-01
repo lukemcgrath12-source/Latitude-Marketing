@@ -1,0 +1,50 @@
+{
+ "updated": "2027-01-01",
+ "posts": [
+  {
+   "id": "rep-01-01-happy-new-year",
+   "date": "2027-01-01",
+   "time": "9am",
+   "title": "Happy New Year",
+   "text": "Happy New Year from Jack and Zac.\n\nThanks for letting us into your homes in 2026. Here's to a cool, comfortable 2027.",
+   "img": "https://static.metricool.com/planner/202611/6027629-file-10030064591998113350.jpg",
+   "on": [
+    "Facebook",
+    "Instagram"
+   ],
+   "status": "posted"
+  }
+ ],
+ "ideas": [
+  {
+   "title": "A summer breakdown, fixed",
+   "why": "A finished job",
+   "what": "A breakdown we fixed this week",
+   "ask": "What was wrong, the suburb, and a photo of the unit."
+  },
+  {
+   "title": "Zac or Jack to camera",
+   "why": "The team",
+   "what": "Zac or Jack talking on a job",
+   "ask": "Your best Facebook posts last year had you two in them. 20 seconds is enough."
+  },
+  {
+   "title": "Before and after",
+   "why": "A finished job",
+   "what": "Before and after of an install",
+   "ask": "Same spot, same angle, before and after."
+  },
+  {
+   "title": "After-hours call-out",
+   "why": "A finished job",
+   "what": "An after-hours or weekend call-out",
+   "ask": "A quick photo on the way in or on the job."
+  },
+  {
+   "title": "Cleaning the filters",
+   "why": "A tip for customers",
+   "what": "How to clean your air con filters",
+   "ask": "Film one being pulled out and rinsed."
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "updated": "2027-01-01",
+ "posts": [
+  {
+   "id": "gr-01-05-back-on-the-tools",
+   "date": "2027-01-05",
+   "time": "7am",
+   "title": "Back on the tools",
+   "text": "Back on the tools.\n\nLeaks, blocked drains, hot water and gas. Open 7 days across St George and the Shire.\n\nCall 0420 211 138.",
+   "img": "/request/gr-h3x7/cal/01.jpg",
+   "on": [
+    "Facebook",
+    "Instagram"
+   ],
+   "status": "booked",
+   "mid": 497340498
+  },
+  {
+   "id": "gr-01-08-low-water-pressure",
+   "date": "2027-01-08",
+   "time": "7am",
+   "title": "Low water pressure?",
+   "text": "Low water pressure? Check underground.\n\nA leaking water line can hide under the yard for a long time. Wet patches that never dry or a higher water bill are the giveaways.\n\nCall 0420 211 138.",
+   "img": "/request/gr-h3x7/cal/02.jpg",
+   "on": [
+    "Facebook",
+    "Instagram"
+   ],
+   "status": "booked",
+   "mid": 497340702
+  },
+  {
+   "id": "gr-01-12-no-hot-water",
+   "date": "2027-01-12",
+   "time": "7am",
+   "title": "No hot water?",
+   "text": "No hot water? Do a quick check first.\n\nLook at the switchboard if it's electric, or the gas supply if it's gas. If there's water around the tank, leave it alone and call.\n\nSmell gas? Don't touch any switches. Get outside first, then call Jemena on 131 909.\n\nCall 0420 211 138.",
+   "img": "/request/gr-h3x7/cal/03.jpg",
+   "on": [
+    "Facebook",
+    "Instagram"
+   ],
+   "status": "booked",
+   "mid": 497340709
+  },
+  {
+   "id": "gr-01-15-one-bad-section-of-pipe",
+   "date": "2027-01-15",
+   "time": "7am",
+   "title": "One bad section of pipe",
+   "text": "One bad section doesn't always mean a whole new pipe.\n\nWhere we can, we dig to the problem, cut out the damaged part and join new pipe in.\n\nCall 0420 211 138.",
+   "img": "/request/gr-h3x7/cal/04.jpg",
+   "on": [
+    "Facebook",
+    "Instagram"
+   ],
+   "status": "need",
+   "need": "Is this photo from one of your jobs?",
+   "yes": "Yes, that’s ours"
+  },
+  {
+   "id": "gr-01-19-water-bill-up-try-this",
+   "date": "2027-01-19",
+   "time": "7am",
+   "title": "Water bill up? Try this",
+   "text": "Water bill up? Try this.\n\nTurn off every tap and anything that uses water. Read the meter, wait an hour and read it again. If the number moved, you could have a hidden leak.\n\nCall 0420 211 138.",
+   "img": "/request/gr-h3x7/cal/05.jpg",
+   "on": [
+    "Facebook",
+    "Instagram"
+   ],
+   "status": "booked",
+   "mid": 497340721
+  },
+  {
+   "id": "gr-01-22-under-the-garden",
+   "date": "2027-01-22",
+   "time": "7am",
+   "title": "Under the garden",
+   "text": "Most of our work ends up under the garden.\n\nYou won't see it once it's filled in. It still has to be done right.\n\nCall 0420 211 138.",
+   "img": "/request/gr-h3x7/cal/06.jpg",
+   "on": [
+    "Facebook",
+    "Instagram"
+   ],
+   "status": "need",
+   "need": "Is this photo from one of your jobs?",
+   "yes": "Yes, that’s ours"
+  },
+  {
+   "id": "gr-01-27-keep-these-out-of-your-drains",
+   "date": "2027-01-27",
+   "time": "7am",
+   "title": "Keep these out of your drains",
+   "text": "Three things that block drains.\n\nFat sets hard in the pipe. Wipes don't break down. Coffee grounds build up. Bin them instead.\n\nCall 0420 211 138.",
+   "img": "/request/gr-h3x7/cal/07.jpg",
+   "on": [
+    "Facebook",
+    "Instagram"
+   ],
+   "status": "booked",
+   "mid": 497340732
+  },
+  {
+   "id": "gr-01-29-text-a-photo-get-a-price",
+   "date": "2027-01-29",
+   "time": "7am",
+   "title": "Text a photo, get a price",
+   "text": "Not sure what the job will cost?\n\nText us a clear photo and your suburb, and we'll get back to you with a price.\n\nText 0420 211 138.",
+   "img": "/request/gr-h3x7/cal/08.jpg",
+   "on": [
+    "Facebook",
+    "Instagram"
+   ],
+   "status": "booked",
+   "mid": 497340747
+  }
+ ],
+ "ideas": [
+  {
+   "title": "A hidden leak you found",
+   "why": "A finished job",
+   "what": "A hidden leak we tracked down",
+   "ask": "Where it was, the suburb and a photo."
+  },
+  {
+   "title": "Tree roots in a pipe",
+   "why": "A finished job",
+   "what": "Tree roots cleared out of a sewer pipe",
+   "ask": "The worse it looks, the better it does."
+  },
+  {
+   "title": "Hot water swap",
+   "why": "A finished job",
+   "what": "A new hot water system",
+   "ask": "Old one out, new one in. Two photos."
+  },
+  {
+   "title": "Before and after the dig",
+   "why": "A finished job",
+   "what": "A dig, and the yard put back after",
+   "ask": "People worry about their lawn. Show it put back."
+  },
+  {
+   "title": "The question you always get",
+   "why": "A tip for customers",
+   "what": "The plumbing question customers always ask",
+   "ask": "Tell us the question and your answer. We’ll write it up."
+  }
+ ]
+}
