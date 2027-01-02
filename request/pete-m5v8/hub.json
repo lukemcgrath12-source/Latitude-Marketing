@@ -104,6 +104,133 @@
   "next": {
    "title": "More people on your email list",
    "line": "Only a small share of orders have a name attached. A sign-up at the counter means you can bring those customers back."
+  },
+  "live": {
+   "asof": "2027-01-02",
+   "week": {
+    "from": "2026-12-26",
+    "to": "2027-01-01",
+    "nums": [
+     {
+      "label": "Instagram views",
+      "cur": 1586,
+      "prev": 5000
+     },
+     {
+      "label": "Facebook views",
+      "cur": 2115,
+      "prev": 47079
+     },
+     {
+      "label": "People reached on Instagram",
+      "cur": 983,
+      "prev": 3219
+     },
+     {
+      "label": "Likes, comments and shares",
+      "cur": 51,
+      "prev": 326
+     },
+     {
+      "label": "Followers, Instagram and Facebook",
+      "cur": 7499,
+      "prev": 7499
+     }
+    ]
+   },
+   "months": [
+    {
+     "ym": "2026-12",
+     "name": "December 2026",
+     "before": "November",
+     "nums": [
+      {
+       "label": "Instagram views",
+       "cur": 14442,
+       "prev": 7197
+      },
+      {
+       "label": "Facebook views",
+       "cur": 113042,
+       "prev": 93099
+      },
+      {
+       "label": "People reached on Instagram",
+       "cur": 9359,
+       "prev": 4782
+      },
+      {
+       "label": "Likes, comments and shares",
+       "cur": 600,
+       "prev": 319
+      },
+      {
+       "label": "Followers, Instagram and Facebook",
+       "cur": 7499,
+       "prev": 7505
+      }
+     ]
+    },
+    {
+     "ym": "2026-11",
+     "name": "November 2026",
+     "before": "October",
+     "nums": [
+      {
+       "label": "Instagram views",
+       "cur": 7197,
+       "prev": 9175
+      },
+      {
+       "label": "Facebook views",
+       "cur": 93099,
+       "prev": 14494
+      },
+      {
+       "label": "People reached on Instagram",
+       "cur": 4782,
+       "prev": 4724
+      },
+      {
+       "label": "Likes, comments and shares",
+       "cur": 319,
+       "prev": 527
+      },
+      {
+       "label": "Followers, Instagram and Facebook",
+       "cur": 7505,
+       "prev": 7594
+      }
+     ]
+    },
+    {
+     "ym": "2026-10",
+     "name": "October 2026",
+     "before": "September",
+     "nums": [
+      {
+       "label": "Instagram views",
+       "cur": 9175
+      },
+      {
+       "label": "Facebook views",
+       "cur": 14494
+      },
+      {
+       "label": "People reached on Instagram",
+       "cur": 4724
+      },
+      {
+       "label": "Likes, comments and shares",
+       "cur": 527
+      },
+      {
+       "label": "Followers, Instagram and Facebook",
+       "cur": 7594
+      }
+     ]
+    }
+   ]
   }
  },
  "SportsGift Trophies": {
@@ -214,6 +341,117 @@
   "next": {
    "title": "Order reminders for clubs",
    "line": "One email to every club about a month before presentation night, so they order from you first."
+  },
+  "live": {
+   "asof": "2027-01-02",
+   "week": {
+    "from": "2026-12-26",
+    "to": "2027-01-01",
+    "nums": [
+     {
+      "label": "Instagram views",
+      "cur": 10,
+      "prev": 64
+     },
+     {
+      "label": "People reached on Instagram",
+      "cur": 8,
+      "prev": 40
+     },
+     {
+      "label": "Followers, Instagram and Facebook",
+      "cur": 100,
+      "prev": 100
+     },
+     {
+      "label": "New Google reviews",
+      "cur": 1
+     }
+    ]
+   },
+   "months": [
+    {
+     "ym": "2026-12",
+     "name": "December 2026",
+     "before": "November",
+     "nums": [
+      {
+       "label": "Instagram views",
+       "cur": 140,
+       "prev": 416
+      },
+      {
+       "label": "People reached on Instagram",
+       "cur": 51,
+       "prev": 244
+      },
+      {
+       "label": "Likes, comments and shares",
+       "cur": 5,
+       "prev": 12
+      },
+      {
+       "label": "Followers, Instagram and Facebook",
+       "cur": 100,
+       "prev": 98
+      },
+      {
+       "label": "New Google reviews",
+       "cur": 1
+      }
+     ]
+    },
+    {
+     "ym": "2026-11",
+     "name": "November 2026",
+     "before": "October",
+     "nums": [
+      {
+       "label": "Instagram views",
+       "cur": 416,
+       "prev": 311
+      },
+      {
+       "label": "People reached on Instagram",
+       "cur": 244,
+       "prev": 156
+      },
+      {
+       "label": "Likes, comments and shares",
+       "cur": 12,
+       "prev": 18
+      },
+      {
+       "label": "Followers, Instagram and Facebook",
+       "cur": 98,
+       "prev": 98
+      }
+     ]
+    },
+    {
+     "ym": "2026-10",
+     "name": "October 2026",
+     "before": "September",
+     "nums": [
+      {
+       "label": "Instagram views",
+       "cur": 311
+      },
+      {
+       "label": "People reached on Instagram",
+       "cur": 156
+      },
+      {
+       "label": "Likes, comments and shares",
+       "cur": 18
+      },
+      {
+       "label": "Followers, Instagram and Facebook",
+       "cur": 98
+      }
+     ]
+    }
+   ]
   }
  }
 }

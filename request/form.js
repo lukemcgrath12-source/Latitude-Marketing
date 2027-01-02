@@ -174,7 +174,7 @@
     pane = k; document.querySelectorAll('[data-pane]').forEach(function (x) { x.hidden = x.dataset.pane !== k; });
     document.querySelectorAll('[data-go]').forEach(function (b) { if (b.dataset.go === k) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     $('title').textContent = HEAD[k]; $('form').classList.toggle('flat', k !== 'home'); enter();
-    if (k === 'results') document.querySelectorAll('.nums b').forEach(function (b) { count(b, +b.dataset.n); });
+    if (k === 'results') document.querySelectorAll('.nums b').forEach(function (b) { if (b.dataset.n) count(b, +b.dataset.n); });
   }
   document.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { go2(b.dataset.go); move($('title'), 'swap'); scrollTo(0, 0); $('title').focus({ preventScroll: true }); }; });
   $('ask').onclick = function () { show(1, true); };
@@ -188,14 +188,7 @@
     $('filmBox').hidden = !h.tips; box = $('scripts'); box.textContent = ''; (h.scripts || []).forEach(function (s) { var d = el('div', 'script'), ol = el('ol'); s.lines.forEach(function (l) { ol.append(el('li', '', l)); }); d.append(el('b', '', s.title), ol); box.append(d); });
     ul = $('tips'); ul.textContent = ''; (h.tips || []).forEach(function (t) { var li = el('li'); li.append(el('b', '', t[0]), t[1]); ul.append(li); });
 
-    box = $('results'); box.textContent = ''; var r = h.results;
-    if (!r) { var e = el('div', 'empty'); e.append(el('b', '', 'Your first results are coming'), 'They land here at the start of next month.'); box.append(e); }
-    else {
-      box.append(el('h2', 'first', r.month)); var g = el('div', 'nums');
-      r.nums.forEach(function (n) { var d = el('div'), up = n.cur - n.prev; var big = el('b', '', num(n.cur)); big.dataset.n = n.cur; d.append(big, el('span', '', n.label)); if (n.prev != null) d.append(el('i', up > 0 ? 'up1' : '', up === 0 ? 'Same as ' + r.before : (up > 0 ? 'Up from ' : 'Down from ') + num(n.prev))); g.append(d); });
-      box.append(g); ul = el('ul', 'good'); r.good.forEach(function (x) { ul.append(el('li', '', x)); }); box.append(ul); if (r.note) box.append(el('p', 'say', r.note));
-      var t = el('div', 'topp'), im = shot(r.top), c = el('div'); c.append(el('b', '', r.top.title), r.top.line); t.append(im, c); box.append(el('h2', '', 'Best post'), t);
-    }
+    results(h);
 
     var v = h.review; $('revBox').hidden = !v;
     if (v) {
@@ -206,6 +199,61 @@
     $('nextBox').hidden = !h.next; var b = $('nextGo'); b.disabled = false; b.textContent = 'Tell me more';
     if (h.next) { $('nextT').textContent = 'Worth adding: ' + (/^Google/.test(h.next.title) ? h.next.title : h.next.title.charAt(0).toLowerCase() + h.next.title.slice(1)); $('nextL').textContent = h.next.line; b.onclick = function () { b.disabled = true; b.textContent = 'Sending…'; quick('Tell me more: ' + h.next.title, 'Wants to know more', []).then(function () { b.textContent = 'Luke will be in touch'; }, function () { b.disabled = false; b.textContent = 'Didn’t send, try again'; }); }; }
   }
+  /* Results: the last 7 days, then each month, so there's no monthly PDF to send */
+  var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], pick = '';
+  function cash(n) { return '$' + (n < 100 && n % 1 ? n.toFixed(2) : Math.round(n).toLocaleString('en-AU')); }
+  function grid(list, vs) {
+    var g = el('div', 'nums');
+    list.forEach(function (n) {
+      var d = el('div'), big = el('b', '', n.money ? cash(n.cur) : num(n.cur)); if (!n.money) big.dataset.n = n.cur; d.append(big, el('span', '', n.label));
+      if (n.prev != null) { var up = n.cur - n.prev, pc = n.prev ? Math.round(up / n.prev * 100) : 0, f = n.money ? cash(n.prev) : num(n.prev); d.append(el('i', up > 0 && !n.money ? 'up1' : '', up === 0 ? 'Same as ' + vs : (up > 0 ? 'Up from ' : 'Down from ') + f + (n.prev >= 20 && pc >= 5 && !n.money ? ', +' + pc + '%' : ''))); }
+      g.append(d);
+    });
+    return g;
+  }
+  function range(a, b) { var f = function (v) { return new Date(v + 'T00:00:00').toLocaleDateString('en-AU', { day: 'numeric', month: 'short' }); }; return f(a) + ' to ' + f(b); }
+  function ads(box, a, first) {
+    box.append(el('h2', first ? 'first' : '', 'Google Ads'));
+    box.append(el('p', 'say', (a.period ? a.period + '. ' : '') + 'Updated ' + short(a.updated) + '.'));
+    box.append(grid(a.nums, a.before || 'the month before'));
+    if (a.good && a.good.length) { var ul = el('ul', 'good'); a.good.forEach(function (x) { ul.append(el('li', '', x)); }); box.append(ul); }
+    if (a.terms && a.terms.length) { box.append(el('h2', '', 'What people searched')); var t = el('ul', 'have'); a.terms.forEach(function (x) { t.append(el('li', '', x)); }); box.append(t); }
+    if (a.note) box.append(el('p', 'say', a.note));
+  }
+  function results(h) {
+    var box = $('results'), L = h.live, R = h.results, notes = h.notes || {}, any = false; box.textContent = '';
+    if (h.ads) { ads(box, h.ads, true); any = true; }
+    if (L && L.week && L.week.nums.length) {
+      box.append(el('h2', any ? '' : 'first', 'Last 7 days'), el('p', 'say', range(L.week.from, L.week.to) + ', against the week before.'), grid(L.week.nums, 'the week before')); any = true;
+    }
+    var months = (L && L.months || []).slice();
+    if (R && R.month && !months.some(function (m) { return m.name === R.month; })) months.push({ name: R.month, before: R.before, nums: R.nums, ym: '' });
+    months.forEach(function (m) { if (!m.ym) { var k = MON.indexOf(m.name.split(' ')[0]); m.ym = m.name.split(' ')[1] + '-' + ('0' + (k + 1)).slice(-2); } });
+    months.sort(function (a, b) { return a.ym < b.ym ? 1 : -1; });
+    if (months.length) {
+      if (!months.some(function (m) { return m.ym === pick; })) pick = months[0].ym;
+      var m = months.filter(function (x) { return x.ym === pick; })[0], n = notes[m.ym] || (R && R.month === m.name ? R : {});
+      var hd = el('div', 'mhead'); hd.append(el('h2', '', m.name)); box.append(hd);
+      if (months.length > 1) { var seg = el('div', 'tabs mtabs'); months.forEach(function (x) { var b = el('button', '', x.name.split(' ')[0].slice(0, 3)); b.type = 'button'; b.setAttribute('aria-pressed', x.ym === pick); b.setAttribute('aria-label', x.name); b.onclick = function () { pick = x.ym; results(h); enter(); document.querySelectorAll('.nums b').forEach(function (z) { if (z.dataset.n) count(z, +z.dataset.n); }); }; seg.append(b); }); box.append(seg); }
+      box.append(grid(m.nums, m.before || 'the month before'));
+      var out = CAL.posts.filter(function (p) { return mine(p) && p.date.slice(0, 7) === m.ym && state(p) === 'posted'; });
+      if (out.length) {
+        var kinds = {}; out.forEach(function (p) { var k = p.kind === 'Reel' ? 'reels' : p.kind === 'Story' ? 'stories' : p.media && p.media.length > 1 ? 'carousels' : 'posts'; kinds[k] = (kinds[k] || 0) + 1; });
+        var parts = Object.keys(kinds).map(function (k) { return kinds[k] + ' ' + (kinds[k] === 1 ? k.replace(/s$/, '').replace(/ie$/, 'y') : k); });
+        box.append(el('h2', '', 'What went out'), el('p', 'say', parts.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.'));
+        var strip = el('div', 'strip'); out.filter(function (p) { return p.img; }).slice(0, 8).forEach(function (p) { var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', p.title); b.append(shot(p)); b.onclick = function () { post(out, out.indexOf(p)); }; strip.append(b); }); if (strip.children.length) box.append(strip);
+      }
+      if (n.good && n.good.length) { box.append(el('h2', '', 'What went well')); var ul = el('ul', 'good'); n.good.forEach(function (x) { ul.append(el('li', '', x)); }); box.append(ul); }
+      if (n.note) box.append(el('p', 'say', n.note));
+      if (n.top) { var t = el('div', 'topp'), c = el('div'); c.append(el('b', '', n.top.title), n.top.line); t.append(shot(n.top), c); box.append(el('h2', '', 'Best post'), t); }
+      any = true;
+    }
+    var nxt = CAL.posts.filter(function (p) { return mine(p) && p.date >= today() && state(p) !== 'posted'; });
+    if (nxt.length && h.social !== false) { box.append(el('h2', '', 'Coming up'), el('p', 'say', (nxt.length === 1 ? 'One post' : nxt.length + ' posts') + ' on the calendar from here. The first goes out ' + short(nxt[0].date) + '.')); }
+    if (!any) { var e = el('div', 'empty'); e.append(el('b', '', 'Your first results are coming'), 'They land here as soon as there’s a week of numbers.'); box.append(e); }
+    if (L && L.asof) box.append(el('p', 'quiet', 'Numbers from Instagram, Facebook and Google, updated every morning. Last updated ' + nice(L.asof) + '.'));
+  }
+
   // Small requests that skip the questions: photo drops and "tell me more".
   async function quick(what, why, urls) {
     var d = { code: CODE, shop: C.shops ? tab : C.name, what: what, products: [], trade: true, why: why, price: '', when: 'luke', date: '', ends: '', note: '', files: urls, media: '' }; if (TEST) d.test = true;
@@ -240,6 +288,32 @@
     return fetch('/api/content-answer?code=' + CODE + (TEST ? '&test=1' : '')).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { ANS = Object.assign({}, j.answers); ASKS = j.requests || []; if (step === 0 && !$('sheet').open) home(); }).catch(function () {});
   }
 
+  // Things we need that aren't a post: a video, photos, an answer. Set in hub.json as asks.
+  function todo(h) {
+    return (h.asks || []).map(function (a) {
+      var t = today(), late = a.due < t;
+      return { id: 'ask-' + a.id, ask: true, date: late ? t : a.due, due: a.due, late: late, title: a.what, text: a.detail || '', status: 'need', need: a.what, send: !!a.send, yes: a.yes, kind: 'Ask' };
+    }).filter(function (p) { return waiting(p); }).sort(function (a, b) { return a.due < b.due ? -1 : 1; });
+  }
+  // One tap for every post waiting on an OK.
+  async function okAll(list, b) {
+    b.disabled = true; b.textContent = 'Sending…'; var bad = 0;
+    for (var i = 0; i < list.length; i++) {
+      var p = list[i], d = { code: CODE, name: C.name, id: p.id, answer: 'ok', note: '', files: [] }; if (TEST) d.test = true;
+      try { var r = await fetch('/api/content-answer', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) }); if (!r.ok) throw 0; var j = await r.json(); ANS[p.id] = { a: 'ok', at: j.at || Date.now() }; } catch (e) { bad++; }
+    }
+    if (bad) { b.disabled = false; b.textContent = bad === list.length ? 'Didn’t send, try again' : 'Some didn’t send, try again'; } else home();
+  }
+  // Clients who aren't on social get their ads on the first screen instead of a post calendar.
+  function social(h) {
+    var off = h.social === false, f = $('form'), box = $('adsHome');
+    f.classList.toggle('nosocial', off); HEAD.home = off ? 'Your ads' : 'Latitude Hub'; if (pane === 'home' && step === 0) $('title').textContent = HEAD.home;
+    var cal = document.querySelector('[data-go=home]'); if (cal) cal.lastChild.data = off ? 'Ads' : 'Calendar';
+    if (!off) { if (box) box.hidden = true; return; }
+    if (!box) { box = el('div'); box.id = 'adsHome'; $('needBox').after(box); }
+    box.hidden = false; box.textContent = '';
+    if (h.ads) ads(box, h.ads, true); else { var e = el('div', 'empty'); e.append(el('b', '', 'Your ad numbers are coming'), 'They’ll show here once the first week is in.'); box.append(e); }
+  }
   function home() {
     hub(); asks();
     var all = CAL.posts.filter(mine), view = function (p) { return function () { post(all, all.indexOf(p)); }; };
@@ -253,8 +327,12 @@
     var ul = $('needs'), ok = coming.filter(function (p) { return p.status === 'ok' && waiting(p); }), need = coming.filter(function (p) { return p.status === 'need' && waiting(p); }); ul.textContent = '';
     var ask = function (t, sub, fn) { var li = el('li'), b = el('button', 'go'), s = el('span', '', t); b.type = 'button'; s.append(el('small', '', sub)); b.append(s); b.onclick = fn; li.append(b); ul.append(li); };
     if (ok.length) ask('Your OK on ' + (ok.length === 1 ? 'one post' : ok.length + ' posts'), 'First one goes out ' + short(ok[0].date), view(ok[0]));
+    if (ok.length > 1) { var li = el('li', 'all'), b = el('button', 'btn line', 'Happy with all ' + ok.length); b.type = 'button'; b.onclick = function () { okAll(ok, b); }; li.append(b); ul.append(li); }
     need.forEach(function (p) { ask(p.need, p.title + ', ' + short(p.date), view(p)); });
+    var jobs = todo(HUB[C.shops ? tab : C.name] || {});
+    jobs.forEach(function (p) { ask(p.title, p.late ? 'Was due ' + short(p.due) : 'By ' + short(p.due), function () { post(jobs, jobs.indexOf(p)); }); });
     $('needBox').hidden = !ul.children.length;
+    social(HUB[C.shops ? tab : C.name] || {});
 
     var months = all.map(function (p) { return p.date.slice(0, 7); }).concat(today().slice(0, 7)).sort();
     if (month < months[0]) month = months[0]; if (month > months[months.length - 1]) month = months[months.length - 1];
@@ -440,6 +518,6 @@
   $('later').checked = S.later && !!C.group; $('again').textContent = TRADE ? 'Send another one' : 'Push something else';
   history.replaceState({ n: 0 }, ''); show(0);
   fetch('/request/' + CODE + '/calendar.json').then(function (r) { return r.json(); }).then(function (j) { CAL = j; if (step === 0) { home(); enter(); } }).catch(function () {});
-  fetch('/request/' + CODE + '/hub.json').then(function (r) { return r.json(); }).then(function (j) { HUB = j; if (step === 0) hub(); }).catch(function () {});
+  fetch('/request/' + CODE + '/hub.json').then(function (r) { return r.json(); }).then(function (j) { HUB = j; if (step === 0) { home(); enter(); } }).catch(function () {});
   load(); addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') load(); });
 })();

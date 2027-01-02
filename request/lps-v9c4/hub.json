@@ -75,12 +75,45 @@
   ],
   "have": [
    "Website and quote form",
-   "Google Ads",
-   "Instagram, starting this month"
+   "Google Ads"
   ],
   "next": {
    "title": "Google profile posts",
    "line": "Job photos on Google every week, and a review request after every job."
+  },
+  "social": false,
+  "ads": {
+   "updated": "2027-01-02",
+   "period": "Last 30 days, 3 Dec to 1 Jan",
+   "before": "the 30 days before",
+   "nums": [
+    {
+     "label": "Times your ads showed on Google",
+     "cur": 2421
+    },
+    {
+     "label": "Clicks through to your website",
+     "cur": 60
+    },
+    {
+     "label": "Enquiries from the ads",
+     "cur": 3
+    },
+    {
+     "label": "Spent with Google",
+     "cur": 349,
+     "money": true
+    },
+    {
+     "label": "Average cost per click",
+     "cur": 5.82,
+     "money": true
+    }
+   ],
+   "good": [
+    "3 enquiries came through from people searching for a plumber.",
+    "Most clicks came from the main Lewis Plumbing campaign. The new suburb campaign started in late December."
+   ]
   }
  }
 }

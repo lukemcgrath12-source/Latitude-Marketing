@@ -74,6 +74,78 @@
   "next": {
    "title": "Your own website",
    "line": "One page with your services, your area and a call button, so people who find you can check you out and ring."
-  }
+  },
+  "live": {
+   "asof": "2027-01-02",
+   "week": {
+    "from": "2026-12-26",
+    "to": "2027-01-01",
+    "nums": [
+     {
+      "label": "Instagram views",
+      "cur": 12,
+      "prev": 24
+     },
+     {
+      "label": "Facebook views",
+      "cur": 8,
+      "prev": 67
+     },
+     {
+      "label": "People reached on Instagram",
+      "cur": 5,
+      "prev": 4
+     },
+     {
+      "label": "Likes, comments and shares",
+      "cur": 12,
+      "prev": 3
+     },
+     {
+      "label": "Followers, Instagram and Facebook",
+      "cur": 6,
+      "prev": 6
+     }
+    ]
+   },
+   "months": [
+    {
+     "ym": "2026-12",
+     "name": "December 2026",
+     "before": "November",
+     "nums": [
+      {
+       "label": "Instagram views",
+       "cur": 37
+      },
+      {
+       "label": "Facebook views",
+       "cur": 137
+      },
+      {
+       "label": "People reached on Instagram",
+       "cur": 10
+      },
+      {
+       "label": "Likes, comments and shares",
+       "cur": 22
+      },
+      {
+       "label": "Followers, Instagram and Facebook",
+       "cur": 6
+      }
+     ]
+    }
+   ]
+  },
+  "asks": [
+   {
+    "id": "feb-photos",
+    "what": "5 or 6 photos from this month’s jobs",
+    "due": "2027-01-23",
+    "detail": "These become February’s posts. Before and after shots work best. Add the suburb.",
+    "send": true
+   }
+  ]
  }
 }

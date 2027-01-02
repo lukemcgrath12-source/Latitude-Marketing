@@ -117,6 +117,147 @@
   "next": {
    "title": "Google Ads",
    "line": "Be at the top when someone searches for air con repairs near you, on the days it’s hot and they need it now."
+  },
+  "live": {
+   "asof": "2027-01-02",
+   "week": {
+    "from": "2026-12-26",
+    "to": "2027-01-01",
+    "nums": [
+     {
+      "label": "Instagram views",
+      "cur": 128,
+      "prev": 1265
+     },
+     {
+      "label": "Facebook views",
+      "cur": 5,
+      "prev": 43
+     },
+     {
+      "label": "People reached on Instagram",
+      "cur": 67,
+      "prev": 424
+     },
+     {
+      "label": "Likes, comments and shares",
+      "cur": 14,
+      "prev": 58
+     },
+     {
+      "label": "Followers, Instagram and Facebook",
+      "cur": 270,
+      "prev": 269
+     }
+    ]
+   },
+   "months": [
+    {
+     "ym": "2026-12",
+     "name": "December 2026",
+     "before": "November",
+     "nums": [
+      {
+       "label": "Instagram views",
+       "cur": 2507,
+       "prev": 6387
+      },
+      {
+       "label": "Facebook views",
+       "cur": 484,
+       "prev": 470
+      },
+      {
+       "label": "People reached on Instagram",
+       "cur": 921,
+       "prev": 2374
+      },
+      {
+       "label": "Likes, comments and shares",
+       "cur": 96,
+       "prev": 235
+      },
+      {
+       "label": "Followers, Instagram and Facebook",
+       "cur": 270,
+       "prev": 255
+      },
+      {
+       "label": "New Google reviews",
+       "cur": 5,
+       "prev": 1
+      }
+     ]
+    },
+    {
+     "ym": "2026-11",
+     "name": "November 2026",
+     "before": "October",
+     "nums": [
+      {
+       "label": "Instagram views",
+       "cur": 6387,
+       "prev": 3551
+      },
+      {
+       "label": "Facebook views",
+       "cur": 470,
+       "prev": 686
+      },
+      {
+       "label": "People reached on Instagram",
+       "cur": 2374,
+       "prev": 1261
+      },
+      {
+       "label": "Likes, comments and shares",
+       "cur": 235,
+       "prev": 280
+      },
+      {
+       "label": "Followers, Instagram and Facebook",
+       "cur": 255,
+       "prev": 246
+      },
+      {
+       "label": "New Google reviews",
+       "cur": 1,
+       "prev": 4
+      }
+     ]
+    },
+    {
+     "ym": "2026-10",
+     "name": "October 2026",
+     "before": "September",
+     "nums": [
+      {
+       "label": "Instagram views",
+       "cur": 3551
+      },
+      {
+       "label": "Facebook views",
+       "cur": 686
+      },
+      {
+       "label": "People reached on Instagram",
+       "cur": 1261
+      },
+      {
+       "label": "Likes, comments and shares",
+       "cur": 280
+      },
+      {
+       "label": "Followers, Instagram and Facebook",
+       "cur": 246
+      },
+      {
+       "label": "New Google reviews",
+       "cur": 4
+      }
+     ]
+    }
+   ]
   }
  }
 }

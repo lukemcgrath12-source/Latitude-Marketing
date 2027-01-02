@@ -114,6 +114,77 @@
   "next": {
    "title": "Google profile posts",
    "line": "A post and fresh job photos on Google every week, so you look active when someone searches for air con."
-  }
+  },
+  "live": {
+   "asof": "2027-01-02",
+   "week": {
+    "from": "2026-12-26",
+    "to": "2027-01-01",
+    "nums": [
+     {
+      "label": "Instagram views",
+      "cur": 45,
+      "prev": 124
+     },
+     {
+      "label": "Facebook views",
+      "cur": 51,
+      "prev": 1292
+     },
+     {
+      "label": "People reached on Instagram",
+      "cur": 23,
+      "prev": 52
+     },
+     {
+      "label": "Likes, comments and shares",
+      "cur": 9,
+      "prev": 13
+     },
+     {
+      "label": "Followers, Instagram and Facebook",
+      "cur": 105,
+      "prev": 105
+     }
+    ]
+   },
+   "months": [
+    {
+     "ym": "2026-12",
+     "name": "December 2026",
+     "before": "November",
+     "nums": [
+      {
+       "label": "Instagram views",
+       "cur": 564
+      },
+      {
+       "label": "Facebook views",
+       "cur": 1722
+      },
+      {
+       "label": "People reached on Instagram",
+       "cur": 187
+      },
+      {
+       "label": "Likes, comments and shares",
+       "cur": 119
+      },
+      {
+       "label": "Followers, Instagram and Facebook",
+       "cur": 105
+      }
+     ]
+    }
+   ]
+  },
+  "asks": [
+   {
+    "id": "hours",
+    "what": "Your opening hours for Facebook",
+    "due": "2027-01-06",
+    "detail": "Facebook says “always open” at the moment. Tap “Tell Luke something” and type your hours, something like Mon to Fri 7am to 5pm."
+   }
+  ]
  }
 }

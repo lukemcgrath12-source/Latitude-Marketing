@@ -1,6 +1,6 @@
 // Luke's side of Latitude Hub, used by /crm/hub. Locked by middleware.js (CRM_PASSWORD) before a request gets here.
 // GET returns every client's calendar, answers and requests. POST moves a request along, replies, or ticks an answer off.
-const { CLIENTS, has, add, read, sum } = require('./_hub');
+const { CLIENTS, has, add, read, sum, asks } = require('./_hub');
 const STATUS = ['got', 'working', 'booked', 'done'];
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store'); res.setHeader('X-Robots-Tag', 'noindex, nofollow');
@@ -9,7 +9,10 @@ module.exports = async (req, res) => {
       const test = req.query.test === '1';
       const clients = await Promise.all(Object.entries(CLIENTS).map(async ([code, c]) => {
         const cal = c.cal();
-        return { code, names: c.names, updated: cal.updated, posts: cal.posts.map(({ id, date, end, time, title, status, need, shop, kind, img }) => ({ id, date, end, time, title, status, need, shop, kind, img })), ...sum(await read(code, test)) };
+        const today = new Date(Date.now() + 10 * 36e5).toISOString().slice(0, 10), hub = c.hub();
+        const jobs = asks(code).map((a) => ({ ...a, date: a.due < today ? today : a.due, late: a.due < today }));
+        const facts = Object.entries(hub).map(([shop, h]) => ({ shop, social: h.social !== false, week: h.live && h.live.week, ads: h.ads && { updated: h.ads.updated, period: h.ads.period, nums: h.ads.nums } }));
+        return { code, names: c.names, updated: cal.updated, facts, posts: cal.posts.map(({ id, date, end, time, title, status, need, shop, kind, img }) => ({ id, date, end, time, title, status, need, shop, kind, img })).concat(jobs), ...sum(await read(code, test)) };
       }));
       return res.status(200).json({ clients });
     }

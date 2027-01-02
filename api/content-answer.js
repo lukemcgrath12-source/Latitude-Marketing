@@ -1,7 +1,7 @@
 // A client's answer on a post in their calendar (/request/<code>): happy, done, or change it.
 // GET ?code= returns what the page shows: the latest answer on each post, and their requests with a status.
 // POST saves an answer and emails Luke. Needs BLOB_READ_WRITE_TOKEN and RESEND_API_KEY.
-const { CLIENTS, has, add, read, sum } = require('./_hub');
+const { CLIENTS, has, add, read, sum, asks } = require('./_hub');
 const SAID = { ok: 'Happy with it', done: 'Done', change: 'Wants a change' };
 const esc = (v) => String(v || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const day = (v) => new Date(v + 'T00:00:00Z').toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
@@ -25,7 +25,7 @@ module.exports = async (req, res) => {
   }
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
-  const post = CLIENTS[b.code].cal().posts.find((p) => p.id === b.id);
+  const post = (/^ask-/.test(b.id || '') ? asks(b.code) : CLIENTS[b.code].cal().posts).find((p) => p.id === b.id);
   const note = String(b.note || '').trim().slice(0, 2000);
   if (!post || !Object.hasOwn(SAID, b.answer) || (b.answer === 'change' && !note)) return res.status(400).json({ error: 'Something is missing' });
   const files = (Array.isArray(b.files) ? b.files : []).filter((u) => {
@@ -35,7 +35,7 @@ module.exports = async (req, res) => {
   try { at = (await add(b.code, test, { kind: 'answer', post: post.id, title: post.title, a: b.answer, note, files })).at; } catch (e) { console.error('content-answer save', e && e.message); return res.status(502).json({ error: 'Did not save' }); }
 
   const who = post.shop || String(b.name || '').slice(0, 60), said = SAID[b.answer];
-  const rows = [['Post', post.title], ['Goes out', day(post.date) + (post.time ? ', ' + post.time : '')], ['Answer', said], ['We asked', post.need], ['They said', note], ['Files', files.length ? String(files.length) : '']].filter((r) => r[1]);
+  const rows = [['Post', post.title], [post.kind === 'Ask' ? 'Due' : 'Goes out', day(post.date) + (post.time ? ', ' + post.time : '')], ['Answer', said], ['We asked', post.need], ['They said', note], ['Files', files.length ? String(files.length) : '']].filter((r) => r[1]);
   let emailed = false;
   try {
     const r = await fetch('https://api.resend.com/emails', {

@@ -4,12 +4,14 @@
 const { put, list } = require('@vercel/blob');
 const crypto = require('crypto');
 const CLIENTS = {
-  'pete-m5v8': { names: ['The Gymea Lily', 'SportsGift Trophies'], cal: () => require('../request/pete-m5v8/calendar.json') },
-  'repair-k8d5': { names: ['REPAIR HVAC SERVICES'], cal: () => require('../request/repair-k8d5/calendar.json') },
-  'nla-t6w2': { names: ['New Life Air'], cal: () => require('../request/nla-t6w2/calendar.json') },
-  'gr-h3x7': { names: ['GR Plumbing Maintenance'], cal: () => require('../request/gr-h3x7/calendar.json') },
-  'lps-v9c4': { names: ['LPS Plumbing Group'], cal: () => require('../request/lps-v9c4/calendar.json') },
+  'pete-m5v8': { names: ['The Gymea Lily', 'SportsGift Trophies'], cal: () => require('../request/pete-m5v8/calendar.json'), hub: () => require('../request/pete-m5v8/hub.json') },
+  'repair-k8d5': { names: ['REPAIR HVAC SERVICES'], cal: () => require('../request/repair-k8d5/calendar.json'), hub: () => require('../request/repair-k8d5/hub.json') },
+  'nla-t6w2': { names: ['New Life Air'], cal: () => require('../request/nla-t6w2/calendar.json'), hub: () => require('../request/nla-t6w2/hub.json') },
+  'gr-h3x7': { names: ['GR Plumbing Maintenance'], cal: () => require('../request/gr-h3x7/calendar.json'), hub: () => require('../request/gr-h3x7/hub.json') },
+  'lps-v9c4': { names: ['LPS Plumbing Group'], cal: () => require('../request/lps-v9c4/calendar.json'), hub: () => require('../request/lps-v9c4/hub.json') },
 };
+// Things asked of a client that aren't a post (hub.json asks), shaped like posts so answers work the same way.
+const asks = (code) => Object.entries(CLIENTS[code].hub()).flatMap(([shop, h]) => (h.asks || []).map((a) => ({ id: 'ask-' + a.id, date: a.due, due: a.due, title: a.what, need: a.what, status: 'need', kind: 'Ask', shop: CLIENTS[code].names.length > 1 ? shop : undefined })));
 const has = (code) => typeof code === 'string' && Object.hasOwn(CLIENTS, code);
 const root = (code, test) => `hub-${crypto.createHash('sha256').update('latitude-hub:' + (process.env.BLOB_READ_WRITE_TOKEN || '')).digest('hex').slice(0, 40)}/${test ? 'test' : 'live'}/${code}/`;
 
@@ -42,4 +44,4 @@ function sum(events) {
   for (const k of Object.keys(answers)) answers[k].handled = handled.has(answers[k].id);
   return { answers, requests: Object.values(requests).sort((a, b) => b.at - a.at) };
 }
-module.exports = { CLIENTS, has, add, read, sum };
+module.exports = { CLIENTS, has, add, read, sum, asks };

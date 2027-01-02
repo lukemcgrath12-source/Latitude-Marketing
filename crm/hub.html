@@ -95,7 +95,18 @@ details{margin-top:34px}summary{font-size:21px;font-weight:700;cursor:pointer;mi
     m.append(el('h2', '', 'Waiting on clients')); var g = el('div', 'cl'); m.append(g);
     D.forEach(function (c) {
       var w = waits(c), k = el('div', 'card'), next = c.posts.filter(function (p) { return p.status === 'booked' && (p.end || p.date) >= today(); })[0], t = el('div', 'top'); t.append(el('span', '', next ? 'Next booked: ' + day(next.date) : 'Nothing booked'), el('span', 'tag ' + (w.length || !next ? 'chg' : 'yes'), w.length ? w.length + ' waiting' : next ? 'All clear' : 'Needs posts'));
-      k.append(t, el('h3', '', c.names.join(' and '))); if (w.length) { var ul = el('ul'); w.slice(0, 5).forEach(function (p) { var li = el('li'), n = Math.round((new Date(p.date) - new Date(today())) / 864e5); li.append(el('span', '', p.status === 'need' ? p.need : p.title), el('span', n <= 3 ? 'late' : '', away(p.date))); ul.append(li); }); if (w.length > 5) { var li = el('li'); li.append(el('span', '', 'And ' + (w.length - 5) + ' more')); ul.append(li); } k.append(ul); }
+      k.append(t, el('h3', '', c.names.join(' and ')));
+      var soon = c.posts.filter(function (p) { var n = Math.round((new Date(p.date) - new Date(today())) / 864e5); return p.status === 'planned' && n >= 0 && n <= 7; }), soc = (c.facts || []).some(function (f) { return f.social; });
+      var busy = c.posts.filter(function (p) { var n = Math.round((new Date(p.date) - new Date(today())) / 864e5); return p.kind !== 'Ask' && n >= 0 && n <= 7 && p.status !== 'posted'; });
+      var flags = el('ul', 'flags'); if (soon.length) soon.forEach(function (p) { var li = el('li'); li.append(el('span', '', 'Not booked yet: ' + p.title), el('span', 'late', away(p.date))); flags.append(li); });
+      if (soc && !busy.length) { var li = el('li'); li.append(el('span', '', 'Nothing on the calendar for the next 7 days'), el('span', 'late', 'quiet')); flags.append(li); }
+      if (flags.children.length) k.append(flags);
+      (c.facts || []).forEach(function (f) {
+        var x = f.ads ? f.ads.nums : f.week && f.week.nums; if (!x || !x.length) return;
+        var line = x.slice(0, 4).map(function (n) { return (n.money ? '$' + n.cur : n.cur.toLocaleString('en-AU')) + ' ' + n.label.toLowerCase().replace(/, instagram and facebook$/, ''); }).join(', ');
+        k.append(el('p', 'facts', (c.names.length > 1 ? f.shop + ', ' : '') + (f.ads ? 'Ads, ' + f.ads.period.toLowerCase() : 'Last 7 days') + ': ' + line + '.'));
+      });
+      if (w.length) { var ul = el('ul'); w.slice(0, 5).forEach(function (p) { var li = el('li'), n = Math.round((new Date(p.date) - new Date(today())) / 864e5); li.append(el('span', '', p.status === 'need' ? p.need : p.title), el('span', n <= 3 || p.late ? 'late' : '', p.late ? 'overdue' : away(p.date))); ul.append(li); }); if (w.length > 5) { var li = el('li'); li.append(el('span', '', 'And ' + (w.length - 5) + ' more')); ul.append(li); } k.append(ul); }
       var a = el('div', 'acts'), v = el('a', 'b', 'Open their page'); v.href = '/request/' + c.code + '?test=1'; v.target = '_blank'; v.rel = 'noopener';
       if (w.length) { var box = el('div', 'draft', text(c, w)); box.hidden = true; a.append(btn('b p', 'Reminder text', function () { var b = this; if (box.hidden) { box.hidden = false; b.textContent = 'Copy it'; return; } navigator.clipboard.writeText(box.textContent).then(function () { b.textContent = 'Copied'; }, function () { getSelection().selectAllChildren(box); }); })); a.append(v); k.append(box, a); } else { a.append(v); k.append(a); }
       g.append(k);
