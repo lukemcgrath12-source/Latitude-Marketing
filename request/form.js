@@ -102,7 +102,7 @@
   var shown = -1;
   function post(all, i, done) {
     var dir = $('sheet').open && shown !== i ? (i > shown ? 'fwd' : 'rev') : ''; shown = i;
-    var p = all[i], st = state(p), box = $('shIn'), h = el('h2', '', p.title); box.textContent = ''; h.id = 'shT'; h.tabIndex = -1;
+    var p = all[i], st = state(p), box = $('shIn'), h = el('h2', '', p.title); box.textContent = ''; h.id = 'shT'; h.tabIndex = -1; track('post', p.title);
     if (done) box.append(tick()); else if (p.media) box.append(reel(p)); else if (p.img) box.append(shot(p));
     box.append(el('span', 'st ' + st, st === 'need' ? p.need : p.status === 'need' && st === 'change' ? 'Message sent to Luke' : ST[st]), h, el('p', '', p.text || ''));
     if (p.on && p.on.length) box.append(el('p', 'on', (p.kind ? p.kind + ' on ' : 'Goes on ') + p.on.join(' and ')));
@@ -171,11 +171,20 @@
   /* Calendar, Ideas, Results, More */
   var HUB = {}, pane = 'home', HEAD = { home: 'Latitude Hub', ideas: 'Ideas', results: 'Results', more: 'More' };
   function go2(k) {
-    pane = k; document.querySelectorAll('[data-pane]').forEach(function (x) { x.hidden = x.dataset.pane !== k; });
+    pane = k; if (k !== 'home') track('tab', HEAD[k] || k); document.querySelectorAll('[data-pane]').forEach(function (x) { x.hidden = x.dataset.pane !== k; });
     document.querySelectorAll('[data-go]').forEach(function (b) { if (b.dataset.go === k) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     $('title').textContent = HEAD[k]; $('form').classList.toggle('flat', k !== 'home'); enter();
     if (k === 'results') document.querySelectorAll('.nums b').forEach(function (b) { if (b.dataset.n) count(b, +b.dataset.n); });
   }
+  // Lets Luke see the page is being used. One random id per device, nothing personal, each thing once per visit.
+  var VID = (function () { try { var v = localStorage.getItem('hub-vid'); if (!v) { v = Math.random().toString(36).slice(2, 12); localStorage.setItem('hub-vid', v); } return v; } catch (e) { return ''; } })(), told = {};
+  function track(ev, what) {
+    var k = ev + ':' + (what || ''); if (told[k]) return; told[k] = 1;
+    var d = JSON.stringify({ code: CODE, ev: ev, what: what || '', vid: VID, test: TEST });
+    try { if (navigator.sendBeacon && navigator.sendBeacon('/api/hub-seen', new Blob([d], { type: 'application/json' }))) return; } catch (e) {}
+    fetch('/api/hub-seen', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: d, keepalive: true }).catch(function () {});
+  }
+  track('open');
   var ORDER = ['home', 'ideas', 'results', 'more'];
   // Page changes slide in the direction of the tab, where the browser can do it smoothly.
   function swap(fn, dir) {

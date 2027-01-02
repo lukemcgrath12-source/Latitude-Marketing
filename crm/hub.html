@@ -43,6 +43,9 @@ details{margin-top:34px}summary{font-size:21px;font-weight:700;cursor:pointer;mi
 :focus-visible{outline:3px solid #547EBC;outline-offset:2px}[hidden]{display:none!important}
 @media(min-width:760px){.cl{grid-template-columns:1fr 1fr;align-items:start}.cl .card{margin:0}}
 @media (prefers-reduced-motion:no-preference){@keyframes rise{from{opacity:0;transform:translateY(12px)}}.first .card{animation:rise .4s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(min(var(--i,0),10)*45ms)}}
+.use{display:grid;gap:10px}@media(min-width:760px){.use{grid-template-columns:1fr 1fr}.use .card{margin:0}}
+.stat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}.stat div{background:#F3F5F8;border-radius:12px;padding:10px 8px;text-align:center}.stat b{display:block;font-size:24px;font-weight:800;line-height:1.1}.stat span{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.mini{display:flex;align-items:flex-end;gap:3px;height:40px;margin-top:14px}.mini i{flex:1;background:#547EBC;border-radius:3px 3px 1px 1px}.mini i.z{background:#E3E8EF}
 </style>
 </head>
 <body>
@@ -91,6 +94,18 @@ details{margin-top:34px}summary{font-size:21px;font-weight:700;cursor:pointer;mi
       c.requests.forEach(function (r) { (r.status === 'done' || r.status === 'booked' ? old : todo).push([r.type === 'Wants to know more' ? 0 : 1, r.at, function () { return request(c, r); }]); }); waiting += waits(c).length;
     });
     var by = function (a, b) { return a[0] - b[0] || a[1] - b[1]; };
+    m.append(el('h2', '', 'Who’s using it')); var ug = el('div', 'use'); m.append(ug);
+    D.slice().sort(function (a, b) { return ((b.use && b.use.last) || 0) - ((a.use && a.use.last) || 0); }).forEach(function (c) {
+      var u = c.use || { week: 0, month: 0, devices: 0, tabs: {}, posts: [], days: [] }, k = el('div', 'card uc'), t = el('div', 'top');
+      var ago = !u.last ? 'Never opened' : (function () { var mins = Math.round((Date.now() - u.last) / 6e4); return mins < 2 ? 'Here now' : mins < 60 ? mins + ' mins ago' : mins < 1440 ? Math.round(mins / 60) + ' hrs ago' : Math.round(mins / 1440) === 1 ? 'Yesterday' : Math.round(mins / 1440) + ' days ago'; })();
+      t.append(el('span', '', 'Last visit'), el('span', 'tag ' + (!u.last ? 'chg' : Date.now() - u.last < 7 * 864e5 ? 'yes' : 'chg'), ago)); k.append(t, el('h3', '', c.names.join(' and ')));
+      var row = el('div', 'stat'); [[u.week, 'visits this week'], [u.month, 'in 30 days'], [u.devices, u.devices === 1 ? 'device' : 'devices'], [Object.keys(c.answers || {}).length, 'answers']].forEach(function (x) { var d = el('div'); d.append(el('b', '', String(x[0])), el('span', '', x[1])); row.append(d); }); k.append(row);
+      if (u.days && u.days.some(Boolean)) { var mx = Math.max.apply(null, u.days), b = el('div', 'mini'); u.days.forEach(function (n) { var i = el('i'); i.style.height = Math.max(6, Math.round(n / mx * 100)) + '%'; if (!n) i.className = 'z'; i.title = n + (n === 1 ? ' visit' : ' visits'); b.append(i); }); k.append(b, el('p', 'facts', 'Visits, last 14 days')); }
+      var tabs = Object.keys(u.tabs || {}).sort(function (a, b) { return u.tabs[b] - u.tabs[a]; });
+      if (tabs.length) k.append(el('p', 'facts', 'Looked at: ' + tabs.map(function (x) { return x + ' (' + u.tabs[x] + ')'; }).join(', ')));
+      if (u.posts && u.posts.length) k.append(el('p', 'facts', 'Posts opened most: ' + u.posts.map(function (x) { return x[0]; }).join(', ')));
+      ug.append(k);
+    });
     m.append(el('h2', '', 'For you to do')); if (!todo.length) m.append(el('div', 'none', 'Nothing waiting on you.')); todo.sort(by).forEach(function (t) { m.append(t[2]()); });
     m.append(el('h2', '', 'Waiting on clients')); var g = el('div', 'cl'); m.append(g);
     D.forEach(function (c) {

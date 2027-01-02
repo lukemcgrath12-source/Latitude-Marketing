@@ -44,4 +44,30 @@ function sum(events) {
   for (const k of Object.keys(answers)) answers[k].handled = handled.has(answers[k].id);
   return { answers, requests: Object.values(requests).sort((a, b) => b.at - a.at) };
 }
-module.exports = { CLIENTS, has, add, read, sum, asks };
+// Visits, kept apart from answers so they never push answers out of read()'s newest 200.
+const seenRoot = (code, test) => root(code, test).replace(/\/$/, '') + '-seen/';
+async function seen(code, test, ev) {
+  const at = Date.now(), id = `${at}-${crypto.randomBytes(4).toString('hex')}`;
+  await put(`${seenRoot(code, test)}${id}.json`, JSON.stringify({ at, ...ev }), { access: 'public', addRandomSuffix: false, contentType: 'application/json' });
+}
+// The last 30 days of visits, newest 300, summed up for Luke's view.
+async function usage(code, test) {
+  const blobs = []; let cursor; const since = Date.now() - 30 * 864e5;
+  do {
+    const r = await list({ prefix: seenRoot(code, test), cursor, limit: 1000 });
+    for (const b of r.blobs) { const m = b.pathname.match(/\/(\d{13})-[0-9a-f]{8}\.json$/); if (m && +m[1] > since) blobs.push([+m[1], b.url]); }
+    cursor = r.hasMore ? r.cursor : undefined;
+  } while (cursor);
+  blobs.sort((a, b) => b[0] - a[0]);
+  const ev = (await Promise.all(blobs.slice(0, 300).map(async ([, url]) => { try { const r = await fetch(url); return r.ok ? r.json() : null; } catch (_) { return null; } }))).filter(Boolean);
+  const wk = Date.now() - 7 * 864e5, opens = ev.filter((e) => e.ev === 'open'), tabs = {}, posts = {};
+  ev.forEach((e) => { if (e.ev === 'tab') tabs[e.what] = (tabs[e.what] || 0) + 1; if (e.ev === 'post') posts[e.what] = (posts[e.what] || 0) + 1; });
+  return {
+    last: opens.length ? opens[0].at : null,
+    week: opens.filter((e) => e.at > wk).length, month: opens.length,
+    devices: new Set(opens.map((e) => e.vid).filter(Boolean)).size,
+    tabs, posts: Object.entries(posts).sort((a, b) => b[1] - a[1]).slice(0, 3),
+    days: Array.from({ length: 14 }, (_, i) => { const a = Date.now() - (13 - i) * 864e5, d = new Date(a + 10 * 36e5).toISOString().slice(0, 10); return opens.filter((e) => new Date(e.at + 10 * 36e5).toISOString().slice(0, 10) === d).length; }),
+  };
+}
+module.exports = { CLIENTS, has, add, read, sum, asks, seen, usage };
