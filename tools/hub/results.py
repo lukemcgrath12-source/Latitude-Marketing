@@ -26,7 +26,7 @@ SHOW = [
     ('Facebook views', ['FBEV49'], 'sum'),
     ('People reached on Instagram', ['IGEV06'], 'sum'),
     ('Likes, comments and shares', ['IGEV38', 'FBEV34'], 'sum'),
-    ('Followers, Instagram and Facebook', ['IGEV01', 'FBEV17'], 'last'),
+    ('Followers', ['IGEV01', 'FBEV17'], 'last'),
     ('Google profile views', ['GMEV20'], 'sum'),
     ('Calls, website clicks and directions from Google', ['GMEV24'], 'sum'),
     ('New Google reviews', ['GMEV13'], 'sum'),
