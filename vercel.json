@@ -106,5 +106,11 @@
       "source": "/crm/data",
       "destination": "/api/crm"
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/hub-digest",
+      "schedule": "0 20 * * 0"
+    }
   ]
 }

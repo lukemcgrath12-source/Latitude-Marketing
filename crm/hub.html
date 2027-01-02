@@ -46,6 +46,14 @@ details{margin-top:34px}summary{font-size:21px;font-weight:700;cursor:pointer;mi
 .use{display:grid;gap:10px}@media(min-width:760px){.use{grid-template-columns:1fr 1fr}.use .card{margin:0}}
 .stat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}.stat div{background:#F3F5F8;border-radius:12px;padding:10px 8px;text-align:center}.stat b{display:block;font-size:24px;font-weight:800;line-height:1.1}.stat span{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-top:2px}
 .mini{display:flex;align-items:flex-end;gap:3px;height:40px;margin-top:14px}.mini i{flex:1;background:#547EBC;border-radius:3px 3px 1px 1px}.mini i.z{background:#E3E8EF}
+.hc{display:grid;gap:10px}@media(min-width:760px){.hc{grid-template-columns:1fr 1fr}.hc .card{margin:0}}
+.sc{display:flex;align-items:center;gap:14px;margin-top:4px}.ring{--v:0;--c:#0B5A31;width:62px;height:62px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--v)*1%),#E6EAF0 0)}.ring b{width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:19px;font-weight:800}
+.ring.ok{--c:#C27A00}.ring.risk{--c:#B3261E}.sc h3{margin:0}.sc small{display:block;color:var(--muted);font-weight:600;font-size:14px;margin-top:2px}
+.dv{margin-top:12px}.dv div{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:var(--muted);margin-top:8px}.dv i{display:block;height:8px;border-radius:5px;background:#E6EAF0;margin-top:4px;overflow:hidden}.dv i s{display:block;height:100%;background:var(--ink);border-radius:5px;text-decoration:none}.dv i s.lo{background:#B3261E}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin-top:12px;font-size:15px}.kv dt{color:var(--muted);font-weight:600}.kv dd{font-weight:600}.kv .late{color:#B3261E}
+.up{margin-top:12px;background:#EAF4EE;color:#0B5A31;border-radius:12px;padding:10px 12px;font-size:15px;font-weight:600}
+.al{list-style:none}.al li{background:#fff;border-radius:14px;padding:13px 16px;margin-bottom:8px;display:flex;gap:12px;align-items:center;font-weight:600}.al li::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--blue);flex:none}.al li.red::before{background:#B3261E}.al li.grn::before{background:#0B5A31}.al li span{color:var(--muted);font-weight:500;margin-left:auto;white-space:nowrap;font-size:14px}
+.acts a.b{flex:1}
 </style>
 </head>
 <body>
@@ -87,6 +95,38 @@ details{margin-top:34px}summary{font-size:21px;font-weight:700;cursor:pointer;mi
     if (ok) l.push('Your OK on ' + (ok === 1 ? 'one post' : ok + ' posts')); need.slice(0, 3).forEach(function (p) { l.push(p.title + ': ' + p.need.charAt(0).toLowerCase() + p.need.slice(1)); }); if (need.length > 3) l.push('And ' + (need.length - 3) + ' more on your page');
     l.push('', 'Takes a couple of minutes: latitudemarketing.au/request/' + c.code); return l.join('\n');
   }
+
+  var LINK = function (c) { return 'https://latitudemarketing.au/request/' + c.code; };
+  function deep(c, msg) { var k = c.contact || {}; return k.type === 'wa' ? 'https://wa.me/?text=' + encodeURIComponent(msg) : 'sms:' + (k.number || '') + '&body=' + encodeURIComponent(msg); }
+  function tap(c, label, msg, p) { var a = el('a', 'b' + (p ? ' p' : ''), label); a.href = deep(c, msg); if (/^https/.test(a.href)) { a.target = '_blank'; a.rel = 'noopener'; } return a; }
+  function money(n) { return '$' + (Math.round(n * 100) / 100).toLocaleString('en-AU', { minimumFractionDigits: n % 1 ? 2 : 0 }); }
+  function health(m) {
+    var al = [], now = Date.now();
+    D.forEach(function (c) {
+      var h = c.health || {}, nm = c.names.join(' and ');
+      if (c.use && c.use.last && c.use.month && now - c.use.last < 2 * 864e5 && c.use.month <= 2) al.push(['grn', nm + ' opened their Hub', when(c.use.last)]);
+      (h.overdue || []).forEach(function (x) { al.push(['red', x.shop + ' invoice #' + x.no + ', ' + money(x.amount) + ' overdue', day(x.due)]); });
+      (h.lateAsks || []).forEach(function (t) { al.push(['red', nm + ': ' + t + ' is overdue', '']); });
+      Object.keys(c.answers || {}).forEach(function (id) { var x = c.answers[id]; if (x.a === 'change' && !x.handled) al.push(['', nm + ' asked for a change: ' + (x.title || 'a post'), when(x.at)]); });
+      (c.requests || []).forEach(function (r) { if (r.status === 'got') al.push(['', nm + ' sent a new request', when(r.at)]); });
+    });
+    if (al.length) { m.append(el('h2', '', 'Alerts')); var ul = el('ul', 'al'); al.forEach(function (a) { var li = el('li', a[0], a[1]); if (a[2]) li.append(el('span', '', a[2])); ul.append(li); }); m.append(ul); }
+    m.append(el('h2', '', 'How clients are tracking')); var g = el('div', 'hc'); m.append(g);
+    D.slice().sort(function (a, b) { return (a.health.score || 0) - (b.health.score || 0); }).forEach(function (c) {
+      var h = c.health, k = el('div', 'card'), top = el('div', 'sc'), r = el('div', 'ring ' + h.level), t = el('div');
+      r.style.setProperty('--v', h.score); r.append(el('b', '', String(h.score))); t.append(el('h3', '', c.names.join(' and ')), el('small', '', (h.level === 'good' ? 'Going well' : h.level === 'ok' ? 'Keep an eye on it' : 'Needs attention') + (h.sent ? '' : ' · link not sent yet'))); top.append(r, t); k.append(top);
+      if (h.delivery.length) { var dv = el('div', 'dv'); h.delivery.forEach(function (d) { var row = el('div'), pc = Math.min(100, Math.round(d.month / Math.max(1, d.monthTarget) * 100)); row.append(el('span', '', (h.delivery.length > 1 ? d.shop + ': ' : '') + d.month + ' of ' + d.monthTarget + ' posts this month'), el('span', '', d.thisWeek + ' this wk · ' + d.nextWeek + ' next')); var bar = el('i'), s = el('s', d.thisWeek + d.nextWeek < d.perWeek * 2 ? 'lo' : ''); s.style.width = pc + '%'; bar.append(s); dv.append(row, bar); }); k.append(dv); }
+      else k.append(el('p', 'facts', 'Ads only, no posts in the plan.'));
+      var kv = el('dl', 'kv'), plans = Object.values(c.plans || {}), ret = plans.reduce(function (a, p) { return a + (p.retainer || 0); }, 0);
+      var last = (c.money || []).filter(function (x) { return x.status === 'paid'; })[0];
+      [['Retainer', ret ? money(ret) + ' a month' : 'None yet'], ['Owed', h.owed ? money(h.owed) + ', ' + h.oldest + (h.oldest === 1 ? ' day' : ' days') + ' overdue' : 'Nothing overdue', h.owed ? 'late' : ''], ['Last paid', last ? '#' + last.no + ' ' + money(last.amount) + (last.paid ? ', ' + day(last.paid) : '') : 'Nothing in 4 months'], ['Replies', h.speed ? h.speed.onTime + '% on time, ' + (h.speed.early >= 0 ? h.speed.early + ' days early' : -h.speed.early + ' days late') + ' on avg (' + h.speed.n + ')' : 'No answers yet'], ['Waiting on them', h.waiting ? String(h.waiting) : 'Nothing']].forEach(function (x) { kv.append(el('dt', '', x[0]), el('dd', x[2] || '', x[1])); }); k.append(kv);
+      if (h.upsell) k.append(el('div', 'up', h.upsell.why + '. Good time to pitch: ' + h.upsell.offer));
+      var a = el('div', 'acts'), hi = HI[c.code];
+      a.append(tap(c, h.sent ? 'Send their link' : 'Send their link', hi + ', here’s your Latitude Hub. Your posts, what I need from you and how it’s going, all in one spot. Save it to your home screen:\n' + LINK(c), !h.owed));
+      if (h.owed) { var o = h.overdue[0]; a.append(tap(c, 'Chase invoice', hi + ', quick one. Invoice #' + o.no + ' for ' + money(o.amount) + ' was due ' + day(o.due) + '. Here’s the link if it’s easier: ' + (o.url || 'in your email') + '. Cheers', true)); }
+      k.append(a); g.append(k);
+    });
+  }
   function draw() {
     var m = $('main'), todo = [], waiting = 0, done = el('details'), old = []; m.textContent = '';
     D.forEach(function (c) {
@@ -94,6 +134,7 @@ details{margin-top:34px}summary{font-size:21px;font-weight:700;cursor:pointer;mi
       c.requests.forEach(function (r) { (r.status === 'done' || r.status === 'booked' ? old : todo).push([r.type === 'Wants to know more' ? 0 : 1, r.at, function () { return request(c, r); }]); }); waiting += waits(c).length;
     });
     var by = function (a, b) { return a[0] - b[0] || a[1] - b[1]; };
+    health(m);
     m.append(el('h2', '', 'Who’s using it')); var ug = el('div', 'use'); m.append(ug);
     D.slice().sort(function (a, b) { return ((b.use && b.use.last) || 0) - ((a.use && a.use.last) || 0); }).forEach(function (c) {
       var u = c.use || { week: 0, month: 0, devices: 0, tabs: {}, posts: [], days: [] }, k = el('div', 'card uc'), t = el('div', 'top');
@@ -123,7 +164,7 @@ details{margin-top:34px}summary{font-size:21px;font-weight:700;cursor:pointer;mi
       });
       if (w.length) { var ul = el('ul'); w.slice(0, 5).forEach(function (p) { var li = el('li'), n = Math.round((new Date(p.date) - new Date(today())) / 864e5); li.append(el('span', '', p.status === 'need' ? p.need : p.title), el('span', n <= 3 || p.late ? 'late' : '', p.late ? 'overdue' : away(p.date))); ul.append(li); }); if (w.length > 5) { var li = el('li'); li.append(el('span', '', 'And ' + (w.length - 5) + ' more')); ul.append(li); } k.append(ul); }
       var a = el('div', 'acts'), v = el('a', 'b', 'Open their page'); v.href = '/request/' + c.code + '?test=1'; v.target = '_blank'; v.rel = 'noopener';
-      if (w.length) { var box = el('div', 'draft', text(c, w)); box.hidden = true; a.append(btn('b p', 'Reminder text', function () { var b = this; if (box.hidden) { box.hidden = false; b.textContent = 'Copy it'; return; } navigator.clipboard.writeText(box.textContent).then(function () { b.textContent = 'Copied'; }, function () { getSelection().selectAllChildren(box); }); })); a.append(v); k.append(box, a); } else { a.append(v); k.append(a); }
+      if (w.length) { var box = el('div', 'draft', text(c, w)); box.hidden = true; a.append(tap(c, 'Send reminder', text(c, w), true)); a.append(btn('b', 'Copy text', function () { var b = this; if (box.hidden) { box.hidden = false; b.textContent = 'Copy it'; return; } navigator.clipboard.writeText(box.textContent).then(function () { b.textContent = 'Copied'; }, function () { getSelection().selectAllChildren(box); }); })); a.append(v); k.append(box, a); } else { a.append(v); k.append(a); }
       g.append(k);
     });
     if (old.length) { done.append(el('summary', '', 'Finished (' + old.length + ')')); old.sort(function (a, b) { return b[1] - a[1]; }).slice(0, 40).forEach(function (t) { done.append(t[2]()); }); m.append(done); }

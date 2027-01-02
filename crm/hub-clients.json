@@ -1,0 +1,8 @@
+{
+ "_note": "Behind the Command Centre password. Plans are posts a week each client pays for. Contact is how reminders open: wa = WhatsApp share sheet, sms = Messages (number optional).",
+ "pete-m5v8": {"contact": {"type": "wa", "to": "Mum and Dad's WhatsApp groups"}, "plans": {"The Gymea Lily": {"perWeek": 3, "retainer": 600}, "SportsGift Trophies": {"perWeek": 3, "retainer": 399}}},
+ "repair-k8d5": {"contact": {"type": "wa", "to": "the REPAIR WhatsApp group"}, "plans": {"REPAIR HVAC SERVICES": {"perWeek": 1, "retainer": 275}}},
+ "nla-t6w2": {"contact": {"type": "sms", "to": "Sam Cox"}, "plans": {"New Life Air": {"perWeek": 2, "retainer": 250}}},
+ "gr-h3x7": {"contact": {"type": "sms", "to": "Heath", "number": "+61420211138"}, "plans": {"GR Plumbing Maintenance": {"perWeek": 2, "retainer": 175}}},
+ "lps-v9c4": {"contact": {"type": "sms", "to": "Lewis"}, "plans": {"LPS Plumbing Group": {"perWeek": 0, "retainer": 0, "ads": true}}}
+}

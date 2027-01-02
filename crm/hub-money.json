@@ -1,0 +1,215 @@
+{
+ "updated": "2027-01-02",
+ "clients": {
+  "pete-m5v8": [
+   {
+    "no": "000002-R-0011",
+    "shop": "The Gymea Lily",
+    "title": "Latitude Marketing – Monthly Marketing Services",
+    "amount": 600.0,
+    "due": "2027-02-01",
+    "status": "scheduled",
+    "paid": "",
+    "url": null
+   },
+   {
+    "no": "52",
+    "shop": "The Gymea Lily",
+    "title": "Latitude Marketing – New Year Advertising",
+    "amount": 168.0,
+    "due": "2027-01-08",
+    "status": "unpaid",
+    "paid": "",
+    "url": "https://app.squareup.com/pay-invoice/invtmp:3c42a3f4-bfe3-49f0-ab49-b57a7844e9f0"
+   },
+   {
+    "no": "000002-R-0010",
+    "shop": "The Gymea Lily",
+    "title": "Latitude Marketing – Monthly Marketing Services",
+    "amount": 600.0,
+    "due": "2027-01-01",
+    "status": "overdue",
+    "paid": "",
+    "url": "https://app.squareup.com/pay-invoice/invtmp:1a0129b5-d6bd-40d7-9a9f-e87df5260bdd"
+   },
+   {
+    "no": "49",
+    "shop": "SportsGift Trophies",
+    "title": "Latitude Marketing – Monthly Marketing Services",
+    "amount": 399.0,
+    "due": "2027-01-01",
+    "status": "overdue",
+    "paid": "",
+    "url": "https://app.squareup.com/pay-invoice/invtmp:4ba9ca8d-b81e-4af1-afd5-53beae301e12"
+   },
+   {
+    "no": "43",
+    "shop": "The Gymea Lily",
+    "title": "Latitude Marketing – Christmas Advertising",
+    "amount": 305.0,
+    "due": "2026-12-11",
+    "status": "paid",
+    "paid": "2026-12-08",
+    "url": null
+   },
+   {
+    "no": "000002-R-0009",
+    "shop": "The Gymea Lily",
+    "title": "Latitude Marketing – Monthly Marketing Services",
+    "amount": 600.0,
+    "due": "2026-12-01",
+    "status": "paid",
+    "paid": "2026-12-08",
+    "url": null
+   },
+   {
+    "no": "39",
+    "shop": "The Gymea Lily",
+    "title": "Latitude Marketing - Black Friday Advertising",
+    "amount": 410.0,
+    "due": "2026-11-20",
+    "status": "paid",
+    "paid": "2026-12-10",
+    "url": null
+   },
+   {
+    "no": "000002-R-0008",
+    "shop": "The Gymea Lily",
+    "title": "Latitude Marketing – Monthly Marketing Services",
+    "amount": 600.0,
+    "due": "2026-11-09",
+    "status": "paid",
+    "paid": "2026-11-09",
+    "url": null
+   }
+  ],
+  "repair-k8d5": [
+   {
+    "no": "10-R-0011",
+    "shop": "REPAIR HVAC SERVICES",
+    "title": "Latitude Marketing – Monthly Marketing Services",
+    "amount": 275.0,
+    "due": "2027-02-01",
+    "status": "scheduled",
+    "paid": "",
+    "url": null
+   },
+   {
+    "no": "50",
+    "shop": "REPAIR HVAC SERVICES",
+    "title": "Latitude Marketing – Monthly Marketing Services",
+    "amount": 275.0,
+    "due": "2027-01-01",
+    "status": "overdue",
+    "paid": "",
+    "url": "https://app.squareup.com/pay-invoice/invtmp:2676b398-2760-4f4d-a3fe-8c095ab9036a"
+   },
+   {
+    "no": "10-R-0009",
+    "shop": "REPAIR HVAC SERVICES",
+    "title": "Latitude Marketing – Monthly Marketing Services",
+    "amount": 275.0,
+    "due": "2026-12-01",
+    "status": "paid",
+    "paid": "2026-12-08",
+    "url": null
+   },
+   {
+    "no": "10-R-0008",
+    "shop": "REPAIR HVAC SERVICES",
+    "title": "Latitude Marketing – Monthly Marketing Services",
+    "amount": 275.0,
+    "due": "2026-11-09",
+    "status": "paid",
+    "paid": "2026-11-04",
+    "url": null
+   },
+   {
+    "no": "10-R-0007",
+    "shop": "REPAIR HVAC SERVICES",
+    "title": "Latitude Marketing – Monthly Marketing Services",
+    "amount": 275.0,
+    "due": "2026-10-07",
+    "status": "paid",
+    "paid": "2026-10-07",
+    "url": null
+   }
+  ],
+  "nla-t6w2": [
+   {
+    "no": "51",
+    "shop": "New Life Air",
+    "title": "Latitude Marketing – Monthly Social Media Services",
+    "amount": 250.0,
+    "due": "2027-01-08",
+    "status": "paid",
+    "paid": "2027-01-02",
+    "url": null
+   },
+   {
+    "no": "44",
+    "shop": "New Life Air",
+    "title": "Latitude Marketing – Monthly Social Media Services",
+    "amount": 250.0,
+    "due": "2026-12-13",
+    "status": "paid",
+    "paid": "2026-12-10",
+    "url": null
+   }
+  ],
+  "gr-h3x7": [
+   {
+    "no": "47",
+    "shop": "GR Plumbing Maintenance",
+    "title": "Social Media Management, January",
+    "amount": 175.0,
+    "due": "2026-12-31",
+    "status": "overdue",
+    "paid": "",
+    "url": "https://app.squareup.com/pay-invoice/invtmp:c83f5b45-4388-405e-a2f1-2fae8fb13928"
+   },
+   {
+    "no": "46",
+    "shop": "GR Plumbing Maintenance",
+    "title": "Facebook, Instagram and Google Business Profile Setup",
+    "amount": 250.0,
+    "due": "2026-12-23",
+    "status": "paid",
+    "paid": "2027-01-01",
+    "url": null
+   }
+  ],
+  "lps-v9c4": [
+   {
+    "no": "45",
+    "shop": "LPS Plumbing Group",
+    "title": "Google Ads – LPS Plumbing Group",
+    "amount": 275.0,
+    "due": "2026-12-16",
+    "status": "paid",
+    "paid": "2026-12-15",
+    "url": null
+   },
+   {
+    "no": "42",
+    "shop": "LPS Plumbing Group",
+    "title": "Website Build – LPS Plumbing Group",
+    "amount": 275.0,
+    "due": "2026-11-29",
+    "status": "paid",
+    "paid": "2026-11-28",
+    "url": null
+   },
+   {
+    "no": "41",
+    "shop": "LPS Plumbing Group",
+    "title": "Website Build – LPS Plumbing Group",
+    "amount": 850.0,
+    "due": "2026-11-27",
+    "status": "paid",
+    "paid": "2026-11-28",
+    "url": null
+   }
+  ]
+ }
+}

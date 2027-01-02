@@ -29,7 +29,7 @@
     "Facebook",
     "Instagram"
    ],
-   "status": "planned"
+   "status": "booked"
   },
   {
    "id": "nla-01-07-double-bay-office",
@@ -41,8 +41,7 @@
     "Facebook",
     "Instagram"
    ],
-   "status": "need",
-   "need": "Happy for this to go up? Can we tag the builder?",
+   "status": "booked",
    "kind": "Reel",
    "yes": "Yes, go ahead",
    "img": "/request/nla-t6w2/cal/reel-0107.jpg",
@@ -61,7 +60,7 @@
     "Facebook",
     "Instagram"
    ],
-   "status": "planned"
+   "status": "booked"
   },
   {
    "id": "nla-01-14-what-i-do-on-a-service",
@@ -89,7 +88,7 @@
     "Facebook",
     "Instagram"
    ],
-   "status": "planned"
+   "status": "booked"
   },
   {
    "id": "nla-01-21-double-bay-stage-by-stage",
@@ -101,8 +100,7 @@
     "Facebook",
     "Instagram"
    ],
-   "status": "need",
-   "need": "Send finished photos by Tuesday 19 January, if it’s done",
+   "status": "booked",
    "send": true,
    "media": [
     "/request/nla-t6w2/cal/db-1.jpg",
