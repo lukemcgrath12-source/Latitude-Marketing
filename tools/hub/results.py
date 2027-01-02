@@ -96,9 +96,17 @@ def month_start(y, m):
     return dt.date(y, m, 1)
 
 
+def spark(d, a, b):
+    """Daily views (Instagram and Facebook together) from a to b, for the little bar charts."""
+    out, day = [], a
+    while day <= b:
+        row = d.get(day, {}); out.append(round(row.get('IGEV05', 0) + row.get('FBEV49', 0))); day += dt.timedelta(days=1)
+    return out
+
+
 def live(d, today):
     end = today - dt.timedelta(days=1); start = end - dt.timedelta(days=6)
-    week = {'from': start.isoformat(), 'to': end.isoformat(), 'nums': nums(d, start, end, start - dt.timedelta(days=7), start - dt.timedelta(days=1))}
+    week = {'from': start.isoformat(), 'to': end.isoformat(), 'nums': nums(d, start, end, start - dt.timedelta(days=7), start - dt.timedelta(days=1)), 'spark': spark(d, start - dt.timedelta(days=7), end)}
     months = []
     for k in (1, 2, 3):
         a = month_start(today.year, today.month - k); b = month_start(a.year, a.month + 1) - dt.timedelta(days=1)
@@ -106,7 +114,7 @@ def live(d, today):
         if not active(d, a, b): continue
         n = nums(d, a, b, pa, pb)
         if not n: continue
-        months.append({'ym': a.strftime('%Y-%m'), 'name': f'{MONTH[a.month - 1]} {a.year}', 'before': MONTH[pa.month - 1], 'nums': n})
+        months.append({'ym': a.strftime('%Y-%m'), 'name': f'{MONTH[a.month - 1]} {a.year}', 'before': MONTH[pa.month - 1], 'nums': n, 'spark': spark(d, a, b)})
     return {'asof': today.isoformat(), 'week': week, 'months': months}
 
 

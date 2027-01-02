@@ -29,9 +29,9 @@
   /* Motion helpers. Each number in a list gets its turn through --i. */
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches, entering;
   function enter() {
-    if (calm) return; var f = $('form');
+    if (calm) { setTimeout(reveal, 0); return; } var f = $('form');
     ['.needs li', '.grid .on', '#ideas .idea', '#dates .idea', '.nums div', '.tips li', '.have li', '.good li', '[data-pane]:not([data-pane=home])>div'].forEach(function (q) { var i = 0; document.querySelectorAll(q).forEach(function (x) { if (x.offsetParent) x.style.setProperty('--i', i++); }); });
-    f.classList.remove('enter'); void f.offsetWidth; f.classList.add('enter'); clearTimeout(entering); entering = setTimeout(function () { f.classList.remove('enter'); }, 1500);
+    f.classList.remove('enter'); void f.offsetWidth; f.classList.add('enter'); clearTimeout(entering); entering = setTimeout(function () { f.classList.remove('enter'); }, 1500); setTimeout(reveal, 30);
   }
   function move(x, c) { if (calm || !x) return; x.classList.remove('fwd', 'rev', 'swap'); void x.offsetWidth; x.classList.add(c); setTimeout(function () { x.classList.remove(c); }, 400); }
   function count(b, n) {
@@ -176,7 +176,26 @@
     $('title').textContent = HEAD[k]; $('form').classList.toggle('flat', k !== 'home'); enter();
     if (k === 'results') document.querySelectorAll('.nums b').forEach(function (b) { if (b.dataset.n) count(b, +b.dataset.n); });
   }
-  document.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { go2(b.dataset.go); move($('title'), 'swap'); scrollTo(0, 0); $('title').focus({ preventScroll: true }); }; });
+  var ORDER = ['home', 'ideas', 'results', 'more'];
+  // Page changes slide in the direction of the tab, where the browser can do it smoothly.
+  function swap(fn, dir) {
+    var d = document.documentElement; d.dataset.dir = dir || '';
+    if (calm || !document.startViewTransition) { fn(); reveal(); return; }
+    document.startViewTransition(function () { fn(); }).finished.then(reveal, reveal);
+  }
+  document.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { var k = b.dataset.go; if (k === pane) { scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); return; } var dir = ORDER.indexOf(k) > ORDER.indexOf(pane) ? 'fwd' : 'rev'; swap(function () { go2(k); scrollTo(0, 0); }, dir); $('title').focus({ preventScroll: true }); }; });
+  // Things further down fade up as they scroll into view.
+  var seen = 'IntersectionObserver' in window && !calm ? new IntersectionObserver(function (es) { var i = 0; es.forEach(function (e) { if (!e.isIntersecting) return; e.target.style.transitionDelay = (i++ * 60) + 'ms'; e.target.classList.add('in'); seen.unobserve(e.target); if (e.target.classList.contains('spark')) e.target.classList.add('grown'); }); }, { rootMargin: '0px 0px -8% 0px', threshold: .12 }) : null;
+  function reveal() {
+    document.querySelectorAll('.spark').forEach(function (x) { if (!seen) x.classList.add('grown'); });
+    if (!seen) return;
+    document.querySelectorAll('main [data-pane]:not([hidden]) .sec, main [data-pane]:not([hidden]) .nums>div, .spark, .hero, .strip, .wins li, .topp, .needs li, #ideas .idea, #dates .idea, .grid, .mhead, .tips li, .have li, .script, .asks li').forEach(function (x) {
+      if (x.classList.contains('rv') || !x.offsetParent) return;
+      var r = x.getBoundingClientRect(); if (r.top < innerHeight * .92) { if (x.classList.contains('spark')) x.classList.add('grown'); return; }
+      x.classList.add('rv'); seen.observe(x);
+    });
+  }
+
   $('ask').onclick = function () { show(1, true); };
   function use(x) { S = fresh(); S.shop = C.shops ? tab : C.name; S.why = x.why; S.what = x.what; ['price', 'ends', 'date', 'note'].forEach(function (k) { $(k).value = ''; }); $('what').value = x.what; $('later').checked = false; files = []; save(); show(STEPS.indexOf('what') + 1, true); }
   function row(box, title, line, label, fn) { var b = el('button', 'idea'), t = el('span'); b.type = 'button'; t.append(el('b', '', title), line); b.append(t, el('i', '', label)); b.onclick = fn; box.append(b); }
@@ -202,29 +221,62 @@
   /* Results: the last 7 days, then each month, so there's no monthly PDF to send */
   var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], pick = '';
   function cash(n) { return '$' + (n < 100 && n % 1 ? n.toFixed(2) : Math.round(n).toLocaleString('en-AU')); }
-  function grid(list, vs) {
+  var ICON = {
+    ig: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/>',
+    fb: '<path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H6.5v3.5H9V21h3.5v-8.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/>',
+    people: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.7 2.5 3 5.2"/>',
+    heart: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
+    follow: '<circle cx="10" cy="8" r="4"/><path d="M3 20c.9-3.8 3.6-6 7-6 1.6 0 3 .4 4.2 1.3M18 14v6M15 17h6"/>',
+    pin: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    phone: '<path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/>',
+    click: '<path d="M6 3l13 7-5.5 1.6L11 17z"/>',
+    cash: '<path d="M12 3v18M16.5 7.5c-.6-1.6-2.3-2.5-4.5-2.5-2.5 0-4.5 1.3-4.5 3.3 0 4.7 9.5 2.4 9.5 7.3 0 2.1-2 3.4-5 3.4-2.4 0-4.2-1-4.8-2.8"/>',
+    eye: '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+    cam: '<path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h3L9 4.5h6L16.5 7h3A1.5 1.5 0 0 1 21 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><circle cx="12" cy="13.5" r="3.5"/>',
+    chat: '<path d="M4 5h16v11H9l-5 4z"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>'
+  };
+  function icon(k, c) { var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); s.setAttribute('class', c || 'ico'); s.innerHTML = ICON[k] || ICON.eye; return s; }
+  function kind(l) { return /instagram views/i.test(l) ? 'ig' : /facebook/i.test(l) ? 'fb' : /reached|showed/i.test(l) ? 'people' : /likes/i.test(l) ? 'heart' : /follow/i.test(l) ? 'follow' : /review/i.test(l) ? 'star' : /calls|enquir/i.test(l) ? 'phone' : /google profile/i.test(l) ? 'pin' : /click/i.test(l) ? 'click' : /spent|cost/i.test(l) ? 'cash' : 'eye'; }
+  function delta(n) {
+    if (n.prev == null) return null; var up = n.cur - n.prev, pc = n.prev ? Math.round(up / n.prev * 100) : 0, f = n.money ? cash(n.prev) : num(n.prev);
+    if (up === 0) return el('i', 'dl', 'Steady');
+    var d = el('i', 'dl ' + (up > 0 && !n.money ? 'upx' : 'dn'), up > 0 ? (n.prev >= 20 && !n.money ? '+' + pc + '%' : 'was ' + f) : 'was ' + f); d.prepend(el('u', '', up > 0 ? '▲' : '▼')); return d;
+  }
+  function grid(list) {
     var g = el('div', 'nums');
     list.forEach(function (n) {
-      var d = el('div'), big = el('b', '', n.money ? cash(n.cur) : num(n.cur)); if (!n.money) big.dataset.n = n.cur; d.append(big, el('span', '', n.label));
-      if (n.prev != null) { var up = n.cur - n.prev, pc = n.prev ? Math.round(up / n.prev * 100) : 0, f = n.money ? cash(n.prev) : num(n.prev); d.append(el('i', up > 0 && !n.money ? 'up1' : '', up === 0 ? 'Same as ' + vs : (up > 0 ? 'Up from ' : 'Down from ') + f + (n.prev >= 20 && pc >= 5 && !n.money ? ', +' + pc + '%' : ''))); }
-      g.append(d);
+      var d = el('div'), big = el('b', '', n.money ? cash(n.cur) : num(n.cur)); if (!n.money) big.dataset.n = n.cur;
+      d.append(icon(kind(n.label)), big, el('span', '', n.label)); var x = delta(n); if (x) d.append(x); g.append(d);
     });
     return g;
   }
+  function bars(v, split, label) {
+    var w = el('div', 'spark'), mx = Math.max.apply(null, v.concat(1)), row = el('div', 'bars'), tot = v.slice(split).reduce(function (a, b) { return a + b; }, 0);
+    var top = el('div', 'sp-top'); top.append(el('b', '', num(tot)), el('span', '', label)); w.append(top);
+    v.forEach(function (x, i) { var b = el('i', i < split ? 'old' : ''); b.style.setProperty('--h', Math.max(4, Math.round(x / mx * 100)) + '%'); b.style.setProperty('--i', i); b.title = num(x); row.append(b); });
+    w.append(row); return w;
+  }
   function range(a, b) { var f = function (v) { return new Date(v + 'T00:00:00').toLocaleDateString('en-AU', { day: 'numeric', month: 'short' }); }; return f(a) + ' to ' + f(b); }
   function ads(box, a, first) {
-    box.append(el('h2', first ? 'first' : '', 'Google Ads'));
-    box.append(el('p', 'say', (a.period ? a.period + '. ' : '') + 'Updated ' + short(a.updated) + '.'));
-    box.append(grid(a.nums, a.before || 'the month before'));
-    if (a.good && a.good.length) { var ul = el('ul', 'good'); a.good.forEach(function (x) { ul.append(el('li', '', x)); }); box.append(ul); }
-    if (a.terms && a.terms.length) { box.append(el('h2', '', 'What people searched')); var t = el('ul', 'have'); a.terms.forEach(function (x) { t.append(el('li', '', x)); }); box.append(t); }
-    if (a.note) box.append(el('p', 'say', a.note));
+    var hd = el('div', 'sec'); hd.append(el('h2', first ? 'first' : '', 'Google Ads'), el('span', 'when', a.period || '')); box.append(hd);
+    box.append(grid(a.nums));
+    if (a.good && a.good.length) box.append(wins(a.good));
+  }
+  function wins(list) { var ul = el('ul', 'wins'); list.forEach(function (x) { var li = el('li'); li.append(icon('check', 'ck'), el('span', '', x)); ul.append(li); }); return ul; }
+  function strip(list, all, badge) {
+    var st = el('div', 'strip');
+    list.forEach(function (p) { var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', p.title); b.append(shot(p)); if (video(p)) b.append(el('u', 'play')); if (badge) b.append(el('em', '', short(p.date).replace(/^\w+ /, ''))); b.onclick = function () { post(all, all.indexOf(p)); }; st.append(b); });
+    return st;
   }
   function results(h) {
     var box = $('results'), L = h.live, R = h.results, notes = h.notes || {}, any = false; box.textContent = '';
     if (h.ads) { ads(box, h.ads, true); any = true; }
     if (L && L.week && L.week.nums.length) {
-      box.append(el('h2', any ? '' : 'first', 'Last 7 days'), el('p', 'say', range(L.week.from, L.week.to) + ', against the week before.'), grid(L.week.nums, 'the week before')); any = true;
+      var hd = el('div', 'sec'); hd.append(el('h2', any ? '' : 'first', 'This week'), el('span', 'when', range(L.week.from, L.week.to))); box.append(hd);
+      if (L.week.spark && L.week.spark.some(Boolean)) box.append(bars(L.week.spark, 7, 'views this week'));
+      box.append(grid(L.week.nums)); any = true;
     }
     var months = (L && L.months || []).slice();
     if (R && R.month && !months.some(function (m) { return m.name === R.month; })) months.push({ name: R.month, before: R.before, nums: R.nums, ym: '' });
@@ -233,25 +285,24 @@
     if (months.length) {
       if (!months.some(function (m) { return m.ym === pick; })) pick = months[0].ym;
       var m = months.filter(function (x) { return x.ym === pick; })[0], n = notes[m.ym] || (R && R.month === m.name ? R : {});
-      var hd = el('div', 'mhead'); hd.append(el('h2', '', m.name)); box.append(hd);
-      if (months.length > 1) { var seg = el('div', 'tabs mtabs'); months.forEach(function (x) { var b = el('button', '', x.name.split(' ')[0].slice(0, 3)); b.type = 'button'; b.setAttribute('aria-pressed', x.ym === pick); b.setAttribute('aria-label', x.name); b.onclick = function () { pick = x.ym; results(h); enter(); document.querySelectorAll('.nums b').forEach(function (z) { if (z.dataset.n) count(z, +z.dataset.n); }); }; seg.append(b); }); box.append(seg); }
-      box.append(grid(m.nums, m.before || 'the month before'));
+      var mh = el('div', 'sec'); mh.append(el('h2', '', 'Monthly')); box.append(mh);
+      if (months.length > 1) { var seg = el('div', 'tabs mtabs'); months.forEach(function (x) { var b = el('button', '', x.name.split(' ')[0].slice(0, 3)); b.type = 'button'; b.setAttribute('aria-pressed', x.ym === pick); b.setAttribute('aria-label', x.name); b.onclick = function () { pick = x.ym; swap(function () { results(h); }); }; seg.append(b); }); box.append(seg); }
+      if (n.top) { var hero = el('button', 'hero'); hero.type = 'button'; hero.append(shot(n.top)); var cap = el('span', 'cap'); cap.append(el('small', '', 'Best post, ' + m.name.split(' ')[0]), el('b', '', n.top.title), n.top.line.replace(/^Best [A-Za-z]+ post, /, '')); hero.append(cap); hero.onclick = function () { post([Object.assign({ date: m.ym + '-01', text: '' }, n.top)], 0); }; box.append(hero); }
+      if (m.spark && m.spark.some(Boolean)) box.append(bars(m.spark, 0, 'views in ' + m.name.split(' ')[0]));
+      box.append(grid(m.nums));
       var out = CAL.posts.filter(function (p) { return mine(p) && p.date.slice(0, 7) === m.ym && state(p) === 'posted'; });
       if (out.length) {
-        var kinds = {}; out.forEach(function (p) { var k = p.kind === 'Reel' ? 'reels' : p.kind === 'Story' ? 'stories' : p.media && p.media.length > 1 ? 'carousels' : 'posts'; kinds[k] = (kinds[k] || 0) + 1; });
-        var parts = Object.keys(kinds).map(function (k) { return kinds[k] + ' ' + (kinds[k] === 1 ? k.replace(/s$/, '').replace(/ie$/, 'y') : k); });
-        box.append(el('h2', '', 'What went out'), el('p', 'say', parts.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.'));
-        var strip = el('div', 'strip'); out.filter(function (p) { return p.img; }).slice(0, 8).forEach(function (p) { var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', p.title); b.append(shot(p)); b.onclick = function () { post(out, out.indexOf(p)); }; strip.append(b); }); if (strip.children.length) box.append(strip);
+        var kinds = {}; out.forEach(function (p) { var k = p.kind === 'Reel' ? 'Reels' : p.kind === 'Story' ? 'Stories' : p.media && p.media.length > 1 ? 'Carousels' : 'Posts'; kinds[k] = (kinds[k] || 0) + 1; });
+        var oh = el('div', 'sec'); oh.append(el('h2', '', 'Went out')); var ch = el('span', 'chips'); Object.keys(kinds).forEach(function (k) { ch.append(el('em', '', kinds[k] + ' ' + (kinds[k] === 1 ? k.replace(/ies$/, 'y').replace(/s$/, '') : k).toLowerCase())); }); oh.append(ch); box.append(oh);
+        box.append(strip(out.filter(function (p) { return p.img; }).slice(0, 10), out));
       }
-      if (n.good && n.good.length) { box.append(el('h2', '', 'What went well')); var ul = el('ul', 'good'); n.good.forEach(function (x) { ul.append(el('li', '', x)); }); box.append(ul); }
-      if (n.note) box.append(el('p', 'say', n.note));
-      if (n.top) { var t = el('div', 'topp'), c = el('div'); c.append(el('b', '', n.top.title), n.top.line); t.append(shot(n.top), c); box.append(el('h2', '', 'Best post'), t); }
+      if (n.good && n.good.length) { box.append(el('h2', '', 'Wins')); box.append(wins(n.good)); }
       any = true;
     }
     var nxt = CAL.posts.filter(function (p) { return mine(p) && p.date >= today() && state(p) !== 'posted'; });
-    if (nxt.length && h.social !== false) { box.append(el('h2', '', 'Coming up'), el('p', 'say', (nxt.length === 1 ? 'One post' : nxt.length + ' posts') + ' on the calendar from here. The first goes out ' + short(nxt[0].date) + '.')); }
-    if (!any) { var e = el('div', 'empty'); e.append(el('b', '', 'Your first results are coming'), 'They land here as soon as there’s a week of numbers.'); box.append(e); }
-    if (L && L.asof) box.append(el('p', 'quiet', 'Numbers from Instagram, Facebook and Google, updated every morning. Last updated ' + nice(L.asof) + '.'));
+    if (nxt.length && h.social !== false) { var nh = el('div', 'sec'); nh.append(el('h2', '', 'Coming up'), el('span', 'when', nxt.length + ' booked')); box.append(nh, strip(nxt.filter(function (p) { return p.img; }).slice(0, 10), nxt, true)); }
+    if (!any) { var e = el('div', 'empty'); e.append(el('b', '', 'Your first results are coming'), 'They land here after the first week.'); box.append(e); }
+    if (L && L.asof) box.append(el('p', 'quiet', 'Updated every morning.'));
   }
 
   // Small requests that skip the questions: photo drops and "tell me more".
@@ -325,12 +376,12 @@
     if (first) { var cap = el('span', 'cap'); cap.append(el('span', '', 'Next up: ' + stamp(first)), el('b', '', first.title)); if (first.img) { up.append(shot(first)); if (video(first)) up.append(el('u', 'play')); else if (first.media) up.append(el('u', 'many', first.media.length + ' slides')); } up.append(cap); up.onclick = view(first); }
 
     var ul = $('needs'), ok = coming.filter(function (p) { return p.status === 'ok' && waiting(p); }), need = coming.filter(function (p) { return p.status === 'need' && waiting(p); }); ul.textContent = '';
-    var ask = function (t, sub, fn) { var li = el('li'), b = el('button', 'go'), s = el('span', '', t); b.type = 'button'; s.append(el('small', '', sub)); b.append(s); b.onclick = fn; li.append(b); ul.append(li); };
-    if (ok.length) ask('Your OK on ' + (ok.length === 1 ? 'one post' : ok.length + ' posts'), 'First one goes out ' + short(ok[0].date), view(ok[0]));
+    var ask = function (t, sub, fn, p) { var li = el('li'), b = el('button', 'go'), s = el('span', '', t); b.type = 'button'; s.append(el('small', '', sub)); if (p && p.img) { var th = el('i', 'th'); th.append(shot(p)); b.append(th); } else if (p) { var ic = el('i', 'th ic'); ic.append(icon(p.send ? 'cam' : 'chat')); b.append(ic); } b.append(s); b.onclick = fn; li.append(b); ul.append(li); };
+    if (ok.length) ask('Your OK on ' + (ok.length === 1 ? 'one post' : ok.length + ' posts'), 'First one ' + short(ok[0].date), view(ok[0]), ok[0]);
     if (ok.length > 1) { var li = el('li', 'all'), b = el('button', 'btn line', 'Happy with all ' + ok.length); b.type = 'button'; b.onclick = function () { okAll(ok, b); }; li.append(b); ul.append(li); }
-    need.forEach(function (p) { ask(p.need, p.title + ', ' + short(p.date), view(p)); });
+    need.forEach(function (p) { ask(p.need, short(p.date), view(p), p); });
     var jobs = todo(HUB[C.shops ? tab : C.name] || {});
-    jobs.forEach(function (p) { ask(p.title, p.late ? 'Was due ' + short(p.due) : 'By ' + short(p.due), function () { post(jobs, jobs.indexOf(p)); }); });
+    jobs.forEach(function (p) { ask(p.title, p.late ? 'Was due ' + short(p.due) : 'By ' + short(p.due), function () { post(jobs, jobs.indexOf(p)); }, p); });
     $('needBox').hidden = !ul.children.length;
     social(HUB[C.shops ? tab : C.name] || {});
 

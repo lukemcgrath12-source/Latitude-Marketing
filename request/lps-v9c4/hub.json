@@ -84,7 +84,7 @@
   "social": false,
   "ads": {
    "updated": "2027-01-02",
-   "period": "Last 30 days, 3 Dec to 1 Jan",
+   "period": "3 Dec to 1 Jan",
    "before": "the 30 days before",
    "nums": [
     {
@@ -111,8 +111,8 @@
     }
    ],
    "good": [
-    "3 enquiries came through from people searching for a plumber.",
-    "Most clicks came from the main Lewis Plumbing campaign. The new suburb campaign started in late December."
+    "3 enquiries from people searching for a plumber.",
+    "Most clicks came from the Lewis Plumbing campaign."
    ]
   }
  }
