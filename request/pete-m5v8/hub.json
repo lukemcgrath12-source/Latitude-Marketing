@@ -106,39 +106,38 @@
    "line": "Only a small share of orders have a name attached. A sign-up at the counter means you can bring those customers back."
   },
   "live": {
-   "asof": "2027-01-02",
+   "asof": "2027-01-03",
    "week": {
-    "from": "2026-12-26",
-    "to": "2027-01-01",
+    "from": "2026-12-27",
+    "to": "2027-01-02",
     "nums": [
      {
       "label": "Instagram views",
-      "cur": 1586,
-      "prev": 5000
+      "cur": 1133,
+      "prev": 4930
      },
      {
       "label": "Facebook views",
-      "cur": 2115,
-      "prev": 47079
+      "cur": 954,
+      "prev": 38581
      },
      {
       "label": "People reached on Instagram",
-      "cur": 983,
-      "prev": 3219
+      "cur": 734,
+      "prev": 3208
      },
      {
       "label": "Likes, comments and shares",
-      "cur": 51,
-      "prev": 326
+      "cur": 53,
+      "prev": 316
      },
      {
       "label": "Followers",
-      "cur": 7499,
+      "cur": 7497,
       "prev": 7499
      }
     ],
     "spark": [
-     10308,
      10082,
      10079,
      10007,
@@ -147,11 +146,12 @@
      2008,
      1740,
      771,
-     174,
+     235,
      328,
      303,
      310,
-     75
+     82,
+     58
     ]
    },
    "months": [
@@ -167,7 +167,7 @@
       },
       {
        "label": "Facebook views",
-       "cur": 113042,
+       "cur": 113103,
        "prev": 93099
       },
       {
@@ -177,7 +177,7 @@
       },
       {
        "label": "Likes, comments and shares",
-       "cur": 600,
+       "cur": 604,
        "prev": 319
       },
       {
@@ -214,7 +214,7 @@
       2008,
       1740,
       771,
-      174,
+      235,
       328,
       303,
       310
@@ -457,20 +457,20 @@
    "line": "One email to every club about a month before presentation night, so they order from you first."
   },
   "live": {
-   "asof": "2027-01-02",
+   "asof": "2027-01-03",
    "week": {
-    "from": "2026-12-26",
-    "to": "2027-01-01",
+    "from": "2026-12-27",
+    "to": "2027-01-02",
     "nums": [
      {
       "label": "Instagram views",
-      "cur": 10,
-      "prev": 64
+      "cur": 7,
+      "prev": 67
      },
      {
       "label": "People reached on Instagram",
-      "cur": 8,
-      "prev": 40
+      "cur": 5,
+      "prev": 43
      },
      {
       "label": "Followers",
@@ -483,7 +483,6 @@
      }
     ],
     "spark": [
-     0,
      3,
      3,
      0,
@@ -494,6 +493,7 @@
      2,
      1,
      4,
+     0,
      0,
      0,
      0

@@ -76,30 +76,30 @@
    "line": "One page with your services, your area and a call button, so people who find you can check you out and ring."
   },
   "live": {
-   "asof": "2027-01-02",
+   "asof": "2027-01-03",
    "week": {
-    "from": "2026-12-26",
-    "to": "2027-01-01",
+    "from": "2026-12-27",
+    "to": "2027-01-02",
     "nums": [
      {
       "label": "Instagram views",
-      "cur": 12,
-      "prev": 24
+      "cur": 15,
+      "prev": 29
      },
      {
       "label": "Facebook views",
-      "cur": 8,
-      "prev": 67
+      "cur": 37,
+      "prev": 47
      },
      {
       "label": "People reached on Instagram",
       "cur": 5,
-      "prev": 4
+      "prev": 6
      },
      {
       "label": "Likes, comments and shares",
       "cur": 12,
-      "prev": 3
+      "prev": 7
      },
      {
       "label": "Followers",
@@ -108,7 +108,6 @@
      }
     ],
     "spark": [
-     22,
      41,
      2,
      16,
@@ -117,11 +116,12 @@
      1,
      7,
      0,
-     8,
+     35,
      5,
      0,
      0,
-     0
+     4,
+     8
     ]
    },
    "months": [
@@ -136,7 +136,7 @@
       },
       {
        "label": "Facebook views",
-       "cur": 137
+       "cur": 164
       },
       {
        "label": "People reached on Instagram",
@@ -144,7 +144,7 @@
       },
       {
        "label": "Likes, comments and shares",
-       "cur": 22
+       "cur": 26
       },
       {
        "label": "Followers",
@@ -179,7 +179,7 @@
       1,
       7,
       0,
-      8,
+      35,
       5,
       0,
       0

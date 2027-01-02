@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02",
+ "updated": "2027-01-03",
  "posts": [
   {
    "id": "nla-01-01-happy-new-year",
@@ -24,12 +24,13 @@
    "time": "6pm",
    "title": "Council chambers, Sydney CBD",
    "text": "Long meetings need good air con.\n\n4.2kW Mitsubishi Electric split for council chambers in the Sydney CBD, up out of the way of the desk.\n\nFitting out an office or shop? Free quotes at newlifeair.com.au",
-   "img": "/request/nla-t6w2/cal/0104.jpg",
+   "img": "https://static.metricool.com/planner/202701/8615113-file-16972378809245650199.jpeg",
    "on": [
     "Facebook",
     "Instagram"
    ],
-   "status": "booked"
+   "status": "booked",
+   "mid": 498943235
   },
   {
    "id": "nla-01-07-double-bay-office",
@@ -45,8 +46,9 @@
    "kind": "Reel",
    "yes": "Yes, go ahead",
    "img": "/request/nla-t6w2/cal/reel-0107.jpg",
+   "mid": 498954849,
    "media": [
-    "/request/nla-t6w2/cal/reel-0107.mp4"
+    "https://static.metricool.com/planner/202701/8615113-file-17551814759369495880.mp4"
    ]
   },
   {
@@ -55,12 +57,13 @@
    "time": "6pm",
    "title": "Neat outdoor unit, Sutherland",
    "text": "Most people only look at the indoor unit.\n\nThis outdoor one in Sutherland sits back against the wall with the pipework covered.\n\nMitsubishi Electric 4.2kW split. Free quotes at newlifeair.com.au",
-   "img": "/request/nla-t6w2/cal/0111.jpg",
+   "img": "https://static.metricool.com/planner/202701/8615113-file-4620767425229374256.jpeg",
    "on": [
     "Facebook",
     "Instagram"
    ],
-   "status": "booked"
+   "status": "booked",
+   "mid": 498943255
   },
   {
    "id": "nla-01-14-what-i-do-on-a-service",
@@ -83,12 +86,13 @@
    "time": "6pm",
    "title": "What size do you need?",
    "text": "Bigger isn't always better with air con.\n\nThis one in Woronora Heights is a 2.5kW split. Room size, insulation and afternoon sun all play a part.\n\nTell us about your room in the comments and Sam will point you the right way.",
-   "img": "/request/nla-t6w2/cal/0118.jpg",
+   "img": "https://static.metricool.com/planner/202701/8615113-file-9062134799984069981.jpeg",
    "on": [
     "Facebook",
     "Instagram"
    ],
-   "status": "booked"
+   "status": "booked",
+   "mid": 498943296
   },
   {
    "id": "nla-01-21-double-bay-stage-by-stage",
@@ -102,14 +106,15 @@
    ],
    "status": "booked",
    "send": true,
+   "img": "https://static.metricool.com/planner/202701/8615113-file-10929635091552214785.jpeg",
+   "mid": 498957080,
    "media": [
-    "/request/nla-t6w2/cal/db-1.jpg",
-    "/request/nla-t6w2/cal/db-2.jpg",
-    "/request/nla-t6w2/cal/db-3.jpg",
-    "/request/nla-t6w2/cal/db-4.jpg",
-    "/request/nla-t6w2/cal/db-5.jpg"
-   ],
-   "img": "/request/nla-t6w2/cal/db-1.jpg"
+    "https://static.metricool.com/planner/202701/8615113-file-10929635091552214785.jpeg",
+    "https://static.metricool.com/planner/202701/8615113-file-2291704192384693118.jpeg",
+    "https://static.metricool.com/planner/202701/8615113-file-6777044760946289356.jpeg",
+    "https://static.metricool.com/planner/202701/8615113-file-14118925540092835646.jpeg",
+    "https://static.metricool.com/planner/202701/8615113-file-15582141674496591434.jpeg"
+   ]
   },
   {
    "id": "nla-01-25-job-of-the-month",
